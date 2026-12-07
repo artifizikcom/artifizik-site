@@ -222,7 +222,7 @@
       tahmin += '</div>';
     }
 
-    var soruAdresi = '../index.html?durak=' + encodeURIComponent(H.kimlik + '/' + d.kimlik) + '#soru';
+    var soruAdresi = '../hakkimda.html#iletisim'; // 07.12.2026: soru bölümü kaldırıldı; öğrenci İletişim'deki hesaplardan yazar
 
     panel.innerHTML =
       '<div class="panel__ust">' +
@@ -244,7 +244,7 @@
         (durum.cevapAcik ? '<div class="cevap" id="cevap">' + kac(d.cevap) + '</div>' : '') +
         '<button type="button" class="dugme-cerceve" data-cevap aria-expanded="' + durum.cevapAcik + '">' +
           (durum.cevapAcik ? 'Cevabı gizle' : 'Önce düşün, sonra cevabı göster') + '</button></div>' +
-      '<a class="soru-bagi yalniz-mobil" href="' + soruAdresi + '">Takıldın mı? Soru sor <span aria-hidden="true">→</span></a>' +
+      '<a class="soru-bagi yalniz-mobil" href="' + soruAdresi + '">Takıldın mı? Bana yaz <span aria-hidden="true">→</span></a>' +
       '<div class="panel__gezinme">' +
         '<button type="button" class="dugme-cerceve" data-yon="-1"' + (onceki ? '' : ' disabled') + '>' +
           '<span class="masaustu">← Önceki durak</span><span class="mobil">← ' +

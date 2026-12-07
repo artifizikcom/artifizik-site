@@ -7,9 +7,6 @@
   <meta name="description" content="Fiziği tek sayfada gör, kendi hızında yürü. Her konu bir A3 haritası; her durakta kısa bir video, bir görev ve bir kontrol sorusu. Reklamsız ve ücretsiz.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
-  <script src="haritalar/hareket-grafikleri.js" defer></script>
-  <script src="js/soru.js" defer></script>
-  <script src="js/tambur.js" defer></script>
 </head>
 <body>
   <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -23,7 +20,7 @@
       <nav class="menu" aria-label="Ana menü">
         <a href="#haritalar">A3 Haritalar</a>
         <a href="https://www.youtube.com/@artifizikcom">Videolar</a>
-        <a href="#soru">Soru sor</a>
+        <a href="hakkimda.html#iletisim">İletişim</a>
         <a href="hakkimda.html">Hakkımda</a>
       </nav>
       <a class="dugme-hap" href="https://www.youtube.com/@artifizikcom">
@@ -187,7 +184,8 @@
       </div>
     </section>
 
-    <div class="kap ikili">
+    <!-- Yanılgı kartı tek başına (yanındaki "Takıldığın yeri sor" kartı 07.12.2026'da kaldırıldı). -->
+    <div class="kap ikili ikili--tek">
       <section class="kutu" aria-labelledby="yanilgi-baslik">
         <div class="etiket-seftali mono-etiket">BU HAFTANIN YANILGISI</div>
         <p class="yanilgi__alinti" id="yanilgi-baslik">“Konum-zaman grafiği, cismin izlediği yolun resmidir.”</p>
@@ -204,45 +202,6 @@
         <p class="yanilgi__aciklama"><strong>Neden yanlış?</strong> Bu grafiğin yatay ekseni yol değil, zaman. İleri yönü (+) seçtiğimizde, yol dümdüz olsa bile araba ilerledikçe konumu artar ve çizgi yükselir. Yani grafik yolun şeklini değil, konumun zamanla nasıl değiştiğini gösteriyor.</p>
         <a class="yanilgi__bag" href="haritalar/hareket-grafikleri.html#durak-2">Durak 2'de çalış →</a>
       </section>
-
-      <!-- GitHub Pages form verisi alamaz. "Soruyu kopyala", soruyu hazır bir metin olarak panoya kopyalar (js/soru.js);
-           öğrenci metni aşağıdaki hesaplardan birine yapıştırıp gönderir. Bu formda e-posta yok (07.12.2026 kararı; CLAUDE.md).
-           Forma action="mailto:..." yazma: Chrome, HTTPS sayfasında güvenli olmayan bir hedefe gönderen formu görünce
-           adres çubuğundaki kilidi kaldırır ("tam olarak güvenli değil"). -->
-      <form class="kutu soru-formu" id="soru" aria-labelledby="soru-baslik">
-        <h2 id="soru-baslik">Takıldığın yeri sor</h2>
-        <p class="aciklama">Tüm mesajlarını okuyacağım ama yanıt vermem biraz zaman alabilir.</p>
-        <label for="durak">Hangi harita ve durak?</label>
-        <select id="durak" name="durak">
-          <option value="diger">Başka bir konu</option>
-        </select>
-        <label for="neyi">Neyi anlamadın?</label>
-        <textarea id="neyi" name="neyi" rows="3" required placeholder="Araba düz gidiyorsa grafik neden eğik?"></textarea>
-        <label for="tahmin">Sence cevap ne? (tahmin de olur)</label>
-        <textarea id="tahmin" name="tahmin" rows="2"></textarea>
-        <button class="dugme-koyu" type="submit">Soruyu kopyala</button>
-        <p class="not" id="soru-durum" role="status" hidden></p>
-        <noscript><p class="not">Tarayıcında JavaScript kapalıysa sorunu doğrudan aşağıdaki hesaplardan birine yazabilirsin.</p></noscript>
-        <!-- Kullanıcı adı ve dönen tambur (hakkimda.html İletişim bölümündekiyle aynı). Bağlantılar alt bilgide.
-             Tamburdaki adların sırası alt bilgideki sosyal medya menüsüyle aynıdır; js/tambur.js yüz sayısına göre kendini ayarlar. -->
-        <div class="kanallar">
-          <p class="kanallar__ad">
-            <span class="tambur" lang="en" aria-hidden="true"><span class="tambur__govde">
-              <span class="tambur__yuz">YouTube</span>
-              <span class="tambur__yuz">WhatsApp</span>
-              <span class="tambur__yuz">Telegram</span>
-              <span class="tambur__yuz">Instagram</span>
-              <span class="tambur__yuz">TikTok</span>
-              <span class="tambur__yuz">Spotify</span>
-              <span class="tambur__yuz">X (Twitter)</span>
-              <span class="tambur__yuz">Snapchat</span>
-              <span class="tambur__yuz">Facebook</span>
-            </span></span>
-            <span class="gorunmez">Bütün hesaplarda kullanıcı adım:</span>
-            <strong>artifizikcom</strong>
-          </p>
-        </div>
-      </form>
     </div>
 
     <!-- "Öğretmen misin?" bandı 15.10.2026'da kaldırıldı; site sahibi yeniden karar verecek (stil: css/site.css .ogretmen). -->
@@ -255,27 +214,11 @@
           <strong>Artı Fizik</strong>
           <p>Reklamsız ve ücretsiz bir fizik eğitimi projesi.</p>
         </div>
-        <!-- Sosyal medya bağlantıları yalnızca burada, alt bilgide (index.html ve hakkimda.html'de aynı).
-             Düz bağlantı; platformların betiği ya da gömülü düğmesi yok (CLAUDE.md, Gizlilik).
-             Sıra, kullanıcı adının önündeki tamburla aynı. -->
-        <div class="alt__baglantilar">
-          <nav aria-label="Alt menü">
-            <a href="hakkimda.html">Hakkımda</a>
-            <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
-            <a href="#soru">Soru sor</a>
-            <a href="hakkimda.html#iletisim">İletişim</a>
-          </nav>
-          <nav class="alt__sosyal" aria-label="Sosyal medya hesapları">
-            <a href="https://wa.me/artifizikcom">WhatsApp</a>
-            <a href="https://t.me/artifizikcom">Telegram</a>
-            <a href="https://www.instagram.com/artifizikcom/">Instagram</a>
-            <a href="https://www.tiktok.com/@artifizikcom">TikTok</a>
-            <a href="https://open.spotify.com/user/sercansahin4">Spotify</a>
-            <a href="https://x.com/artifizikcom">X (Twitter)</a>
-            <a href="https://www.snapchat.com/add/artifizikcom">Snapchat</a>
-            <a href="https://www.facebook.com/artifizikcom">Facebook</a>
-          </nav>
-        </div>
+        <nav aria-label="Alt menü">
+          <a href="hakkimda.html">Hakkımda</a>
+          <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
+          <a href="hakkimda.html#iletisim">İletişim</a>
+        </nav>
       </div>
       <div class="alt__kunye">
         <span>artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.</span>

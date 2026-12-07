@@ -843,6 +843,11 @@ img {
   padding-block: clamp(64px, 7vw, 96px) 56px;
 }
 
+/* Tek kart (ana sayfadaki yanılgı kartı) */
+.ikili--tek {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .kutu {
   display: flex;
   flex-direction: column;
@@ -970,13 +975,27 @@ img {
   line-height: 1.5;
 }
 
-/* Soru formunun altındaki kullanıcı adı satırı (bağlantılar alt bilgide). */
+/* "Takıldığın yeri sor" kartında dönen tambur ve altında büyük kullanıcı adı (Hakkımda'daki büyük adla aynı ölçü).
+   Kart yanındaki yanılgı kartıyla aynı yükseklikte; blok kalan boşluğun ortasına yerleşir. */
 .kanallar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 18px;
-  border-top: 1px solid var(--cizgi);
+  margin-block: auto;
+  padding-block: 18px 6px;
+}
+
+.kanallar .kanallar__ad {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.kanallar .kanallar__ad strong {
+  font-family: var(--baslik);
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
 }
 
 .kanallar__ad,
@@ -1213,19 +1232,6 @@ img {
 
 .alt nav a {
   text-decoration: none;
-}
-
-/* Alt menü ve altında sosyal medya hesapları */
-.alt__baglantilar {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.alt .alt__sosyal {
-  gap: 10px 22px;
-  font-size: 14px;
 }
 
 .alt__kunye {
