@@ -989,6 +989,63 @@ img {
   font-size: 17px;
 }
 
+/* Hakkımda › İletişim: bütün hesaplar ve altında büyük kullanıcı adı (dönmeyen, sabit liste).
+   Hap renkleri tamburla aynı; kart, sitenin kart bileşeni gibi. */
+.hesaplar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0 22px;
+  padding: 26px 28px 24px;
+  border: 1px solid var(--kenar);
+  border-radius: 18px;
+  background: var(--kart);
+}
+
+.hesaplar__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hesaplar__liste a {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--seftali);
+  color: var(--vurgu-metin);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.hesaplar__liste a:hover {
+  background: var(--vurgu);
+  color: #fffdf8;
+}
+
+.metin .hesaplar__not {
+  margin: 6px 0 0;
+  color: var(--metin-2);
+  font-size: 16px;
+}
+
+.metin .hesaplar__ad {
+  margin: 0;
+  color: var(--murekkep);
+  font-family: var(--baslik);
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
 /* Dönen tambur: platform adları silindirin yüzlerine dizilir, js/tambur.js döndürür.
    Etiket hapının renkleri; IBM Plex Mono büyük harf. */
 .tambur {
