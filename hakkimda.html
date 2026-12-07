@@ -7,6 +7,7 @@
   <meta name="description" content="Artı Fizik nedir, nasıl ulaşılır, gizlilik.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
+  <script src="js/tambur.js" defer></script>
 </head>
 <body>
   <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -42,11 +43,29 @@
     <p>Bütün içerikler ücretsizdir. Sitede reklam yoktur; hiçbir ürüne, kursa ya da hizmete yönlendirme yapılmaz.</p>
 
     <h2 id="iletisim">İletişim</h2>
-    <p>Bir konuda takıldıysan ana sayfadaki <a href="index.html#soru">Takıldığın yeri sor</a> bölümünü kullan. Hata bildirimi ve öneriler için: <a href="mailto:iletisim@artifizik.com">iletisim@artifizik.com</a></p>
+    <p>Takıldığın bir yer, gördüğün bir hata ya da bir önerin olursa bana yaz. Tüm mesajlarını okuyacağım ama yanıt vermem biraz zaman alabilir.</p>
+    <!-- Kullanıcı adı ve tambur index.html soru formundakiyle aynı; sosyal medya bağlantıları alt bilgide. -->
+    <p class="kanallar__ad">
+      <span class="tambur" lang="en" aria-hidden="true"><span class="tambur__govde">
+        <span class="tambur__yuz">WhatsApp</span>
+        <span class="tambur__yuz">Telegram</span>
+        <span class="tambur__yuz">Instagram</span>
+        <span class="tambur__yuz">TikTok</span>
+        <span class="tambur__yuz">Spotify</span>
+        <span class="tambur__yuz">X (Twitter)</span>
+        <span class="tambur__yuz">Snapchat</span>
+        <span class="tambur__yuz">Facebook</span>
+      </span></span>
+      <span class="gorunmez">Bütün hesaplarda kullanıcı adım:</span>
+      <strong>artifizikcom</strong>
+    </p>
+    <p>Hesapların bağlantıları sayfanın en altında. E-posta: <a href="mailto:artifizik@gmail.com">artifizik@gmail.com</a></p>
+    <p>Hangi harita ve durakta takıldığını seçerek yazmak istersen ana sayfadaki <a href="index.html#soru">Takıldığın yeri sor</a> formunu kullanabilirsin.</p>
 
     <h2 id="gizlilik">Gizlilik</h2>
-    <p>Bu site çerez kullanmaz ve ziyaretçilerden kişisel bilgi toplamaz. "Takıldığın yeri sor" formu bir sunucuya veri göndermez; e-posta uygulamanı hazır bir mesajla açar, mesajı gönderip göndermemek sana kalır.</p>
+    <p>Bu site çerez kullanmaz ve ziyaretçilerden kişisel bilgi toplamaz. "Takıldığın yeri sor" formu bir sunucuya veri göndermez; yazdığın soruyu yalnızca kendi cihazında panoya kopyalar, nereye yapıştırıp göndereceğin sana kalır.</p>
     <p>Videolar, oynat düğmesine basana kadar YouTube'dan yüklenmez; oynattığında YouTube'un kendi koşulları geçerli olur. Site GitHub Pages üzerinde yayınlanır; GitHub, güvenlik amacıyla ziyaretçilerin IP adreslerini kaydeder.</p>
+    <p>Sosyal medya hesaplarının bağlantıları düz bağlantıdır; tıklamadıkça bu platformlara hiçbir bilgi gitmez. Bir hesaptan bana yazdığında o platformun kendi koşulları geçerli olur.</p>
   </main>
 
   <footer class="alt">
@@ -56,12 +75,27 @@
           <strong>Artı Fizik</strong>
           <p>Reklamsız ve ücretsiz bir fizik eğitimi projesi.</p>
         </div>
-        <nav aria-label="Alt menü">
-          <a href="hakkimda.html">Hakkımda</a>
-          <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
-          <a href="index.html#soru">Soru sor</a>
-          <a href="hakkimda.html#iletisim">İletişim</a>
-        </nav>
+        <!-- Sosyal medya bağlantıları yalnızca burada, alt bilgide (index.html ve hakkimda.html'de aynı).
+             Düz bağlantı; platformların betiği ya da gömülü düğmesi yok (CLAUDE.md, Gizlilik).
+             Sıra, kullanıcı adının önündeki tamburla aynı. -->
+        <div class="alt__baglantilar">
+          <nav aria-label="Alt menü">
+            <a href="hakkimda.html">Hakkımda</a>
+            <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
+            <a href="index.html#soru">Soru sor</a>
+            <a href="hakkimda.html#iletisim">İletişim</a>
+          </nav>
+          <nav class="alt__sosyal" aria-label="Sosyal medya hesapları">
+            <a href="https://wa.me/artifizikcom">WhatsApp</a>
+            <a href="https://t.me/artifizikcom">Telegram</a>
+            <a href="https://www.instagram.com/artifizikcom/">Instagram</a>
+            <a href="https://www.tiktok.com/@artifizikcom">TikTok</a>
+            <a href="https://open.spotify.com/user/sercansahin4">Spotify</a>
+            <a href="https://x.com/artifizikcom">X (Twitter)</a>
+            <a href="https://www.snapchat.com/add/artifizikcom">Snapchat</a>
+            <a href="https://www.facebook.com/artifizikcom">Facebook</a>
+          </nav>
+        </div>
       </div>
       <div class="alt__kunye">
         <span>artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.</span>

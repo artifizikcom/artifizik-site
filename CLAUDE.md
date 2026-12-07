@@ -21,15 +21,19 @@
 - Depo herkese açık. Taslak, kaynak dosya (.pptx, .key vb.), kişisel veri ya da öğrenci bilgisi ekleme.
 
 ## İçerik ilkeleri
-- Ticari yönlendirme yok: reklam, sponsor, ücretli ürün, kurs ya da hizmet bağlantısı eklenmez. İletişim metinleri içerikle ilgili soru, hata bildirimi ve öneri çerçevesinde kalır; özel ders çağrışımı yapan ifade kullanılmaz.
-- Sorulara yanıt süresi taahhüt edilmez ("Her soru okunur; yanıt vermek zaman alabilir.").
+- Ticari yönlendirme yok: reklam, sponsor, ücretli ürün, kurs ya da hizmet bağlantısı eklenmez; özel ders çağrışımı yapan ifade kullanılmaz.
+- Sorulara yanıt süresi taahhüt edilmez. Soru formunda ve Hakkımda › İletişim'de aynı cümle kullanılır: "Tüm mesajlarını okuyacağım ama yanıt vermem biraz zaman alabilir." Site öğrenciye "sen" diye hitap eder; "siz" kullanılmaz.
+- İletişim (07.12.2026, site sahibinin kararı): öğrenciler yardıma ihtiyaç duyduklarında site sahibine kolayca ulaşabilmeli; bunun için aynı kullanıcı adlı (artifizikcom) sosyal medya hesapları gösterilir. Soru formunda e-posta yok; e-posta adresi yalnızca Hakkımda'nın İletişim bölümünde durur. Soru formunun notu ("Gönder'e basınca e-posta uygulaman…", "mesaj kendi e-posta adresinden gider", "Ödev çözülmez", "birebir ders verilmez") bu nedenle kaldırıldı. Bunları ya da öğrencinin yardım istemesini geri çeviren, sınırlayan benzer cümleleri geri ekleme. Formun açıklamasındaki "Sık gelen sorular yeni videolara dönüşür." cümlesi de site sahibinin isteğiyle kaldırıldı.
 - Sitede henüz olmayan bir içeriğe (ör. simülasyon rehberi) metinde gönderme yapılmaz.
 - Fizik doğruluğu en yüksek önceliktir. Birimleri kontrol et, grafiklerde eksen ve işaret kurallarını açıkça yaz (ör. "ileri yön +"), emin olmadığın bir sonucu kesinmiş gibi sunma.
 - Kazanım kodları ve ifadeleri yalnızca TYMM fizik öğretim programından birebir alınır; asla tahmin edilmez. Program elinde yoksa kullanıcıdan iste.
 
 ## Gizlilik (kullanıcıların çoğu reşit olmayan öğrenciler)
 - Çerez, analitik ya da izleme betiği, üçüncü taraf yazı tipi veya CDN ekleme.
-- "Takıldığın yeri sor" formu bir sunucuya veri göndermez; `js/soru.js` e-posta uygulamasını hazır mesajla açar. Üçüncü taraf form servisi kullanıcının açık onayı olmadan eklenmez.
+- "Takıldığın yeri sor" formu bir sunucuya veri göndermez; "Soruyu kopyala" düğmesiyle `js/soru.js` soruyu hazır bir metin olarak öğrencinin panosuna kopyalar, öğrenci onu hesaplardan birine yapıştırıp gönderir. Formda e-posta (`mailto:`) kullanılmaz. Üçüncü taraf form servisi kullanıcının açık onayı olmadan eklenmez.
+- E-posta adresi artifizik@gmail.com yalnızca `hakkimda.html` İletişim bölümündedir. iletisim@artifizik.com kullanılmaz; METUnic'in e-posta yönlendirmesi Gmail'in kimlik doğrulama kuralına takılıyor (550 5.7.26, Ekim 2026).
+- Sosyal medya hesaplarının (sıra: WhatsApp, Telegram, Instagram, TikTok, Spotify, X, Snapchat, Facebook; hepsi `artifizikcom`) bağlantıları yalnızca alt bilgide durur: `index.html` ve `hakkimda.html`'deki `.alt__sosyal` menüsü (iki dosyada aynı). Soru formunda ve Hakkımda'nın İletişim bölümünde yalnızca kullanıcı adı ve dönen tambur var; oradaki bağlantı düğmeleri 07.12.2026'da site sahibinin isteğiyle kaldırıldı, geri ekleme. Yalnızca düz `<a>` bağlantısı kullanılır; platformların betiği, gömülü düğmesi, akışı ya da piksel kodu eklenmez. WhatsApp bağlantısı (`wa.me/artifizikcom`) 07.12.2026'da site sahibinin isteğiyle açıldı. Spotify bağlantısı `open.spotify.com/user/sercansahin4` (Spotify'da hesap kimliği değiştirilemez; profilde görünen ad artifizikcom). Paylaşım bağlantılarındaki `?si=` izleme ekini adrese yazma.
+- Kullanıcı adının önündeki dönen tambur (`.tambur`, `js/tambur.js`) platform adlarını yazıyla gösterir; platform logoları kullanılmaz (X/Twitter'ın marka kuralları logonun döndürülmesini ve canlandırılmasını yasaklıyor, Instagram yalnızca kendi dosyalarının değiştirilmeden kullanılmasına izin veriyor). Tamburdaki adların sırası alt bilgideki sosyal medya menüsüyle aynıdır; hesap eklenip çıkarılınca yalnızca `tambur__yuz` satırı eklenir ya da silinir, açıyı betik hesaplar. Hız: 1,2 saniyede bir ad değişir, dönüş 0,4 saniye sürer (`js/tambur.js` BEKLEME ve `css/site.css` .tambur--doner geçişi). Tambura `lang="en"` verilir (Türkçe büyük harf kuralı "TikTok"u "TİKTOK" yapıyor). "Hareketi azalt" ayarında ve JavaScript kapalıyken tambur dönmez.
 - Formlara `action="mailto:..."` ya da `http://` hedef yazma. Chrome böyle bir formu görünce adres çubuğundaki kilidi kaldırır ve siteyi "tam olarak güvenli değil" diye gösterir.
 - YouTube videoları yalnızca tıkla-yükle yapısıyla gömülür (`js/harita.js`, youtube-nocookie.com). Oynat'a basılmadan YouTube'a istek gitmez.
 - Bunlardan biri değişirse `hakkimda.html` içindeki Gizlilik bölümünü de güncelle.
@@ -38,7 +42,7 @@
 - `index.html` ana sayfa; `hakkimda.html` hakkımda, iletişim ve gizlilik; `404.html` hata sayfası (kökten başlayan yollar kullanır).
 - `haritalar/<harita>.html` harita sayfası (masaüstünde harita + durak paneli, telefonda durak sayfası). `<body data-harita="...">` hangi veri dosyasının kullanılacağını belirler.
 - `haritalar/<harita>.js` haritanın verisi: hatlar, kontrol köşesi, duraklar (kısa ad, ad, video kimliği, tahmin, yanılgı, görev, eksen, kontrol sorusu ve cevabı). Ana sayfadaki soru formu da bu dosyaları kullanır.
-- `js/harita.js` haritayı ve durak panelini çizer; `js/soru.js` soru formunu çalıştırır.
+- `js/harita.js` haritayı ve durak panelini çizer; `js/soru.js` soru formunu çalıştırır; `js/tambur.js` kullanıcı adının önündeki dönen tamburu döndürür (ana sayfa ve Hakkımda).
 - `hg/` ve benzeri kısa kod klasörleri: basılı QR kodlarının açtığı yönlendirme sayfaları (`KISA-ADRESLER.md`).
 - `notlar/<harita>-a3.pdf` (öğrenci sürümü) ve `notlar/<harita>-cevap-anahtari.pdf`.
 - `css/site.css` bütün stiller; `fonts/` yazı tipleri ve OFL lisansları; `_config.yml` README.md, CLAUDE.md ve KISA-ADRESLER.md'nin sitede yayınlanmasını engeller.
@@ -60,7 +64,6 @@
 - A3 PDF'leri: `notlar/hareket-grafikleri-a3.pdf` ve `notlar/hareket-grafikleri-cevap-anahtari.pdf`. Eklenince `index.html` ve `haritalar/hareket-grafikleri.html` içindeki "yakında" düğmelerini yorumlardaki bağlantılarla değiştir; harita sayfasındaki `<noscript>` metnine "A3 haritayı PDF olarak indirebilirsin." cümlesini geri ekle.
 - Veri dosyasında `video` kimlikleri.
 - `[Sıradaki konu]` kartları.
-- iletisim@artifizik.com için e-posta yönlendirmesi.
 
 ## Bekleyen kararlar (kendiliğinden doldurma)
 - Öğretmenlere yönelik bölüm (ana sayfadaki "Öğretmen misin?" bandı, menüdeki "Öğretmenler için", Hakkımda'daki "Öğretmenler ve okullar") ve Hakkımda'daki tanıtım cümlesi 15.10.2026'da kaldırıldı. Site sahibi yeniden karar verene kadar bunları geri ekleme, yerlerine metin de yazma. Bandın stilleri `css/site.css` içinde `.ogretmen` olarak duruyor.

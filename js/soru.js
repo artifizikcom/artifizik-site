@@ -1,6 +1,7 @@
 // "Takıldığın yeri sor" formu.
-// GitHub Pages form verisi alamadığı için mesaj bir sunucuya gitmez: "Soruyu gönder",
-// öğrencinin e-posta uygulamasını konu ve metni hazır doldurulmuş olarak açar.
+// GitHub Pages form verisi alamadığı için mesaj bir sunucuya gitmez: "Soruyu kopyala",
+// soruyu hazır bir metin olarak öğrencinin panosuna kopyalar; öğrenci metni formun altındaki
+// hesaplardan birine yapıştırıp gönderir. Formda e-posta yok (07.12.2026, CLAUDE.md).
 // Durak listesi haritalar/*.js veri dosyalarından doldurulur.
 
 (function () {
@@ -9,8 +10,8 @@
   var form = document.getElementById('soru');
   if (!form) return;
 
-  var adres = form.getAttribute('data-adres');
   var secim = form.querySelector('#durak');
+  var durum = form.querySelector('#soru-durum');
   var digerSecenek = secim.querySelector('option[value="diger"]');
 
   (window.HARITALAR || []).forEach(function (harita) {
@@ -39,15 +40,51 @@
     var tahmin = form.querySelector('#tahmin').value.trim();
     var durakMetni = secim.options[secim.selectedIndex].textContent;
 
-    var konu = 'Artı Fizik sorusu: ' + durakMetni;
-    var govde =
-      'Harita ve durak: ' + durakMetni + '\r\n\r\n' +
-      'Neyi anlamadım:\r\n' + neyi + '\r\n\r\n' +
-      'Tahminim:\r\n' + (tahmin || '-') + '\r\n';
+    var metin =
+      'Artı Fizik sorusu\n' +
+      'Harita ve durak: ' + durakMetni + '\n\n' +
+      'Neyi anlamadım:\n' + neyi + '\n\n' +
+      'Tahminim:\n' + (tahmin || '-');
 
-    window.location.href =
-      'mailto:' + adres +
-      '?subject=' + encodeURIComponent(konu) +
-      '&body=' + encodeURIComponent(govde);
+    kopyala(metin).then(function () {
+      goster('Soru kopyalandı. Aşağıdaki hesaplardan birini açıp mesaj olarak yapıştır.');
+    }, function () {
+      goster('Kopyalanamadı. Sorunu aşağıdaki hesaplardan birine doğrudan yazabilirsin.');
+    });
   });
+
+  function goster(yazi) {
+    durum.textContent = yazi;
+    durum.hidden = false;
+  }
+
+  // Önce tarayıcının pano arayüzü; yoksa ya da izin vermezse eski yöntem.
+  function kopyala(metin) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(metin).catch(function () {
+        return eskiYontem(metin);
+      });
+    }
+    return eskiYontem(metin);
+  }
+
+  function eskiYontem(metin) {
+    return new Promise(function (coz, reddet) {
+      var alan = document.createElement('textarea');
+      alan.value = metin;
+      alan.setAttribute('readonly', '');
+      alan.style.position = 'fixed';
+      alan.style.top = '-1000px';
+      document.body.appendChild(alan);
+      alan.select();
+      var tamam = false;
+      try {
+        tamam = document.execCommand('copy');
+      } catch (hata) {
+        tamam = false;
+      }
+      document.body.removeChild(alan);
+      if (tamam) coz(); else reddet();
+    });
+  }
 })();

@@ -970,6 +970,86 @@ img {
   line-height: 1.5;
 }
 
+/* Soru formunun altındaki kullanıcı adı satırı (bağlantılar alt bilgide). */
+.kanallar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cizgi);
+}
+
+.kanallar__ad,
+.metin .kanallar__ad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--murekkep);
+  font-size: 17px;
+}
+
+/* Dönen tambur: platform adları silindirin yüzlerine dizilir, js/tambur.js döndürür.
+   Etiket hapının renkleri; IBM Plex Mono büyük harf. */
+.tambur {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: calc(11ch + 36px);
+  height: 34px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--seftali);
+  color: var(--vurgu-metin);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  perspective: 300px;
+  box-shadow: inset 0 7px 6px -6px rgba(27, 36, 51, 0.28), inset 0 -7px 6px -6px rgba(27, 36, 51, 0.28);
+}
+
+/* Üst ve alt kenarda silindirin kıvrımı gibi solma */
+.tambur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, var(--seftali) 0%, rgba(251, 230, 214, 0) 26%, rgba(251, 230, 214, 0) 74%, var(--seftali) 100%);
+  pointer-events: none;
+}
+
+.tambur__govde {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.tambur__yuz {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* JavaScript yoksa ya da "hareketi azalt" açıksa yalnızca ilk ad */
+.tambur__yuz + .tambur__yuz {
+  visibility: hidden;
+}
+
+.tambur--doner .tambur__yuz {
+  visibility: visible;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.tambur--doner .tambur__govde {
+  transition: transform 0.4s cubic-bezier(0.5, -0.15, 0.25, 1.25);
+}
+
 @media (max-width: 1000px) {
   .ikili {
     grid-template-columns: 1fr;
@@ -1076,6 +1156,19 @@ img {
 
 .alt nav a {
   text-decoration: none;
+}
+
+/* Alt menü ve altında sosyal medya hesapları */
+.alt__baglantilar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.alt .alt__sosyal {
+  gap: 10px 22px;
+  font-size: 14px;
 }
 
 .alt__kunye {
