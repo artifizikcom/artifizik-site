@@ -1,9 +1,9 @@
 // Harita sayfası.
 // <body data-harita="..."> ile seçilen haritanın verisini (haritalar/<harita>.js) okur;
 // hatları ve durakları çizer, seçili durağın panelini doldurur.
-// Adresler: <harita>.html#durak-<kimlik>. Basılı A3'teki QR kodları bu adresleri açar.
+// Adresler: <harita>.html#durak-<kimlik>. Basılı materyallerdeki QR kodları kısa adresler üzerinden bu adresleri açar.
 // Videolar oynat düğmesine basılana kadar YouTube'dan yüklenmez (youtube-nocookie.com).
-// Masaüstü paneli tasarımdaki "A3 harita sayfası"nı, telefon görünümü "Durak sayfası"nı izler:
+// Masaüstü paneli tasarımdaki "harita sayfası"nı, telefon görünümü "Durak sayfası"nı izler:
 // .yalniz-masaustu ve .yalniz-mobil sınıfları blokların hangi ekranda görüneceğini belirler.
 
 (function () {
@@ -240,9 +240,7 @@
       tahmin +
       '<div class="bilgi bilgi--yanilgi"><div class="bilgi__etiket">Yaygın yanılgı</div>' +
         '<div class="bilgi__metin bilgi__metin--orta">“' + kac(d.yanilgi) + '”</div></div>' +
-      '<div class="bilgi"><div class="bilgi__etiket">Görev: basılı A3\'te</div>' +
-        '<div class="bilgi__metin">' + kac(d.gorev) + '</div>' +
-        (d.eksen ? eksenSvg(d.eksen) : '') + '</div>' +
+      // "Görev" bölümü 12.12.2026'da A3 siteden kaldırılınca kaldırıldı (veri dosyasındaki gorev ve eksen alanları kullanılmıyor).
       '<div class="bilgi bilgi--kontrol yalniz-masaustu"><div class="bilgi__etiket">Kontrol sorusu</div>' +
         '<div class="bilgi__metin bilgi__metin--orta">' + kac(d.soru) + '</div>' +
         (durum.cevapAcik ? '<div class="cevap" id="cevap">' + kac(d.cevap) + '</div>' : '') +

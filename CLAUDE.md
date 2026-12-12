@@ -6,13 +6,13 @@
 - Hedef kitle lise öğrencileri. Pilot harita (Hareket grafikleri) 10. sınıf Kuvvet ve Hareket ünitesine aittir (FİZ.10.1.1). Diğer kapsam ve sınıf düzeyi kararları henüz kesin değil; bunları varsayma.
 
 ## Tasarım (değiştirme)
-- Tasarım kaynağı: "Artı Fizik — Web Sitesi Önizleme" tasarımı (27.09.2026; 10. sınıf etiketi ve telif ibaresi sonradan işlendi). Ana sayfa, A3 harita sayfası ve telefonda açılan durak sayfası bu tasarımın birebir karşılığıdır. 12.12.2026'da site sahibinin seçimiyle yazı tipleri ve etiket dili değişti ("B · Defter" seçeneği); renkler, sayfa düzeni ve metro haritası aynı kaldı.
+- Tasarım kaynağı: "Artı Fizik — Web Sitesi Önizleme" tasarımı (27.09.2026; 10. sınıf etiketi ve telif ibaresi sonradan işlendi). Ana sayfa, harita sayfası ve telefonda açılan durak sayfası bu tasarımın birebir karşılığıdır. 12.12.2026'da site sahibinin seçimiyle yazı tipleri ve etiket dili değişti ("B · Defter" seçeneği); renkler, sayfa düzeni ve metro haritası aynı kaldı.
 - Kendi başına yeni bir görsel dil, renk, yazı tipi ya da sayfa düzeni önerme veya uygulama. Yeni sayfalar mevcut bileşenlerle ve `css/site.css` içindeki değişkenlerle yapılır. Tasarımda değişiklik yalnızca kullanıcı açıkça isterse yapılır.
 - Renkler: kâğıt `#f5f1e8`, kart `#fffdf8`, mürekkep `#1b2433`, turuncu vurgu `#d9651b` (ana hat), koyu turuncu `#b04a0c` (seçili durak), mavi `#1f5fa8` (ileri hat), yeşil `#2f7d5b`. Kareli kâğıt dokusu `.kareli` ve `.kareli-acik` sınıflarında.
 - Yazı tipleri (12.12.2026): Zilla Slab (başlıklar; yalnız 700) ve Fira Sans (metin ve etiketler; 400, 400 italik, 500, 600, 700). `fonts/` klasöründen yüklenir; dosyalar Türkçe harfleri, Yunan harflerini ve fizik işaretlerini (−, ×, ², ₀, →) kapsayacak biçimde kırpılmıştır. Yeni bir karakter gerekirse kırpılmış dosyada olup olmadığını kontrol et. Zilla Slab'da küçük Yunan harfleri (θ, λ, α) yok; başlıkta gerekirse Fira Sans'tan gelir. Eş aralıklı (monospace) yazı tipi kullanılmaz.
 - Etiket dili (12.12.2026): etiketler normal yazımla yazılır; büyük harfli, harf aralığı açılmış ya da araya nokta (·) konmuş etiket dizisi kullanılmaz. Durak numarası haritadaki durak halkasıyla gösterilir (`.durak-no`, seçili durak `.durak-no--secili`). Öğretim programı kodu hat rozetinde durur (`.hat-rozeti`, ör. FİZ.10.1.1). Düğmelere süs oku eklenmez; ok yalnızca yön bildirdiğinde (önceki/sonraki durak) kullanılır. Eksen adlarında nicelik simgesi eğik, birim dik yazılır: *x* (m) (`.svg-nicelik`). Platform adları kendi yazımlarıyla yazılır (YouTube, WhatsApp, TikTok).
 - SVG çizimlerindeki renkler doğrudan yazılıdır. Vurgu rengi değişirse SVG'lerdeki `#d9651b` değerlerini de güncelle.
-- Henüz yayında olmayan bir dosyanın düğmesi (ör. A3 PDF) `href`'siz `<a>` ve `.dugme--yakinda` sınıfıyla, "yakında" ekiyle gösterilir (ör. "A3 PDF yakında"). Dosya eklenince `href` verilir ve sınıf kaldırılır.
+- Henüz yayında olmayan bir dosyanın düğmesi (ör. ders notları) `href`'siz `<a>` ve `.dugme--yakinda` sınıfıyla, "yakında" ekiyle gösterilir (ör. "Ders notları yakında"). Dosya eklenince `href` verilir ve sınıf kaldırılır.
 - Alt bilgideki telif satırı bütün sayfalarda aynıdır: "artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır."
 
 ## Git düzeni
@@ -27,7 +27,8 @@
 - Ticari yönlendirme yok: reklam, sponsor, ücretli ürün, kurs ya da hizmet bağlantısı eklenmez; özel ders çağrışımı yapan ifade kullanılmaz.
 - Sorulara yanıt süresi taahhüt edilmez. Hakkımda › İletişim'de: "Tüm mesajlarını okuyacağım ama yanıt vermem biraz zaman alabilir." Site öğrenciye "sen" diye hitap eder; "siz" kullanılmaz.
 - İletişim (07.12.2026, site sahibinin kararı): öğrenciler yardıma ihtiyaç duyduklarında site sahibine kolayca ulaşabilmeli; bunun için aynı kullanıcı adlı (artifizikcom) sosyal medya hesapları gösterilir. Soru formunda e-posta yok; e-posta adresi yalnızca Hakkımda'nın İletişim bölümünde durur. Soru formunun notu ("Gönder'e basınca e-posta uygulaman…", "mesaj kendi e-posta adresinden gider", "Ödev çözülmez", "birebir ders verilmez") bu nedenle kaldırıldı. Bunları ya da öğrencinin yardım istemesini geri çeviren, sınırlayan benzer cümleleri geri ekleme. Formun açıklamasındaki "Sık gelen sorular yeni videolara dönüşür." cümlesi de site sahibinin isteğiyle kaldırıldı.
-- Sitede henüz olmayan bir içeriğe (ör. simülasyon rehberi) metinde gönderme yapılmaz.
+- Sitede henüz olmayan bir içeriğe (ör. simülasyon rehberi, henüz yayımlanmamış ders notları) metinde gönderme yapılmaz; yalnızca "yakında" düğmesi kullanılabilir.
+- A3 kaldırıldı (12.12.2026, site sahibinin kararı): A3 haritalar, A3 PDF ve cevap anahtarı düğmeleri, "A3 nasıl kullanılır?" bölümü, "Basılı ve dijital" rozeti ve durak panelindeki "Görev" bölümü siteden kaldırıldı. Yerine durak başına ders notları gelecek (bir video, bir ders notu, bir QR adresi). A3'ü ya da görev bölümünü geri ekleme. Ana başlık: "Fiziği durak durak gör. Kendi hızında yürü."
 - Fizik doğruluğu en yüksek önceliktir. Birimleri kontrol et, grafiklerde eksen ve işaret kurallarını açıkça yaz (ör. "ileri yön +"), emin olmadığın bir sonucu kesinmiş gibi sunma.
 - Kazanım kodları ve ifadeleri yalnızca TYMM fizik öğretim programından birebir alınır; asla tahmin edilmez. Program elinde yoksa kullanıcıdan iste.
 
@@ -44,29 +45,28 @@
 ## Dosya düzeni
 - `index.html` ana sayfa; `hakkimda.html` hakkımda, iletişim ve gizlilik; `404.html` hata sayfası (kökten başlayan yollar kullanır).
 - `haritalar/<harita>.html` harita sayfası (masaüstünde harita + durak paneli, telefonda durak sayfası). `<body data-harita="...">` hangi veri dosyasının kullanılacağını belirler.
-- `haritalar/<harita>.js` haritanın verisi: hatlar, kontrol köşesi, duraklar (kısa ad, ad, video kimliği, tahmin, yanılgı, görev, eksen, kontrol sorusu ve cevabı).
+- `haritalar/<harita>.js` haritanın verisi: hatlar, kontrol köşesi, duraklar (kısa ad, ad, video kimliği, tahmin, yanılgı, kontrol sorusu ve cevabı; `gorev` ve `eksen` alanları 12.12.2026'dan beri gösterilmiyor).
 - `js/harita.js` haritayı ve durak panelini çizer.
 - `hg/` ve benzeri kısa kod klasörleri: basılı QR kodlarının açtığı yönlendirme sayfaları (`KISA-ADRESLER.md`).
-- `notlar/<harita>-a3.pdf` (öğrenci sürümü) ve `notlar/<harita>-cevap-anahtari.pdf`.
+- Ders notlarının dosya adları ve yerleri, ilk ders notu hazırlanınca belirlenecek.
 - `css/site.css` bütün stiller; `fonts/` yazı tipleri ve OFL lisansları; `_config.yml` README.md, CLAUDE.md ve KISA-ADRESLER.md'nin sitede yayınlanmasını engeller.
 - Dosya adlarında Türkçe karakter ve boşluk kullanma.
 
 ## Durak adresleri ve kısa adresler (QR)
 - Her durağın sitedeki adresi: `haritalar/<harita>.html#durak-<kimlik>` (ör. `#durak-2`, ileri durak için `#durak-ileri`).
-- Basılı A3'teki QR kodları bu adrese değil, kısa adrese gider: `artifizik.com/<harita kodu>/<durak>` (ör. `artifizik.com/hg/2`). `hg/2/index.html` ziyaretçiyi durağa yönlendirir.
+- Basılı materyallerdeki QR kodları bu adrese değil, kısa adrese gider: `artifizik.com/<harita kodu>/<durak>` (ör. `artifizik.com/hg/2`). `hg/2/index.html` ziyaretçiyi durağa yönlendirir.
 - Basılmış bir kısa kodu, klasörünü ya da durak kimliğini asla değiştirme veya silme. Site yapısı değişirse yalnızca yönlendirme sayfasındaki hedef güncellenir. Tablo ve adımlar: `KISA-ADRESLER.md`.
 
 ## Yeni harita ekleme
-1. `haritalar/hareket-grafikleri.html` ve `.js` dosyalarını yeni adla kopyala; HTML'de başlığı, iz bağlantısını, PDF adlarını ve `data-harita` değerini değiştir.
-2. Veri dosyasında hatların noktalarını ve durakların x, y konumlarını basılı A3 ile aynı düzende gir (harita 860 × 608 piksel).
+1. `haritalar/hareket-grafikleri.html` ve `.js` dosyalarını yeni adla kopyala; HTML'de başlığı, iz bağlantısını ve `data-harita` değerini değiştir.
+2. Veri dosyasında hatların noktalarını ve durakların x, y konumlarını gir (harita 860 × 608 piksel).
 3. Ana sayfadaki "Haritalar" kartlarına yeni kartı ekle (ana sayfa artık harita veri dosyalarını yüklemiyor; soru formu kaldırıldı).
 4. Haritaya bir kısa kod seç ve `KISA-ADRESLER.md`'deki adımlarla yönlendirme sayfalarını oluştur.
-5. Yayından önce kontrol et: telefon genişliği, kısa adresler, bütün bağlantılar ve PDF'ler.
+5. Yayından önce kontrol et: telefon genişliği, kısa adresler ve bütün bağlantılar.
 
 ## Yayından önce eksikler
-- A3 PDF'leri: `notlar/hareket-grafikleri-a3.pdf` ve `notlar/hareket-grafikleri-cevap-anahtari.pdf`. Eklenince `index.html` ve `haritalar/hareket-grafikleri.html` içindeki "yakında" düğmelerini yorumlardaki bağlantılarla değiştir; harita sayfasındaki `<noscript>` metnine "A3 haritayı PDF olarak indirebilirsin." cümlesini geri ekle.
+- Ders notları: yayımlanınca `index.html` ve `haritalar/hareket-grafikleri.html` içindeki "Ders notları yakında" düğmelerine bağlantı verilir.
 - Veri dosyasında `video` kimlikleri.
-- A3 PDF yayına girince ana sayfadaki tanıtım metnine ve "Haritayı yazdır" adımına haritanın indirilebileceğini ekle (PDF yokken bu iki yerde indirmeden söz edilmiyor).
 - `[Sıradaki konu]` kartları.
 
 ## Bekleyen kararlar (kendiliğinden doldurma)

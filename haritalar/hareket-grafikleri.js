@@ -1,12 +1,12 @@
 // Hareket grafikleri haritasının verisi (pilot harita).
-// Hem harita sayfası hem de ana sayfadaki "Takıldığın yeri sor" formu bu dosyayı kullanır.
 //
 // ÖNEMLİ: Durakların "kimlik" değerleri adreslerde kullanılır (hareket-grafikleri.html#durak-2).
-// Basılı A3'teki QR kodları kısa adreslere gider (artifizik.com/hg/2); hg/2/index.html ziyaretçiyi
+// Basılı materyallerdeki QR kodları kısa adreslere gider (artifizik.com/hg/2); hg/2/index.html ziyaretçiyi
 // bu adrese yönlendirir. Kimlikleri değiştirme. Ayrıntı: KISA-ADRESLER.md
 //
 // video: YouTube video kimliği (adresteki v= kısmından sonraki kod). Boşsa "Video hazırlanıyor" görünür.
 // x, y: durağın 860 × 608 piksellik harita üzerindeki merkezi.
+// gorev, eksen: 12.12.2026'dan beri sitede gösterilmiyor (A3 kaldırıldı); içerik olarak saklanıyor.
 
 (window.HARITALAR = window.HARITALAR || []).push({
   kimlik: "hareket-grafikleri",
@@ -15,8 +15,6 @@
   // Kazanım kodları yalnızca TYMM fizik öğretim programından birebir alınır.
   // FİZ.10.1.1. Yatay doğrultuda sabit hızlı hareket ile ilgili tümevarımsal akıl yürütebilme
   altBaslik: "10. sınıf, Kuvvet ve Hareket ünitesi, FİZ.10.1.1",
-  pdfOgrenci: "../notlar/hareket-grafikleri-a3.pdf",
-  pdfCevap: "../notlar/hareket-grafikleri-cevap-anahtari.pdf",
 
   hatlar: [
     { tur: "ana", noktalar: "80,470 220,470 360,470 460,370 800,370" },

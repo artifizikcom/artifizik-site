@@ -1,6 +1,6 @@
 # Kısa adresler (basılı QR kodları)
 
-Basılı A3'lerdeki QR kodları sitenin iç adreslerine değil, kısa adreslere gider. Kısa adres küçük bir yönlendirme sayfasıdır ve ziyaretçiyi haritadaki durağa götürür. Site yapısı değişse bile basılı kâğıtlar çalışmaya devam eder.
+Basılı materyallerdeki (daha önce basılan A3 föyler, ileride ders notları) QR kodları sitenin iç adreslerine değil, kısa adreslere gider. Kısa adres küçük bir yönlendirme sayfasıdır ve ziyaretçiyi haritadaki durağa götürür. Site yapısı değişse bile basılı kâğıtlar çalışmaya devam eder.
 
 **Kural:** Bir kısa kod bir kez basıldıktan sonra asla değiştirilmez ve silinmez. Site yapısı değişirse yalnızca yönlendirme sayfasındaki hedef adres güncellenir.
 
@@ -25,7 +25,7 @@ Biçim: `artifizik.com/<harita kodu>/<durak>` → klasör: `<harita kodu>/<durak
 | artifizik.com/hg/6 | /haritalar/hareket-grafikleri.html#durak-6 |
 | artifizik.com/hg/ileri | /haritalar/hareket-grafikleri.html#durak-ileri |
 
-QR kodu üretilmiş olanlar: `hg/2` ve `hg/3` (Konum-zaman grafiği A3 ders takip föyü).
+QR kodu üretilmiş ve basılmış olanlar: `hg/2` ve `hg/3` (Konum-zaman grafiği A3 ders takip föyü, Ekim 2026). A3'ler 12.12.2026'da siteden kaldırıldı ama bu basılı föyler hâlâ kullanılıyor olabilir; bu adresler korunur.
 
 ## Yeni harita eklerken
 
