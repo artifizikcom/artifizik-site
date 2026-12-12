@@ -203,6 +203,11 @@
     }
     video += '</div>';
 
+    // Kaydırmalı durak sayfası (veri dosyasındaki "sayfa" alanı): video kutusunun hemen altında.
+    var sayfaBagi = d.sayfa
+      ? '<a class="dugme-cerceve durak-sayfasi-bagi" href="' + kac(d.sayfa) + '">Adım adım anlatım</a>'
+      : '';
+
     var tahmin = '';
     if (d.tahmin) {
       var t = d.tahmin;
@@ -237,6 +242,7 @@
       '<h2 class="panel__ad" id="durak-adi" tabindex="-1">' + kac(d.ad) + '</h2>' +
       ilerlemeSvg(d) +
       video +
+      sayfaBagi +
       tahmin +
       '<div class="bilgi bilgi--yanilgi"><div class="bilgi__etiket">Yaygın yanılgı</div>' +
         '<div class="bilgi__metin bilgi__metin--orta">“' + kac(d.yanilgi) + '”</div></div>' +

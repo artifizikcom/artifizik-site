@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konum-zaman grafiği çizmek | Artı Fizik</title>
+  <meta name="description" content="Hareket grafikleri, Durak 2: Düz yolda giden bir arabanın konum-zaman grafiğini, aşağı kaydırdıkça zamanı ilerleterek adım adım çiziyoruz.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/site.css">
+  <script src="../../js/kaydirmali-durak.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#sahne">Durağa geç</a>
+
+  <header class="ust harita-ust">
+    <div class="kap kap--genis ust__ic">
+      <div class="harita-ust__sol">
+        <a class="marka" href="../../index.html">
+          <svg width="32" height="32" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <span>Artı Fizik</span>
+        </a>
+        <nav class="iz" aria-label="Konum">
+          <a href="../../index.html#haritalar">Haritalar</a><span aria-hidden="true">/</span><span>10. sınıf</span><span aria-hidden="true">/</span><a href="../hareket-grafikleri.html#durak-2">Hareket grafikleri</a><span aria-hidden="true">/</span><span aria-current="page">Durak 2</span>
+        </nav>
+      </div>
+      <a class="dugme-cerceve haritayi-gor" href="../hareket-grafikleri.html#durak-2">Haritayı gör</a>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sahne" id="sahne" aria-labelledby="durak-adi">
+      <div class="sahne__sabit">
+
+        <div class="sahne__baslik">
+          <svg class="hat-ilerleme" viewBox="0 0 354 44" role="img" aria-label="Hattaki ilerleme: durak 2 / 6">
+            <line x1="16" y1="22" x2="338" y2="22" stroke="#ddd5c3" stroke-width="6" stroke-linecap="round"/>
+            <line x1="16" y1="22" x2="80.4" y2="22" stroke="#d9651b" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="16" cy="22" r="9" fill="#fffdf8" stroke="#d9651b" stroke-width="4"/>
+            <circle cx="80.4" cy="22" r="13" fill="#b04a0c"/>
+            <text x="80.4" y="27" text-anchor="middle" class="svg-govde svg-rakam" font-weight="700" font-size="13" fill="#ffffff">2</text>
+            <circle cx="144.8" cy="22" r="9" fill="#fffdf8" stroke="#cfc6b2" stroke-width="4"/>
+            <circle cx="209.2" cy="22" r="9" fill="#fffdf8" stroke="#cfc6b2" stroke-width="4"/>
+            <circle cx="273.6" cy="22" r="9" fill="#fffdf8" stroke="#cfc6b2" stroke-width="4"/>
+            <circle cx="338" cy="22" r="9" fill="#fffdf8" stroke="#cfc6b2" stroke-width="4"/>
+          </svg>
+          <div class="sahne__etiket etiket"><span>Hareket grafikleri</span><span class="hat-rozeti">FİZ.10.1.1</span></div>
+          <h1 id="durak-adi"><span class="durak-no durak-no--secili"><span class="gorunmez">Durak </span>2</span>Konum-zaman grafiği çizmek</h1>
+        </div>
+
+        <div class="sahne__gorsel kareli-acik" id="kart">
+          <div class="olcum" aria-hidden="true"><span><i>t</i> = <b id="t-deger">5,0</b> s</span><span><i>x</i> = <b id="x-deger">50</b> m</span></div>
+
+          <svg class="cizim-yol" viewBox="0 0 380 100" role="img" aria-label="Düz bir yol. O noktası referans noktası, sağa doğru yön ileri yön (+). Yol 0'dan 50 metreye kadar 10 metrede bir işaretli; araba bu yolda + yönde ilerliyor.">
+            <text class="etk" x="268" y="22" text-anchor="end" font-size="13" fill="#4a5363">ileri yön (+)</text>
+            <path d="M276 17H346M338 11l8 6-8 6" fill="none" stroke="#4a5363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="28" y1="66" x2="28" y2="30" stroke="#1b2433" stroke-width="2"/>
+            <text class="etk" x="28" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2433">O</text>
+            <line class="yol-cizgi" x1="10" y1="66" x2="372" y2="66" stroke="#1b2433" stroke-width="3" stroke-linecap="round"/>
+            <g stroke="#4a5363" stroke-width="1.5">
+              <line x1="28" y1="66" x2="28" y2="74"/><line x1="88" y1="66" x2="88" y2="74"/><line x1="148" y1="66" x2="148" y2="74"/>
+              <line x1="208" y1="66" x2="208" y2="74"/><line x1="268" y1="66" x2="268" y2="74"/><line x1="328" y1="66" x2="328" y2="74"/>
+            </g>
+            <g class="svg-rakam" fill="#4a5363" text-anchor="middle">
+              <text class="etk" x="28" y="91" font-size="13">0</text><text class="etk" x="88" y="91" font-size="13">10</text><text class="etk" x="148" y="91" font-size="13">20</text>
+              <text class="etk" x="208" y="91" font-size="13">30</text><text class="etk" x="268" y="91" font-size="13">40</text><text class="etk" x="328" y="91" font-size="13">50</text>
+            </g>
+            <text class="etk" x="378" y="91" text-anchor="end" font-size="13" fill="#4a5363"><tspan class="svg-nicelik">x</tspan> (m)</text>
+            <text class="cagri etk" x="150" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#b04a0c">Yol dümdüz</text>
+            <g id="izler" fill="#d9651b" stroke="#fffdf8" stroke-width="1.5">
+              <circle cx="28" cy="66" r="4"/><circle cx="88" cy="66" r="4"/><circle cx="148" cy="66" r="4"/>
+              <circle cx="208" cy="66" r="4"/><circle cx="268" cy="66" r="4"/><circle cx="328" cy="66" r="4"/>
+            </g>
+            <g id="araba" transform="translate(328 0)">
+              <rect x="-22" y="42" width="44" height="18" rx="5" fill="#1f5fa8"/>
+              <circle cx="-11" cy="62" r="6" fill="#1b2433"/>
+              <circle cx="11" cy="62" r="6" fill="#1b2433"/>
+              <circle cx="0" cy="66" r="3.5" fill="#d9651b" stroke="#fffdf8" stroke-width="1.5"/>
+            </g>
+          </svg>
+
+          <svg class="cizim-grafik" viewBox="0 0 380 270" role="img" aria-label="Konum-zaman grafiği. Yatay eksende zaman t (s), düşey eksende konum x (m). 0, 1, 2, 3, 4 ve 5. saniyelerdeki konumlar 0, 10, 20, 30, 40 ve 50 metre; noktalar birleştirilince yükselen bir doğru çıkıyor.">
+            <g stroke="#e6dfd0" stroke-width="1">
+              <line x1="102" y1="28" x2="102" y2="228"/><line x1="152" y1="28" x2="152" y2="228"/><line x1="202" y1="28" x2="202" y2="228"/>
+              <line x1="252" y1="28" x2="252" y2="228"/><line x1="302" y1="28" x2="302" y2="228"/><line x1="352" y1="28" x2="352" y2="228"/>
+              <line x1="52" y1="194.67" x2="352" y2="194.67"/><line x1="52" y1="161.33" x2="352" y2="161.33"/><line x1="52" y1="128" x2="352" y2="128"/>
+              <line x1="52" y1="94.67" x2="352" y2="94.67"/><line x1="52" y1="61.33" x2="352" y2="61.33"/><line x1="52" y1="28" x2="352" y2="28"/>
+            </g>
+            <line x1="52" y1="228" x2="364" y2="228" stroke="#4a5363" stroke-width="2"/>
+            <line x1="52" y1="228" x2="52" y2="18" stroke="#4a5363" stroke-width="2"/>
+            <g class="svg-rakam" fill="#4a5363" text-anchor="middle">
+              <text class="etk" x="52" y="248" font-size="13">0</text><text class="etk" x="102" y="248" font-size="13">1</text><text class="etk" x="152" y="248" font-size="13">2</text>
+              <text class="etk" x="202" y="248" font-size="13">3</text><text class="etk" x="252" y="248" font-size="13">4</text><text class="etk" x="302" y="248" font-size="13">5</text>
+              <text class="etk" x="352" y="248" font-size="13">6</text>
+            </g>
+            <g class="svg-rakam" fill="#4a5363" text-anchor="end">
+              <text class="etk" x="44" y="232.5" font-size="13">0</text><text class="etk" x="44" y="199.2" font-size="13">10</text><text class="etk" x="44" y="165.8" font-size="13">20</text>
+              <text class="etk" x="44" y="132.5" font-size="13">30</text><text class="etk" x="44" y="99.2" font-size="13">40</text><text class="etk" x="44" y="65.8" font-size="13">50</text>
+              <text class="etk" x="44" y="32.5" font-size="13">60</text>
+            </g>
+            <text class="etk" x="378" y="218" text-anchor="end" font-size="13" fill="#4a5363"><tspan class="svg-nicelik">t</tspan> (s)</text>
+            <text class="etk" x="60" y="16" font-size="13" fill="#4a5363"><tspan class="svg-nicelik">x</tspan> (m)</text>
+            <line id="kilavuz-t" x1="302" y1="61.33" x2="302" y2="228" stroke="#b04a0c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0"/>
+            <line id="kilavuz-x" x1="302" y1="61.33" x2="52" y2="61.33" stroke="#b04a0c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0"/>
+            <line id="cizgi" x1="52" y1="228" x2="302" y2="61.33" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/>
+            <g id="olcumler" fill="#d9651b" stroke="#fffdf8" stroke-width="2">
+              <circle cx="52" cy="228" r="5.5"/><circle cx="102" cy="194.67" r="5.5"/><circle cx="152" cy="161.33" r="5.5"/>
+              <circle cx="202" cy="128" r="5.5"/><circle cx="252" cy="94.67" r="5.5"/><circle cx="302" cy="61.33" r="5.5"/>
+            </g>
+            <circle id="halka" cx="302" cy="61.33" r="8" fill="none" stroke="#b04a0c" stroke-width="2.5" opacity="0"/>
+            <text class="cagri etk" x="196" y="172" font-size="14" font-weight="700" fill="#b04a0c">Çizgi yükseliyor</text>
+          </svg>
+        </div>
+
+        <div class="sahne__tablo">
+          <div class="tablo" aria-hidden="true">
+            <div class="tablo__bas"><i>t</i> (s)</div><div class="tablo__bas"><i>x</i> (m)</div>
+            <div class="tablo__t" data-k="0">0</div><div class="tablo__x" data-k="0">0</div>
+            <div class="tablo__t" data-k="1">1</div><div class="tablo__x" data-k="1">10</div>
+            <div class="tablo__t" data-k="2">2</div><div class="tablo__x" data-k="2">20</div>
+            <div class="tablo__t" data-k="3">3</div><div class="tablo__x" data-k="3">30</div>
+            <div class="tablo__t" data-k="4">4</div><div class="tablo__x" data-k="4">40</div>
+            <div class="tablo__t" data-k="5">5</div><div class="tablo__x" data-k="5">50</div>
+          </div>
+          <table class="gorunmez">
+            <caption>Arabanın her saniyedeki konumu</caption>
+            <thead><tr><th scope="col">t (s)</th><th scope="col">x (m)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td></tr><tr><td>1</td><td>10</td></tr><tr><td>2</td><td>20</td></tr>
+              <tr><td>3</td><td>30</td></tr><tr><td>4</td><td>40</td></tr><tr><td>5</td><td>50</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sahne__metin">
+          <div class="anlatim">
+            <article class="anlatim__adim">
+              <h2>Önce bir referans noktası</h2>
+              <p>Konumu hep bir yere göre söylüyoruz. Burada o yer O noktası, yani referans noktamız. Sağa doğru olan yönü de +&nbsp;yön seçtik. Kronometreyi başlattığımız anda (<i>t</i>&nbsp;=&nbsp;0) araba tam O'nun hizasında.</p>
+            </article>
+            <article class="anlatim__adim">
+              <h2>Her saniye bir ölçüm</h2>
+              <p><span data-hareketli="Kaydırdıkça zaman akıyor, araba da + yönde ilerliyor.">Zaman akarken araba + yönde ilerliyor.</span> Her saniye arabanın konumunu okuyup tabloya yazıyoruz. Tablodaki her satır grafikte bir nokta oluyor: yatayda zaman (<i>t</i>), düşeyde konum (<i>x</i>).</p>
+            </article>
+            <article class="anlatim__adim">
+              <h2>Noktaları birleştiriyoruz</h2>
+              <p>Araba iki ölçümün arasında da yol aldı. <span data-hareketli="Kaydırırken gördüğün halka, o anlarda da aynı çizginin üstündeydi.">O anlardaki konumları da aynı çizginin üstüne düşüyor.</span> Bu yüzden noktaları birleştirebiliyoruz; ortaya çıkan çizgi arabanın konum-zaman grafiği.</p>
+            </article>
+            <article class="anlatim__adim">
+              <h2>Yol düz, çizgi yükseliyor</h2>
+              <p>Yol dümdüz ama çizgi yükseliyor. Çünkü grafiğin yatay ekseni yol değil, zaman. Araba +&nbsp;yönde ilerledikçe konumu büyüyor, çizgi de bu yüzden yükseliyor. Yani bu grafik arabanın yolunun resmi değil, konumunun zamanla nasıl değiştiğinin resmi.</p>
+            </article>
+            <article class="anlatim__adim">
+              <h2>Sıradaki durak</h2>
+              <p>Bu doğrunun eğiminin ne anlattığını Durak&nbsp;3'te birlikte göreceğiz.</p>
+              <div class="gezinme">
+                <a class="dugme-cerceve" href="../hareket-grafikleri.html#durak-1">← Durak 1</a>
+                <a class="dugme-koyu" href="../hareket-grafikleri.html#durak-3">Durak 3 →</a>
+              </div>
+            </article>
+          </div>
+          <div class="anlatim__noktalar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="ipucu" id="ipucu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/></svg>Aşağı kaydırdıkça zaman ilerler, yukarı kaydırınca geri sarar.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kap">
+      <div class="alt__ust">
+        <div class="alt__marka">
+          <strong>Artı Fizik</strong>
+          <p>Reklamsız ve ücretsiz bir fizik eğitimi projesi.</p>
+        </div>
+        <nav aria-label="Alt menü">
+          <a href="../../hakkimda.html">Hakkımda</a>
+          <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
+          <a href="../../hakkimda.html#iletisim">İletişim</a>
+        </nav>
+      </div>
+      <div class="alt__kunye">
+        <span>artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1964,3 +1964,108 @@ img {
     display: none;
   }
 }
+
+/* ---------- Kaydırmalı durak sayfası (haritalar/<harita>/durak-<kimlik>.html, 12.12.2026) ----------
+   Sahne ekrana sabitlenir; js/kaydirmali-durak.js kaydırmayla zamanı ve adımları ilerletir.
+   html.kaydirma-aktif yoksa (JavaScript kapalı ya da hareket azaltılmış) son hâl ve bütün adımlar alt alta görünür.
+   Sınıf adları sitenin diğer bileşenleriyle çakışmasın: .adim ve .adimlar "A3 nasıl kullanılır?" bölümüne ait. */
+/* Sahne. Varsayılan düzen (JavaScript kapalı ya da cihazda hareket azaltılmış): son hâl ve adımların tamamı alt alta. */
+.sahne{padding-block:28px 64px}
+.sahne__sabit{display:grid;gap:20px 40px;width:min(100% - 2 * var(--yan),1240px);margin-inline:auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"baslik" "gorsel" "tablo" "metin";align-items:start}
+.sahne__baslik{grid-area:baslik;display:flex;flex-direction:column;gap:10px}
+.sahne__gorsel{grid-area:gorsel}
+.sahne__tablo{grid-area:tablo}
+.sahne__metin{grid-area:metin}
+.hat-ilerleme{display:block;width:100%;max-width:300px;height:auto}
+.sahne__etiket{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:var(--metin-3);font-size:15px}
+.sahne__baslik h1{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--baslik);font-size:clamp(28px,2.8vw,42px);font-weight:700;line-height:1.08;letter-spacing:-.4px}
+.sahne__baslik .durak-no{width:34px;height:34px;font-size:15px}
+
+.sahne__gorsel{display:flex;flex-direction:column;gap:6px;padding:16px 18px 12px;border:1px solid #d6cdb9;border-radius:14px;box-shadow:0 20px 40px -28px rgba(27,36,51,.5)}
+.olcum{display:flex;justify-content:flex-end;gap:8px;font-size:15px;font-variant-numeric:lining-nums tabular-nums}
+.olcum span{padding:4px 10px;border-radius:8px;background:var(--murekkep);color:var(--kart)}
+.olcum b{font-weight:600}
+.cizim-yol,.cizim-grafik{display:block;width:100%;height:auto}
+.cizim-yol text,.cizim-grafik text{font-family:var(--govde)}
+#izler circle,#olcumler circle,.cagri,#halka,#kilavuz-t,#kilavuz-x{transition:opacity .2s}
+.yol-cizgi,#cizgi{transition:stroke-width .3s}
+.vurgulu .yol-cizgi{stroke-width:5}
+.vurgulu #cizgi{stroke-width:5.5}
+
+.tablo{display:grid;grid-template-columns:auto auto;border:1px solid var(--kenar);border-radius:12px;background:var(--kart);overflow:hidden;font-size:16px;font-variant-numeric:lining-nums tabular-nums}
+.tablo>div{min-width:3.4em;min-height:2.3em;padding:7px 14px;border-top:1px solid var(--cizgi);text-align:center;transition:background-color .2s}
+.tablo .tablo__bas{border-top:0;background:var(--panel);font-weight:600}
+.tablo__t{color:var(--metin-3)}
+.tablo__x{font-weight:600}
+.tablo__x:empty::after{content:"";display:inline-block;width:1.6em;border-bottom:1.5px dashed var(--kesik);vertical-align:middle}
+.tablo .yeni{background:var(--seftali)}
+
+.anlatim{display:grid;gap:26px}
+.anlatim__adim h2{margin:0 0 8px;font-family:var(--baslik);font-size:clamp(21px,1.9vw,26px);font-weight:700;line-height:1.15;letter-spacing:-.2px}
+.anlatim__adim p{margin:0;color:var(--metin-2);font-size:clamp(16px,1.25vw,18px);line-height:1.55}
+.gezinme{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.gezinme a{padding:12px 18px;font-size:15px}
+.anlatim__noktalar{display:none;gap:6px;margin-top:22px}
+.anlatim__noktalar span{width:10px;height:10px;border-radius:50%;background:var(--kenar)}
+.anlatim__noktalar .gecildi{background:var(--gecilen)}
+.anlatim__noktalar .simdi{background:var(--vurgu-koyu)}
+.ipucu{display:none;align-items:center;gap:8px;margin:14px 0 0;color:var(--metin-3);font-size:14px;font-weight:500;transition:opacity .3s}
+
+/* Geniş ekran: solda başlık ve adım, ortada çizim, sağda tablo */
+@media (min-width:1100px){
+  .sahne__sabit{grid-template-columns:minmax(260px,360px) minmax(0,500px) minmax(140px,170px);grid-template-rows:auto auto;justify-content:center;grid-template-areas:"baslik gorsel tablo" "metin gorsel tablo"}
+}
+/* Orta genişlik: solda başlık ve adım, sağda çizim ve altında yatay tablo */
+@media (min-width:700px) and (max-width:1099px){
+  .sahne__sabit{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"baslik gorsel" "metin gorsel" "metin tablo"}
+}
+/* Geniş olmayan ekranlarda tablo yatay durur: üst satır t, alt satır x */
+@media (max-width:1099px){
+  .tablo{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);font-size:15px}
+  .tablo>div{min-width:0;min-height:0;padding:6px 4px;border-top:0;border-left:1px solid var(--cizgi)}
+  .tablo>div:nth-child(even){border-top:1px solid var(--cizgi)}
+  .tablo .tablo__bas{border-left:0}
+}
+@media (max-width:699px){
+  .sahne__etiket,.hat-ilerleme{display:none}
+  .sahne__baslik h1{gap:10px;font-size:22px;letter-spacing:-.2px}
+  .sahne__baslik .durak-no{width:28px;height:28px;font-size:13px}
+  .sahne__gorsel{padding:10px 10px 8px;border-radius:12px}
+  .cizim-yol .etk,.cizim-grafik .etk{font-size:15px}
+  .olcum{font-size:14px}
+  .anlatim__adim h2{margin-bottom:4px;font-size:19px}
+  .anlatim__adim p{font-size:15px;line-height:1.45}
+}
+
+/* Kaydırma açıkken: sahne ekrana sabitlenir, kaydırma zamanı ve adımları ilerletir. */
+.kaydirma-aktif .sahne{height:500vh;height:500svh;padding:0}
+.kaydirma-aktif .sahne__sabit{position:sticky;top:0;height:100vh;height:100svh;align-content:center;padding-block:20px}
+.kaydirma-aktif .sahne__gorsel,.kaydirma-aktif .sahne__tablo{align-self:center}
+.kaydirma-aktif .anlatim{gap:0}
+.kaydirma-aktif .anlatim__adim{grid-area:1/1;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.kaydirma-aktif .anlatim__adim.etkin{opacity:1;transform:none;pointer-events:auto}
+.kaydirma-aktif .anlatim__noktalar,.kaydirma-aktif .ipucu{display:flex}
+@media (max-width:699px){
+  .kaydirma-aktif .sahne__sabit{align-content:start;gap:10px;padding-block:12px}
+  .kaydirma-aktif .cizim-yol{max-height:13svh}
+  .kaydirma-aktif .cizim-grafik{max-height:30svh}
+  .kaydirma-aktif .anlatim__noktalar{margin-top:12px}
+  .kaydirma-aktif .ipucu{margin-top:8px}
+}
+@media (min-width:700px) and (max-height:760px){
+  .kaydirma-aktif .cizim-grafik{max-height:44vh}
+}
+@media (max-width:699px) and (max-height:640px){
+  .kaydirma-aktif .sahne__sabit{gap:8px;padding-block:8px}
+  .kaydirma-aktif .cizim-yol{max-height:11svh}
+  .kaydirma-aktif .cizim-grafik{max-height:25svh}
+  .kaydirma-aktif .olcum{font-size:13px}
+  .kaydirma-aktif .anlatim__adim h2{font-size:17px}
+  .kaydirma-aktif .anlatim__adim p{font-size:14px;line-height:1.4}
+  .kaydirma-aktif .ipucu{display:none}
+}
+
+/* Durak panelinde kaydırmalı durak sayfasının bağlantısı (veri dosyasındaki "sayfa" alanı doluysa görünür) */
+.durak-sayfasi-bagi{padding:13px 16px;font-size:15px}
+/* Hareket azaltılmışsa sahnede geçiş efekti yok (sayfa zaten durağan son hâli gösterir) */
+@media (prefers-reduced-motion:reduce){.sahne *,.sahne *::before,.sahne *::after{transition:none!important}}

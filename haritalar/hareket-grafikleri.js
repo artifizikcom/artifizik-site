@@ -5,6 +5,7 @@
 // bu adrese yönlendirir. Kimlikleri değiştirme. Ayrıntı: KISA-ADRESLER.md
 //
 // video: YouTube video kimliği (adresteki v= kısmından sonraki kod). Boşsa "Video hazırlanıyor" görünür.
+// sayfa: durağın kaydırmalı sayfası (haritalar/ klasörüne göre yol). Doluysa durak panelinde "Adım adım anlatım" bağlantısı görünür.
 // x, y: durağın 860 × 608 piksellik harita üzerindeki merkezi.
 // gorev, eksen: 12.12.2026'dan beri sitede gösterilmiyor (A3 kaldırıldı); içerik olarak saklanıyor.
 
@@ -44,6 +45,7 @@
       kisa: "Konum-zaman grafiği",
       ad: "Konum-zaman grafiği çizmek",
       video: "",
+      sayfa: "hareket-grafikleri/durak-2.html",
       tahmin: {
         soru: "Araba dümdüz bir yolda sabit hızla ileri gidiyor (ileri yön +). Konum-zaman grafiği sence nasıl görünür?",
         secenekler: [

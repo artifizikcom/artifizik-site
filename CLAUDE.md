@@ -45,8 +45,9 @@
 ## Dosya düzeni
 - `index.html` ana sayfa; `hakkimda.html` hakkımda, iletişim ve gizlilik; `404.html` hata sayfası (kökten başlayan yollar kullanır).
 - `haritalar/<harita>.html` harita sayfası (masaüstünde harita + durak paneli, telefonda durak sayfası). `<body data-harita="...">` hangi veri dosyasının kullanılacağını belirler.
-- `haritalar/<harita>.js` haritanın verisi: hatlar, kontrol köşesi, duraklar (kısa ad, ad, video kimliği, tahmin, yanılgı, kontrol sorusu ve cevabı; `gorev` ve `eksen` alanları 12.12.2026'dan beri gösterilmiyor).
+- `haritalar/<harita>.js` haritanın verisi: hatlar, kontrol köşesi, duraklar (kısa ad, ad, video kimliği, kaydırmalı sayfa yolu, tahmin, yanılgı, kontrol sorusu ve cevabı; `gorev` ve `eksen` alanları 12.12.2026'dan beri gösterilmiyor).
 - `js/harita.js` haritayı ve durak panelini çizer.
+- `haritalar/<harita>/durak-<kimlik>.html` kaydırmalı durak sayfası (12.12.2026, site sahibinin isteğiyle; ilki Hareket grafikleri Durak 2). Çizim ortada sabit durur; öğrenci aşağı kaydırdıkça zaman ilerler, adım açıklamaları ve tablo değişir, yukarı kaydırınca geri sarar. Betik `js/kaydirmali-durak.js`, stiller `css/site.css` içindeki "Kaydırmalı durak sayfası" bölümünde. Hareketi azaltılmış cihazda ya da JavaScript kapalıyken son hâl ve bütün adımlar alt alta görünür. Veri dosyasında durağın `sayfa` alanı doluysa durak panelinde "Adım adım anlatım" bağlantısı çıkar. Durak 2'de eğim–hız ilişkisi anlatılmaz; o Durak 3'ün konusu.
 - `hg/` ve benzeri kısa kod klasörleri: basılı QR kodlarının açtığı yönlendirme sayfaları (`KISA-ADRESLER.md`).
 - Ders notlarının dosya adları ve yerleri, ilk ders notu hazırlanınca belirlenecek.
 - `css/site.css` bütün stiller; `fonts/` yazı tipleri ve OFL lisansları; `_config.yml` README.md, CLAUDE.md ve KISA-ADRESLER.md'nin sitede yayınlanmasını engeller.
