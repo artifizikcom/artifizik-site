@@ -14,7 +14,7 @@
   sinif: "10. sınıf",
   // Kazanım kodları yalnızca TYMM fizik öğretim programından birebir alınır.
   // FİZ.10.1.1. Yatay doğrultuda sabit hızlı hareket ile ilgili tümevarımsal akıl yürütebilme
-  altBaslik: "10. SINIF · KUVVET VE HAREKET · FİZ.10.1.1",
+  altBaslik: "10. sınıf, Kuvvet ve Hareket ünitesi, FİZ.10.1.1",
   pdfOgrenci: "../notlar/hareket-grafikleri-a3.pdf",
   pdfCevap: "../notlar/hareket-grafikleri-cevap-anahtari.pdf",
 

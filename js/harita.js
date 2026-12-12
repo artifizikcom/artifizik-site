@@ -145,7 +145,7 @@
     xler.forEach(function (x, j) {
       if (j === sira) {
         s += '<circle cx="' + x + '" cy="22" r="13" fill="' + RENK.vurguKoyu + '"/>' +
-          '<text x="' + x + '" y="27" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="13" fill="#ffffff">' +
+          '<text x="' + x + '" y="27" text-anchor="middle" class="svg-govde svg-rakam" font-weight="700" font-size="13" fill="#ffffff">' +
           kac(anaHat[j].no) + '</text>';
       } else {
         s += '<circle cx="' + x + '" cy="22" r="9" fill="' + RENK.kart + '" stroke="' +
@@ -153,6 +153,12 @@
       }
     });
     return s + '</svg>';
+  }
+
+  // "x (m)" gibi eksen adlarında nicelik simgesi eğik, birim dik yazılır (fizikteki yazım kuralı).
+  function eksenEtiketi(metin) {
+    var m = /^(\S+)(\s*\(.*\))$/.exec(metin);
+    return m ? '<tspan class="svg-nicelik">' + kac(m[1]) + '</tspan>' + kac(m[2]) : kac(metin);
   }
 
   function eksenSvg(eksen) {
@@ -164,8 +170,8 @@
       '<line x1="113" y1="10" x2="113" y2="96" stroke="#e6dfd0" stroke-width="1"/>' +
       '<line x1="178" y1="10" x2="178" y2="96" stroke="#e6dfd0" stroke-width="1"/>' +
       '<line x1="243" y1="10" x2="243" y2="96" stroke="#e6dfd0" stroke-width="1"/>' +
-      '<text x="310" y="114" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" fill="#4a5363">' + kac(eksen.yatay) + '</text>' +
-      '<text x="4" y="16" font-family="IBM Plex Mono, monospace" font-size="12" fill="#4a5363">' + kac(eksen.dusey) + '</text>' +
+      '<text x="310" y="114" text-anchor="end" class="svg-govde" font-size="13" fill="#4a5363">' + eksenEtiketi(eksen.yatay) + '</text>' +
+      '<text x="4" y="16" class="svg-govde" font-size="13" fill="#4a5363">' + eksenEtiketi(eksen.dusey) + '</text>' +
       '</svg>';
   }
 
@@ -175,20 +181,18 @@
     var ileri = d.hat === 'ileri';
     var onceki = duraklar[i - 1];
     var sonraki = duraklar[i + 1];
-    var haritaAdiBuyuk = H.ad.toLocaleUpperCase('tr-TR');
-
-    var ilerleme = ileri
-      ? 'İLERİ HAT · İSTEĞE BAĞLI'
-      : 'DURAK ' + d.no + ' / ' + anaHat.length + ' · ANA HAT';
-    var mobilEtiket = haritaAdiBuyuk + ' · ' +
-      (ileri ? 'İLERİ DURAK · İSTEĞE BAĞLI' : 'DURAK ' + d.no + ' / ' + anaHat.length);
+    // Durak halkası: haritadaki seçili durağın aynısı (hat renginde dolu daire, içinde numara).
+    var durakNo = '<span class="durak-no durak-no--secili" style="background:' + koyuRenk(d) + ';border-color:' + koyuRenk(d) + '">' +
+      '<span class="gorunmez">Durak </span>' + kac(d.no) + '</span>';
+    var ilerleme = durakNo + (ileri ? 'İleri hat' : 'Ana hat');
+    var mobilEtiket = durakNo + kac(H.ad) + (ileri ? ', ileri hat' : '');
 
     var noktalar = duraklar.map(function (x, j) {
       var renk = j === i ? koyuRenk(d) : (j < i ? RENK.gecilen : RENK.bos);
       return '<span style="background:' + renk + '"></span>';
     }).join('');
 
-    var video = '<div class="video-kutu"><div class="video-kutu__etiket yalniz-masaustu">YOUTUBE</div>';
+    var video = '<div class="video-kutu"><div class="video-kutu__etiket yalniz-masaustu">YouTube</div>';
     if (d.video) {
       video +=
         '<button type="button" class="video-kutu__oynat" aria-label="Durak videosunu oynat">' + OYNAT_SIMGESI + '</button>' +
@@ -204,7 +208,7 @@
       var t = d.tahmin;
       tahmin =
         '<div class="bilgi bilgi--tahmin yalniz-mobil">' +
-        '<div class="bilgi__etiket">ÖNCE TAHMİN ET</div>' +
+        '<div class="bilgi__etiket">Önce tahmin et</div>' +
         '<div class="bilgi__metin bilgi__metin--orta bilgi__metin--soru">' + kac(t.soru) + '</div>' +
         '<div class="secenekler">' +
         t.secenekler.map(function (s, j) {
@@ -226,25 +230,25 @@
 
     panel.innerHTML =
       '<div class="panel__ust">' +
-        '<div class="panel__ilerleme mono-etiket" style="color:' + koyuRenk(d) + '">' + ilerleme + '</div>' +
+        '<div class="panel__ilerleme etiket" style="color:' + koyuRenk(d) + '">' + ilerleme + '</div>' +
         '<div class="noktalar" aria-hidden="true">' + noktalar + '</div>' +
       '</div>' +
-      '<div class="panel__mobil-ust"><div class="panel__mobil-etiket mono-etiket">' + kac(mobilEtiket) + '</div></div>' +
+      '<div class="panel__mobil-ust"><div class="panel__mobil-etiket etiket" style="color:' + koyuRenk(d) + '">' + mobilEtiket + '</div></div>' +
       '<h2 class="panel__ad" id="durak-adi" tabindex="-1">' + kac(d.ad) + '</h2>' +
       ilerlemeSvg(d) +
       video +
       tahmin +
-      '<div class="bilgi bilgi--yanilgi"><div class="bilgi__etiket">YAYGIN YANILGI</div>' +
+      '<div class="bilgi bilgi--yanilgi"><div class="bilgi__etiket">Yaygın yanılgı</div>' +
         '<div class="bilgi__metin bilgi__metin--orta">“' + kac(d.yanilgi) + '”</div></div>' +
-      '<div class="bilgi"><div class="bilgi__etiket">GÖREV · BASILI A3\'TE</div>' +
+      '<div class="bilgi"><div class="bilgi__etiket">Görev: basılı A3\'te</div>' +
         '<div class="bilgi__metin">' + kac(d.gorev) + '</div>' +
         (d.eksen ? eksenSvg(d.eksen) : '') + '</div>' +
-      '<div class="bilgi bilgi--kontrol yalniz-masaustu"><div class="bilgi__etiket">KONTROL SORUSU</div>' +
+      '<div class="bilgi bilgi--kontrol yalniz-masaustu"><div class="bilgi__etiket">Kontrol sorusu</div>' +
         '<div class="bilgi__metin bilgi__metin--orta">' + kac(d.soru) + '</div>' +
         (durum.cevapAcik ? '<div class="cevap" id="cevap">' + kac(d.cevap) + '</div>' : '') +
         '<button type="button" class="dugme-cerceve" data-cevap aria-expanded="' + durum.cevapAcik + '">' +
           (durum.cevapAcik ? 'Cevabı gizle' : 'Önce düşün, sonra cevabı göster') + '</button></div>' +
-      '<a class="soru-bagi yalniz-mobil" href="' + soruAdresi + '">Takıldın mı? Bana yaz <span aria-hidden="true">→</span></a>' +
+      '<a class="soru-bagi yalniz-mobil" href="' + soruAdresi + '">Takıldın mı? Bana yaz</a>' +
       '<div class="panel__gezinme">' +
         '<button type="button" class="dugme-cerceve" data-yon="-1"' + (onceki ? '' : ' disabled') + '>' +
           '<span class="masaustu">← Önceki durak</span><span class="mobil">← ' +
@@ -253,7 +257,7 @@
           '<span class="masaustu">Sonraki durak →</span><span class="mobil">' +
           (sonraki ? (sonraki.hat === 'ileri' ? 'İleri durak' : 'Durak ' + kac(sonraki.no)) : 'Son durak') + ' →</span></button>' +
       '</div>' +
-      '<div class="panel__imza">Reklamsız · ücretsiz · Artı Fizik</div>';
+      '<div class="panel__imza">Reklamsız ve ücretsiz.</div>';
 
     var oynat = panel.querySelector('.video-kutu__oynat');
     if (oynat) {

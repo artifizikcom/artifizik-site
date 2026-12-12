@@ -6,12 +6,13 @@
 - Hedef kitle lise öğrencileri. Pilot harita (Hareket grafikleri) 10. sınıf Kuvvet ve Hareket ünitesine aittir (FİZ.10.1.1). Diğer kapsam ve sınıf düzeyi kararları henüz kesin değil; bunları varsayma.
 
 ## Tasarım (değiştirme)
-- Tasarım kaynağı: "Artı Fizik — Web Sitesi Önizleme" tasarımı (27.09.2026; 10. sınıf etiketi ve telif ibaresi sonradan işlendi). Ana sayfa, A3 harita sayfası ve telefonda açılan durak sayfası bu tasarımın birebir karşılığıdır.
+- Tasarım kaynağı: "Artı Fizik — Web Sitesi Önizleme" tasarımı (27.09.2026; 10. sınıf etiketi ve telif ibaresi sonradan işlendi). Ana sayfa, A3 harita sayfası ve telefonda açılan durak sayfası bu tasarımın birebir karşılığıdır. 12.12.2026'da site sahibinin seçimiyle yazı tipleri ve etiket dili değişti ("B · Defter" seçeneği); renkler, sayfa düzeni ve metro haritası aynı kaldı.
 - Kendi başına yeni bir görsel dil, renk, yazı tipi ya da sayfa düzeni önerme veya uygulama. Yeni sayfalar mevcut bileşenlerle ve `css/site.css` içindeki değişkenlerle yapılır. Tasarımda değişiklik yalnızca kullanıcı açıkça isterse yapılır.
 - Renkler: kâğıt `#f5f1e8`, kart `#fffdf8`, mürekkep `#1b2433`, turuncu vurgu `#d9651b` (ana hat), koyu turuncu `#b04a0c` (seçili durak), mavi `#1f5fa8` (ileri hat), yeşil `#2f7d5b`. Kareli kâğıt dokusu `.kareli` ve `.kareli-acik` sınıflarında.
-- Yazı tipleri: Bricolage Grotesque (başlıklar), IBM Plex Sans (metin), IBM Plex Mono (büyük harfli etiketler). `fonts/` klasöründen yüklenir.
+- Yazı tipleri (12.12.2026): Zilla Slab (başlıklar; yalnız 700) ve Fira Sans (metin ve etiketler; 400, 400 italik, 500, 600, 700). `fonts/` klasöründen yüklenir; dosyalar Türkçe harfleri, Yunan harflerini ve fizik işaretlerini (−, ×, ², ₀, →) kapsayacak biçimde kırpılmıştır. Yeni bir karakter gerekirse kırpılmış dosyada olup olmadığını kontrol et. Zilla Slab'da küçük Yunan harfleri (θ, λ, α) yok; başlıkta gerekirse Fira Sans'tan gelir. Eş aralıklı (monospace) yazı tipi kullanılmaz.
+- Etiket dili (12.12.2026): etiketler normal yazımla yazılır; büyük harfli, harf aralığı açılmış ya da araya nokta (·) konmuş etiket dizisi kullanılmaz. Durak numarası haritadaki durak halkasıyla gösterilir (`.durak-no`, seçili durak `.durak-no--secili`). Öğretim programı kodu hat rozetinde durur (`.hat-rozeti`, ör. FİZ.10.1.1). Düğmelere süs oku eklenmez; ok yalnızca yön bildirdiğinde (önceki/sonraki durak) kullanılır. Eksen adlarında nicelik simgesi eğik, birim dik yazılır: *x* (m) (`.svg-nicelik`). Platform adları kendi yazımlarıyla yazılır (YouTube, WhatsApp, TikTok).
 - SVG çizimlerindeki renkler doğrudan yazılıdır. Vurgu rengi değişirse SVG'lerdeki `#d9651b` değerlerini de güncelle.
-- Henüz yayında olmayan bir dosyanın düğmesi (ör. A3 PDF) `href`'siz `<a>` ve `.dugme--yakinda` sınıfıyla, "· yakında" ekiyle gösterilir. Dosya eklenince `href` verilir ve sınıf kaldırılır.
+- Henüz yayında olmayan bir dosyanın düğmesi (ör. A3 PDF) `href`'siz `<a>` ve `.dugme--yakinda` sınıfıyla, "yakında" ekiyle gösterilir (ör. "A3 PDF yakında"). Dosya eklenince `href` verilir ve sınıf kaldırılır.
 - Alt bilgideki telif satırı bütün sayfalarda aynıdır: "artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır."
 
 ## Git düzeni

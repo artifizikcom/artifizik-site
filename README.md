@@ -4,6 +4,6 @@
 
 Basılı haritalardaki QR kodlarının açtığı kısa adresler: [KISA-ADRESLER.md](KISA-ADRESLER.md).
 
-Yazı tipleri: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) ve [IBM Plex](https://github.com/IBM/plex), SIL Open Font License 1.1 (`fonts/` klasöründeki lisans dosyaları).
+Yazı tipleri: [Zilla Slab](https://fonts.google.com/specimen/Zilla+Slab) ve [Fira Sans](https://fonts.google.com/specimen/Fira+Sans), SIL Open Font License 1.1 (`fonts/` klasöründeki lisans dosyaları).
 
 Yazı tipleri dışındaki bütün içerik: artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.
