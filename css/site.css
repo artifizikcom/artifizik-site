@@ -1277,6 +1277,11 @@ img {
   max-width: 720px;
 }
 
+/* Metin sütunu sayfanın ortasında (12.12.2026): sola yaslı dar sütun geniş ekranda sağı boş bırakıp dengesiz görünüyordu. */
+.kap.metin {
+  width: min(100% - 2 * var(--yan), 720px);
+}
+
 .metin h1 {
   margin: 0 0 20px;
   font-family: var(--baslik);
