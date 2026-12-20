@@ -1,185 +1,80 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Artı Fizik</title>
-  <meta name="description" content="Konuları kendi çalışma hızında, durak durak ilerleyerek öğrenebilirsin. Her konu bir metro haritası; her durakta kısa bir video ve bir kontrol sorusu. Reklamsız ve ücretsiz.">
+  <meta name="description" content="Artı Fizik yeni baştan hazırlanıyor. Lise fiziği için reklamsız ve ücretsiz bir fizik defteri yakında burada.">
+  <meta property="og:title" content="Artı Fizik">
+  <meta property="og:description" content="Artı Fizik yeni baştan hazırlanıyor. Yakında burada.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://artifizik.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css">
+  <style>
+    /* Yazı tipleri sitenin kendi klasöründen yüklenir (SIL Open Font License, fonts/ klasöründeki lisanslar). */
+    @font-face{font-family:"Literata";font-weight:700;font-display:swap;src:url("fonts/literata-700.woff2") format("woff2")}
+    @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url("fonts/source-sans-3-400.woff2") format("woff2")}
+    @font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url("fonts/source-sans-3-600.woff2") format("woff2")}
+    @font-face{font-family:"Kalam";font-weight:400;font-display:swap;src:url("fonts/kalam-400.woff2") format("woff2")}
+    :root{--kagit:#f5f1e8;--sayfa:#fffdf8;--kapak:#e8dfcb;--ink:#1b2433;--soluk:#5d6371;--tur:#d9651b;--mavi:#1f5fa8;--kare:#e9e2d2}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--kagit);color:var(--ink);font:17px/28px "Source Sans 3",system-ui,sans-serif;display:flex;flex-direction:column}
+    a{color:var(--mavi)}
+    a:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+    header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(16px,4vw);border-bottom:1px solid var(--kare)}
+    .marka{display:flex;align-items:center;gap:10px;font:700 20px/1 "Literata",Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+    header nav{display:flex;gap:18px}
+    header nav a{color:var(--ink);text-decoration:none;padding:8px 0}
+    header nav a:hover{text-decoration:underline}
+    main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px max(16px,4vw)}
+    .kapak{width:100%;max-width:760px;background:var(--kapak);border:1px solid var(--kare);padding:clamp(24px,5vw,56px);box-shadow:0 14px 30px -22px #0007}
+    .etiket{background:var(--sayfa);border:1.5px solid var(--ink);padding:18px 24px 14px;max-width:520px}
+    h1{font:700 clamp(34px,6vw,50px)/1.1 "Literata",Georgia,serif;margin:0 0 6px}
+    .el{font-family:"Kalam","Source Sans 3",cursive;font-size:22px;line-height:28px;margin:0}
+    .etiket .cizgi{border-bottom:1px solid var(--soluk);height:12px}
+    .eskiz{display:block;width:100%;max-width:520px;height:auto;margin:28px 0 20px}
+    .mesaj{font-size:20px;line-height:28px;margin:0 0 14px;max-width:34ch}
+    .mesaj b{font-weight:600}
+    .kucuk{color:var(--soluk);margin:0}
+    footer{padding:16px max(16px,4vw) 24px;font-size:14px;color:var(--soluk);text-align:center}
+  </style>
 </head>
 <body>
-  <a class="atla" href="#icerik">İçeriğe geç</a>
-
-  <header class="ust">
-    <div class="kap ust__ic">
-      <a class="marka" href="index.html">
-        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>
-        <span>Artı Fizik</span>
-      </a>
-      <nav class="menu" aria-label="Ana menü">
-        <a href="#haritalar">Haritalar</a>
-        <a href="https://www.youtube.com/@artifizikcom">Videolar</a>
-        <a href="hakkimda.html#iletisim">İletişim</a>
-        <a href="hakkimda.html">Hakkımda</a>
-      </nav>
-      <a class="dugme-hap" href="https://www.youtube.com/@artifizikcom">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-        YouTube kanalı
-      </a>
-    </div>
+  <header>
+    <a class="marka" href="./">
+      <svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span>Artı Fizik</span>
+    </a>
+    <nav aria-label="Ana menü">
+      <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
+      <a href="hakkimda.html#iletisim">İletişim</a>
+    </nav>
   </header>
 
-  <main id="icerik">
-    <section class="giris kareli">
-      <div class="kap giris__ic">
-        <div class="giris__metin">
-          <div class="etiket-hap etiket"><span>10. sınıf fizik</span><span>Maarif Modeli</span></div>
-          <h1>Konuları kendi çalışma hızında, durak durak ilerleyerek öğrenebilirsin.</h1>
-          <p class="giris__aciklama">Her konuyu bir metro haritası gibi duraklara ayırıyorum. Her durakta seni kısa bir video ve bir kontrol sorusu bekliyor. Takıldığın yerde geri dönüp o durağı yeniden çalışabilirsin.</p>
-          <div class="eylemler">
-            <a class="dugme-koyu" href="#haritalar">Haritaları keşfet</a>
-          </div>
-          <div class="rozetler">
-            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f7d5b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Reklamsız</span>
-            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f7d5b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Ücretsiz</span>
-          </div>
-        </div>
-
-        <div class="vitrin">
-          <div class="vitrin__a3">
-            <svg viewBox="0 0 860 608" role="img" aria-label="Hareket grafikleri haritasının küçük önizlemesi">
-              <defs><pattern id="gh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(27,36,51,0.08)" stroke-width="1"/></pattern></defs>
-              <rect x="0" y="0" width="860" height="608" fill="url(#gh)"/>
-              <text x="32" y="66" class="svg-baslik" font-size="42" fill="#1b2433">Hareket grafikleri</text>
-              <text x="34" y="102" class="svg-govde" font-size="21" font-weight="500" fill="#4a5363">10. sınıf, Kuvvet ve Hareket</text>
-              <polyline points="80,470 220,470 360,470 460,370 800,370" fill="none" stroke="#d9651b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-              <polyline points="360,470 620,470" fill="none" stroke="#1f5fa8" stroke-width="14" stroke-linecap="round"/>
-              <line x1="800" y1="370" x2="800" y2="252" stroke="#1b2433" stroke-width="4" stroke-dasharray="6 8"/>
-              <rect x="660" y="160" width="180" height="90" rx="10" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
-              <text x="750" y="213" text-anchor="middle" class="svg-govde" font-weight="600" font-size="21" fill="#1b2433">Kontrol köşesi</text>
-              <circle cx="80" cy="470" r="22" fill="#fffdf8" stroke="#d9651b" stroke-width="7"/>
-              <circle cx="220" cy="470" r="24" fill="#b04a0c" stroke="#b04a0c" stroke-width="7"/>
-              <circle cx="360" cy="470" r="22" fill="#fffdf8" stroke="#d9651b" stroke-width="7"/>
-              <circle cx="540" cy="370" r="22" fill="#fffdf8" stroke="#d9651b" stroke-width="7"/>
-              <circle cx="680" cy="370" r="22" fill="#fffdf8" stroke="#d9651b" stroke-width="7"/>
-              <circle cx="800" cy="370" r="22" fill="#fffdf8" stroke="#d9651b" stroke-width="7"/>
-              <circle cx="620" cy="470" r="22" fill="#fffdf8" stroke="#1f5fa8" stroke-width="7"/>
-              <g class="svg-govde svg-rakam" font-weight="700" font-size="20" text-anchor="middle" fill="#1b2433">
-                <text x="80" y="477">1</text>
-                <text x="220" y="477" fill="#ffffff">2</text>
-                <text x="360" y="477">3</text>
-                <text x="540" y="377">4</text>
-                <text x="680" y="377">5</text>
-                <text x="800" y="377">6</text>
-                <text x="620" y="477">İ</text>
-              </g>
-            </svg>
-          </div>
-          <div class="vitrin__durak">
-            <div class="vitrin__durak-ad"><span class="durak-no durak-no--secili"><span class="gorunmez">Durak </span>2</span>Konum-zaman grafiği</div>
-            <svg viewBox="0 0 230 110" role="img" aria-label="Boş eksen üzerinde yükselen bir doğru"><line x1="24" y1="96" x2="220" y2="96" stroke="#c9c3b6" stroke-width="2"/><line x1="24" y1="96" x2="24" y2="8" stroke="#c9c3b6" stroke-width="2"/><polyline points="24,90 200,22" fill="none" stroke="#f2a36b" stroke-width="3.5" stroke-linecap="round"/><text x="208" y="90" class="svg-govde svg-nicelik" font-size="13" fill="#c9c3b6">t</text><text x="6" y="16" class="svg-govde svg-nicelik" font-size="13" fill="#c9c3b6">x</text></svg>
-          </div>
-        </div>
+  <main>
+    <div class="kapak">
+      <div class="etiket">
+        <h1>Fizik defterim</h1>
+        <p class="el">Merak ettiklerim, öğrendiklerim ve keşfettiklerim.</p>
+        <div class="cizgi"></div>
       </div>
-    </section>
 
-    <section class="bolum" id="haritalar" aria-labelledby="haritalar-baslik">
-      <div class="kap">
-        <div class="bolum__ust">
-          <div class="bolum__baslik">
-            <h2 class="baslik-buyuk" id="haritalar-baslik">Haritalar</h2>
-            <p class="bolum__alt">Haritada hangi duraktasın, geride ve ileride ne var, bir bakışta görürsün.</p>
-          </div>
-          <div class="secici" role="group" aria-label="Sınıf">
-            <button type="button" aria-pressed="true">10. sınıf</button>
-            <button type="button" aria-pressed="false" disabled>9. sınıf yakında</button>
-          </div>
-        </div>
+      <!-- Konum-zaman grafiği çizgisinin bir metro hattına dönüşmesi: yeni sitenin açılış fikrinden durağan bir eskiz. -->
+      <svg class="eskiz" viewBox="0 0 520 150" role="img" aria-label="Bir grafik çizgisinin üç duraklı bir metro hattına dönüştüğü eskiz">
+        <line x1="20" y1="130" x2="500" y2="130" stroke="#1b2433" stroke-width="1.5"/>
+        <line x1="20" y1="10" x2="20" y2="130" stroke="#1b2433" stroke-width="1.5"/>
+        <polyline points="20,120 140,60 260,60 340,90" fill="none" stroke="#d9651b" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+        <polyline points="340,90 420,45 500,45" fill="none" stroke="#d9651b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="380" cy="67" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
+        <circle cx="440" cy="45" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
+        <circle cx="496" cy="45" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
+      </svg>
 
-        <div class="kartlar">
-          <article class="kart">
-            <div class="kart__gorsel kareli">
-              <svg viewBox="40 140 820 400" aria-hidden="true">
-                <polyline points="80,470 220,470 360,470 460,370 800,370" fill="none" stroke="#d9651b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-                <polyline points="360,470 620,470" fill="none" stroke="#1f5fa8" stroke-width="16" stroke-linecap="round"/>
-                <line x1="800" y1="370" x2="800" y2="252" stroke="#1b2433" stroke-width="5" stroke-dasharray="6 9"/>
-                <rect x="690" y="180" width="220" height="72" rx="10" fill="#fffdf8" stroke="#1b2433" stroke-width="4"/>
-                <g fill="#fffdf8" stroke-width="8">
-                  <circle cx="80" cy="470" r="24" stroke="#d9651b"/><circle cx="220" cy="470" r="24" stroke="#d9651b"/><circle cx="360" cy="470" r="24" stroke="#d9651b"/>
-                  <circle cx="540" cy="370" r="24" stroke="#d9651b"/><circle cx="680" cy="370" r="24" stroke="#d9651b"/><circle cx="800" cy="370" r="24" stroke="#d9651b"/>
-                  <circle cx="620" cy="470" r="24" stroke="#1f5fa8"/>
-                </g>
-              </svg>
-            </div>
-            <div class="kart__govde">
-              <div class="etiket-kutu etiket">Pilot harita</div>
-              <h3>Hareket grafikleri</h3>
-              <div class="kart__meta">Kuvvet ve Hareket, 6 durak + 1 ileri durak</div>
-              <p>Konum-zaman ve hız-zaman grafiklerini çizmeyi, okumayı ve birbirine dönüştürmeyi adım adım öğren.</p>
-              <div class="kart__eylem">
-                <a class="dugme-koyu" href="haritalar/hareket-grafikleri.html">Haritayı aç</a>
-                <!-- Ders notları yayına girene kadar düğme tıklanamaz ("yakında"). Yayımlanınca href verilir, dugme--yakinda sınıfı kaldırılır. -->
-                <a class="dugme-cerceve dugme--yakinda">Ders notları yakında</a>
-              </div>
-            </div>
-          </article>
-          <article class="kart kart--hazirlaniyor">
-            <div class="etiket etiket--hazirlaniyor">Hazırlanıyor</div>
-            <h3>[Sıradaki konu]</h3>
-            <p>Pilot haritayı sınıfta denedikten sonra, sonuçlara göre hazırlayacağım.</p>
-          </article>
-          <article class="kart kart--hazirlaniyor">
-            <div class="etiket etiket--hazirlaniyor">Hazırlanıyor</div>
-            <h3>[Sıradaki konu]</h3>
-            <p>Öğretim programındaki öğrenme çıktılarına göre hazırlayacağım.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- "A3 nasıl kullanılır?" bölümü 12.12.2026'da A3 siteden kaldırılınca kaldırıldı (stil: css/site.css .nasil). -->
-
-    <!-- Yanılgı kartı tek başına (yanındaki "Takıldığın yeri sor" kartı 07.12.2026'da kaldırıldı). -->
-    <div class="kap ikili ikili--tek">
-      <section class="kutu" aria-labelledby="yanilgi-baslik">
-        <div class="etiket-seftali etiket">Bu haftanın yanılgısı</div>
-        <p class="yanilgi__alinti" id="yanilgi-baslik">“Konum-zaman grafiği, cismin izlediği yolun resmidir.”</p>
-        <div class="cizimler">
-          <div class="cizim">
-            <div class="cizim__baslik">Yol: dümdüz, hız sabit</div>
-            <svg viewBox="0 0 240 90" role="img" aria-label="Düz bir yolda sabit hızla ilerleyen araba"><line x1="10" y1="62" x2="230" y2="62" stroke="#1b2433" stroke-width="3"/><rect x="130" y="40" width="44" height="18" rx="5" fill="#1f5fa8"/><circle cx="142" cy="60" r="6" fill="#1b2433"/><circle cx="164" cy="60" r="6" fill="#1b2433"/><path d="M40 30h60M88 22l12 8-12 8" fill="none" stroke="#4a5363" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="cizim">
-            <div class="cizim__baslik">Grafik: yükselen doğru</div>
-            <svg viewBox="0 0 240 90" role="img" aria-label="Yükselen konum-zaman doğrusu"><line x1="24" y1="78" x2="230" y2="78" stroke="#4a5363" stroke-width="2"/><line x1="24" y1="78" x2="24" y2="6" stroke="#4a5363" stroke-width="2"/><polyline points="24,74 214,14" fill="none" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/><text x="218" y="74" class="svg-govde svg-nicelik" font-size="13" fill="#4a5363">t</text><text x="6" y="16" class="svg-govde svg-nicelik" font-size="13" fill="#4a5363">x</text></svg>
-          </div>
-        </div>
-        <p class="yanilgi__aciklama"><strong>Neden yanlış?</strong> Bu grafiğin yatay ekseni yol değil, zaman. İleri yönü (+) seçtiğimizde, yol dümdüz olsa bile araba ilerledikçe konumu artar ve çizgi yükselir. Yani grafik yolun şeklini değil, konumun zamanla nasıl değiştiğini gösteriyor.</p>
-        <a class="yanilgi__bag" href="haritalar/hareket-grafikleri.html#durak-2">Durak 2'de çalış</a>
-      </section>
+      <p class="mesaj"><b>Artı Fizik'i yeni baştan hazırlıyorum.</b> Yeni defter yakında burada.</p>
     </div>
-
-    <!-- "Öğretmen misin?" bandı 15.10.2026'da kaldırıldı; site sahibi yeniden karar verecek (stil: css/site.css .ogretmen). -->
   </main>
 
-  <footer class="alt">
-    <div class="kap">
-      <div class="alt__ust">
-        <div class="alt__marka">
-          <strong>Artı Fizik</strong>
-          <p>Reklamsız ve ücretsiz bir fizik eğitimi projesi.</p>
-        </div>
-        <nav aria-label="Alt menü">
-          <a href="hakkimda.html">Hakkımda</a>
-          <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
-          <a href="hakkimda.html#iletisim">İletişim</a>
-        </nav>
-      </div>
-      <div class="alt__kunye">
-        <span>artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.</span>
-      </div>
-    </div>
-  </footer>
+  <footer>artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.</footer>
 </body>
 </html>
