@@ -1,52 +1,71 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hakkımda | Artı Fizik</title>
-  <meta name="description" content="Artı Fizik nedir, nasıl ulaşılır, gizlilik.">
+  <title>İletişim · Artı Fizik</title>
+  <meta name="description" content="Artı Fizik'e artifizikcom kullanıcı adıyla ulaşabilirsin.">
+  <meta property="og:title" content="İletişim · Artı Fizik">
+  <meta property="og:description" content="Artı Fizik'e artifizikcom kullanıcı adıyla ulaşabilirsin.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://artifizik.com/hakkimda.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=2026121202">
+  <style>
+    /* Yazı tipleri sitenin kendi klasöründen yüklenir (SIL Open Font License, fonts/ klasöründeki lisanslar). */
+    @font-face{font-family:"Literata";font-weight:700;font-display:swap;src:url("fonts/literata-700.woff2") format("woff2")}
+    @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url("fonts/source-sans-3-400.woff2") format("woff2")}
+    @font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url("fonts/source-sans-3-600.woff2") format("woff2")}
+    @font-face{font-family:"Kalam";font-weight:400;font-display:swap;src:url("fonts/kalam-400.woff2") format("woff2")}
+    :root{--kagit:#f5f1e8;--sayfa:#fffdf8;--kapak:#e8dfcb;--ink:#1b2433;--soluk:#5d6371;--tur:#d9651b;--mavi:#1f5fa8;--kare:#e9e2d2}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--kagit);color:var(--ink);font:17px/28px "Source Sans 3",system-ui,sans-serif;display:flex;flex-direction:column}
+    a{color:var(--mavi)}
+    a:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+    header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(16px,4vw);border-bottom:1px solid var(--kare)}
+    .marka{display:flex;align-items:center;gap:10px;font:700 20px/1 "Literata",Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+    header nav{display:flex;gap:18px}
+    header nav a{color:var(--ink);text-decoration:none;padding:8px 0}
+    header nav a:hover{text-decoration:underline}
+    main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px max(16px,4vw)}
+    .kapak{width:100%;max-width:760px;background:var(--kapak);border:1px solid var(--kare);padding:clamp(24px,5vw,56px);box-shadow:0 14px 30px -22px #0007}
+    .etiket{background:var(--sayfa);border:1.5px solid var(--ink);padding:18px 24px 14px;max-width:520px}
+    h1{font:700 clamp(34px,6vw,50px)/1.1 "Literata",Georgia,serif;margin:0 0 6px}
+    .el{font-family:"Kalam","Source Sans 3",cursive;font-size:22px;line-height:28px;margin:0}
+    .etiket .cizgi{border-bottom:1px solid var(--soluk);height:12px}
+    .eskiz{display:block;width:100%;max-width:520px;height:auto;margin:28px 0 20px}
+    .mesaj{font-size:20px;line-height:28px;margin:0 0 14px;max-width:34ch}
+    .mesaj b{font-weight:600}
+    .kucuk{color:var(--soluk);margin:0}
+    footer .gizlilik{margin:0 0 4px}
+    footer{padding:16px max(16px,4vw) 24px;font-size:14px;color:var(--soluk);text-align:center}
+    .iletisim{width:100%;max-width:640px;background:var(--sayfa);border:1px solid var(--kare);padding:clamp(24px,5vw,48px);box-shadow:0 14px 30px -22px #0007;text-align:center}
+    .ad{font:700 clamp(36px,8vw,56px)/1.1 "Literata",Georgia,serif;margin:0 0 14px;overflow-wrap:anywhere}
+    .not{font-size:20px;margin:0 0 24px}
+    .hesaplar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+    .hesaplar a{display:inline-block;padding:8px 16px;border-radius:999px;background:#fbe6d6;color:#8a3a08;font-weight:600;text-decoration:none}
+    .hesaplar a:hover{background:var(--tur);color:#fffdf8}
+  </style>
 </head>
 <body>
-  <a class="atla" href="#icerik">İçeriğe geç</a>
-
-  <header class="ust">
-    <div class="kap ust__ic">
-      <a class="marka" href="index.html">
-        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>
-        <span>Artı Fizik</span>
-      </a>
-      <nav class="menu" aria-label="Ana menü">
-        <a href="index.html#haritalar">Haritalar</a>
-        <a href="https://www.youtube.com/@artifizikcom">Videolar</a>
-        <a href="#iletisim">İletişim</a>
-        <a href="hakkimda.html" aria-current="page">Hakkımda</a>
-      </nav>
-      <a class="dugme-hap" href="https://www.youtube.com/@artifizikcom">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-        YouTube kanalı
-      </a>
-    </div>
+  <header>
+    <a class="marka" href="./">
+      <svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span>Artı Fizik</span>
+    </a>
+    <nav aria-label="Ana menü">
+      <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
+      <a href="hakkimda.html#iletisim" aria-current="page">İletişim</a>
+    </nav>
   </header>
 
-  <main id="icerik" class="kap metin">
-    <h1>Hakkımda</h1>
-    <p class="giris__aciklama">Artı Fizik'te, lise fiziğinde öğrencilerin en çok takıldığı yerleri ele alıyorum.</p>
-    <!-- Tanıtım cümlesi 15.10.2026'da kaldırıldı; site sahibi karar verince buraya eklenecek. -->
-
-    <h2>Haritalar ve videolar</h2>
-    <p>Her konuyu bir metro haritası gibi duraklara ayırıyorum. Bu haritayı kitap gibi baştan sona okuman gerekmiyor; durak durak, kendi hızında ilerliyorsun. Her durakta seni kısa bir video ve bir kontrol sorusu bekliyor.</p>
-
-    <h2>Ücretsiz</h2>
-    <p>Buradaki her şey ücretsiz. Sitede reklam yok; seni hiçbir ürüne, kursa ya da hizmete yönlendirmiyorum.</p>
-
-    <h2 id="iletisim">İletişim</h2>
-    <p>Takıldığın bir yer, gördüğün bir hata ya da bir önerin olursa bana yaz. Tüm mesajlarını okuyacağım ama yanıt vermem biraz zaman alabilir.</p>
-    <!-- Hesaplar: dönmeyen, sabit liste (hareketi azaltılmış ve JavaScript'i kapalı cihazlarda da aynı görünür).
-         Hesap bağlantıları sitede yalnızca burada (alt bilgideki hesap satırı 07.12.2026'da kaldırıldı). -->
-    <div class="hesaplar">
-      <ul class="hesaplar__liste" lang="en">
+  <!-- İletişim (20.12.2026, site sahibinin isteği): yalnızca kullanıcı adı, tek cümle ve hesap bağlantıları.
+       Eski Hakkımda sayfası onceki-site dalında. Haritadaki "Bana yaz" bağlantısı buraya (#iletisim) gelir. -->
+  <main id="iletisim">
+    <div class="iletisim">
+      <h1 class="ad" lang="en">artifizikcom</h1>
+      <p class="not">Bana bu adla buralardan ulaşabilirsin:</p>
+      <ul class="hesaplar" lang="en">
         <li><a href="https://www.youtube.com/@artifizikcom">YouTube</a></li>
         <li><a href="https://wa.me/artifizikcom">WhatsApp</a></li>
         <li><a href="https://t.me/artifizikcom">Telegram</a></li>
@@ -57,34 +76,12 @@
         <li><a href="https://www.snapchat.com/add/artifizikcom">Snapchat</a></li>
         <li><a href="https://www.facebook.com/artifizikcom">Facebook</a></li>
       </ul>
-      <p class="hesaplar__not">Hepsinde aynı kullanıcı adıyla bana ulaşabilirsin:</p>
-      <p class="hesaplar__ad">artifizikcom</p>
     </div>
-    <p>E-posta adresim: <a href="mailto:artifizik@gmail.com">artifizik@gmail.com</a></p>
-
-    <h2 id="gizlilik">Gizlilik</h2>
-    <p>Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum.</p>
-    <p>Videolar, sen oynat düğmesine basana kadar YouTube'dan yüklenmiyor; oynattığında YouTube'un kendi koşulları geçerli oluyor. Siteyi GitHub Pages üzerinden yayınlıyorum; GitHub, güvenlik amacıyla ziyaretçilerin IP adreslerini kaydediyor.</p>
-    <p>Hesap bağlantılarına tıklamadıkça bu platformlara hiçbir bilgi gitmiyor. Bir hesaptan bana yazdığında o platformun kendi koşulları geçerli oluyor.</p>
   </main>
 
-  <footer class="alt">
-    <div class="kap">
-      <div class="alt__ust">
-        <div class="alt__marka">
-          <strong>Artı Fizik</strong>
-          <p>Reklamsız ve ücretsiz bir fizik eğitimi projesi.</p>
-        </div>
-        <nav aria-label="Alt menü">
-          <a href="hakkimda.html">Hakkımda</a>
-          <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
-          <a href="hakkimda.html#iletisim">İletişim</a>
-        </nav>
-      </div>
-      <div class="alt__kunye">
-        <span>artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.</span>
-      </div>
-    </div>
+  <footer>
+    <p class="gizlilik">Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum.</p>
+    artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.
   </footer>
 </body>
 </html>
