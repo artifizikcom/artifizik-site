@@ -4,65 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Artı Fizik</title>
-  <meta name="description" content="Artı Fizik yeni baştan hazırlanıyor. Lise fiziği için reklamsız ve ücretsiz bir fizik defteri yakında burada.">
+  <meta name="description" content="Lise fiziği için reklamsız ve ücretsiz bir fizik defteri: 9. ve 10. sınıf konuları, ders videoları ve ders notları.">
   <meta property="og:title" content="Artı Fizik">
-  <meta property="og:description" content="Artı Fizik yeni baştan hazırlanıyor. Yakında burada.">
+  <meta property="og:description" content="Lise fiziği için reklamsız ve ücretsiz bir fizik defteri: 9. ve 10. sınıf konuları, ders videoları ve ders notları.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
   <meta property="og:url" content="https://artifizik.com/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <style>
-    /* Yazı tipleri sitenin kendi klasöründen yüklenir (SIL Open Font License, fonts/ klasöründeki lisanslar). */
-    @font-face{font-family:"Literata";font-weight:700;font-display:swap;src:url("fonts/literata-700.woff2") format("woff2")}
-    @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url("fonts/source-sans-3-400.woff2") format("woff2")}
-    @font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url("fonts/source-sans-3-600.woff2") format("woff2")}
-    @font-face{font-family:"Kalam";font-weight:400;font-display:swap;src:url("fonts/kalam-400.woff2") format("woff2")}
-    :root{--kagit:#f5f1e8;--sayfa:#fffdf8;--kapak:#e8dfcb;--ink:#1b2433;--soluk:#5d6371;--tur:#d9651b;--mavi:#1f5fa8;--kare:#e9e2d2}
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;background:var(--kagit);color:var(--ink);font:17px/28px "Source Sans 3",system-ui,sans-serif;display:flex;flex-direction:column}
-    a{color:var(--mavi)}
-    a:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
-    header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(16px,4vw);border-bottom:1px solid var(--kare)}
-    .marka{display:flex;align-items:center;gap:10px;font:700 20px/1 "Literata",Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
-    header nav{display:flex;gap:18px}
-    header nav a{color:var(--ink);text-decoration:none;padding:8px 0}
-    header nav a:hover{text-decoration:underline}
-    main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px max(16px,4vw)}
-    .kapak{width:100%;max-width:760px;background:var(--kapak);border:1px solid var(--kare);padding:clamp(24px,5vw,56px);box-shadow:0 14px 30px -22px #0007}
-    .etiket{background:var(--sayfa);border:1.5px solid var(--ink);padding:18px 24px 14px;max-width:520px}
-    h1{font:700 clamp(34px,6vw,50px)/1.1 "Literata",Georgia,serif;margin:0 0 6px}
-    .el{font-family:"Kalam","Source Sans 3",cursive;font-size:22px;line-height:28px;margin:0}
-    .etiket .cizgi{border-bottom:1px solid var(--soluk);height:12px}
-    .eskiz{display:block;width:100%;max-width:520px;height:auto;margin:28px 0 20px}
-    .mesaj{font-size:20px;line-height:28px;margin:0 0 14px;max-width:34ch}
-    .mesaj b{font-weight:600}
-    .kucuk{color:var(--soluk);margin:0}
-    footer .gizlilik{margin:0 0 4px}
-    footer{padding:16px max(16px,4vw) 24px;font-size:14px;color:var(--soluk);text-align:center}
-  </style>
+  <!-- Bu sayfayı arac/site.py üretir; elle değiştirme, veriyi arac/veri.py'de düzenle. -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/defter.css?v=2026122301">
 </head>
 <body>
-  <header>
-    <a class="marka" href="./">
-      <svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>
-      <span>Artı Fizik</span>
-    </a>
-    <nav aria-label="Ana menü">
-      <a href="https://www.youtube.com/@artifizikcom">YouTube</a>
-      <a href="hakkimda.html#iletisim">İletişim</a>
-    </nav>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust">
+    <a class="marka" href="/"><svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg><span>Artı Fizik</span></a>
+    <nav aria-label="Ana menü"><a href="/#harita" aria-current="page">Harita</a><a href="https://www.youtube.com/@artifizikcom">YouTube</a><a href="/hakkimda.html#iletisim">İletişim</a></nav>
   </header>
-
-  <main>
-    <div class="kapak">
+  <main id="icerik">
+<div class="kapak" id="harita">
+  <div class="kapak-ic">
+    <div>
       <div class="etiket">
         <h1>Fizik defterim</h1>
         <p class="el">Merak ettiklerim, öğrendiklerim ve keşfettiklerim.</p>
         <div class="cizgi"></div>
       </div>
-
-      <!-- Konum-zaman grafiği çizgisinin bir metro hattına dönüşmesi: yeni sitenin açılış fikrinden durağan bir eskiz. -->
-      <svg class="eskiz" viewBox="0 0 520 150" role="img" aria-label="Bir grafik çizgisinin üç duraklı bir metro hattına dönüştüğü eskiz">
+      <p class="giris">Konuları kendi çalışma hızında, durak durak ilerleyerek öğrenebilirsin.</p>
+      <div class="dugmeler"><a class="dugme dolu" href="#s9">9. sınıf haritası</a><a class="dugme" href="#s10">10. sınıf haritası</a></div>
+    </div>
+    <svg class="eskiz" viewBox="0 0 520 150" role="img" aria-label="Bir grafik çizgisinin üç duraklı bir metro hattına dönüştüğü eskiz">
         <line x1="20" y1="130" x2="500" y2="130" stroke="#1b2433" stroke-width="1.5"/>
         <line x1="20" y1="10" x2="20" y2="130" stroke="#1b2433" stroke-width="1.5"/>
         <polyline points="20,120 140,60 260,60 340,90" fill="none" stroke="#d9651b" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 6"/>
@@ -71,14 +41,430 @@
         <circle cx="440" cy="45" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
         <circle cx="496" cy="45" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
       </svg>
-
-      <p class="mesaj"><b>Artı Fizik'i yeni baştan hazırlıyorum.</b> Yeni defter yakında burada.</p>
-    </div>
+  </div>
+</div>
+<section class="defter" id="s9" aria-labelledby="b9">
+<p class="ust-bilgi">Defterin içindeki katlanmış harita</p>
+<h2 id="b9">9. sınıf fizik haritası</h2>
+<p>Her ünite bir hat, her öğrenme çıktısı bir istasyon. Bir istasyona dokunursan o konunun derslerine geçersin. Uzun istasyonlarda birden çok ders var.</p>
+<div class="katli"><div class="harita-kaydir"><svg class="harita" viewBox="0 0 900 708" role="group" aria-label="9. sınıf fizik haritası: her ünite bir hat, her öğrenme çıktısı bir istasyon">
+<g><line x1="196" y1="96" x2="868" y2="96" stroke="#a8741a" stroke-width="10" stroke-linecap="round"/>
+<text class="hatadi" x="20" y="92" fill="#a8741a">Fizik Bilimi ve</text>
+<text class="hatadi" x="20" y="112" fill="#a8741a">Kariyer Keşfi</text>
+<a href="/9-1-1/" aria-label="FİZ.9.1.1 Fizik nedir?">
+<circle cx="250" cy="96" r="12" fill="#fffdf8" stroke="#a8741a" stroke-width="3.5"/>
+<text class="kod" x="250" y="132" text-anchor="middle">FİZ.9.1.1</text>
+<text x="250" y="151" text-anchor="middle">Fizik nedir?</text>
+</a>
+<a href="/9-1-2/" aria-label="FİZ.9.1.2 Fiziğin alt dalları">
+<circle cx="437" cy="96" r="12" fill="#fffdf8" stroke="#a8741a" stroke-width="3.5"/>
+<text x="437" y="72" text-anchor="middle">Fiziğin alt dalları</text>
+<text class="kod" x="437" y="54" text-anchor="middle">FİZ.9.1.2</text>
+</a>
+<a href="/9-1-3/" aria-label="FİZ.9.1.3 Fiziğe yön verenler">
+<circle cx="625" cy="96" r="12" fill="#fffdf8" stroke="#a8741a" stroke-width="3.5"/>
+<text class="kod" x="625" y="132" text-anchor="middle">FİZ.9.1.3</text>
+<text x="625" y="151" text-anchor="middle">Fiziğe yön verenler</text>
+</a>
+<a href="/9-1-4/" aria-label="FİZ.9.1.4 Fizikle kariyer">
+<circle cx="812" cy="96" r="12" fill="#fffdf8" stroke="#a8741a" stroke-width="3.5"/>
+<text x="812" y="72" text-anchor="middle">Fizikle kariyer</text>
+<text class="kod" x="812" y="54" text-anchor="middle">FİZ.9.1.4</text>
+</a>
+</g>
+<g><line x1="196" y1="268" x2="868" y2="268" stroke="#d9651b" stroke-width="10" stroke-linecap="round"/>
+<text class="hatadi" x="20" y="264" fill="#d9651b">Kuvvet ve</text>
+<text class="hatadi" x="20" y="284" fill="#d9651b">Hareket</text>
+<a href="/9-2-1/" aria-label="FİZ.9.2.1 Temel ve türetilmiş nicelikler">
+<circle cx="250" cy="268" r="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<text class="kod" x="250" y="304" text-anchor="middle">FİZ.9.2.1</text>
+<text x="250" y="323" text-anchor="middle">Temel ve türetilmiş</text>
+<text x="250" y="341" text-anchor="middle">nicelikler</text>
+</a>
+<a href="/9-2-2/" aria-label="FİZ.9.2.2 Skaler ve vektörel nicelikler">
+<circle cx="344" cy="268" r="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<text x="344" y="244" text-anchor="middle">nicelikler</text>
+<text x="344" y="226" text-anchor="middle">Skaler ve vektörel</text>
+<text class="kod" x="344" y="208" text-anchor="middle">FİZ.9.2.2</text>
+</a>
+<a href="/9-2-3/" aria-label="FİZ.9.2.3 Aynı doğrultudaki vektörler">
+<circle cx="437" cy="268" r="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<text class="kod" x="437" y="304" text-anchor="middle">FİZ.9.2.3</text>
+<text x="437" y="323" text-anchor="middle">Aynı doğrultudaki</text>
+<text x="437" y="341" text-anchor="middle">vektörler</text>
+</a>
+<a href="/9-2-4/" aria-label="FİZ.9.2.4 Vektörleri toplama ve ayırma, 3 ders">
+<rect x="505.0" y="256" width="52" height="24" rx="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<circle cx="517" cy="268" r="3" fill="#d9651b"/>
+<circle cx="531" cy="268" r="3" fill="#d9651b"/>
+<circle cx="545" cy="268" r="3" fill="#d9651b"/>
+<text x="531" y="244" text-anchor="middle">ve ayırma</text>
+<text x="531" y="226" text-anchor="middle">Vektörleri toplama</text>
+<text class="kod" x="531" y="208" text-anchor="middle">FİZ.9.2.4</text>
+</a>
+<a href="/9-2-5/" aria-label="FİZ.9.2.5 Dört temel kuvvet">
+<circle cx="625" cy="268" r="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<text class="kod" x="625" y="304" text-anchor="middle">FİZ.9.2.5</text>
+<text x="625" y="323" text-anchor="middle">Dört temel kuvvet</text>
+</a>
+<a href="/9-2-6/" aria-label="FİZ.9.2.6 Hareketin temel kavramları, 2 ders">
+<rect x="699.0" y="256" width="38" height="24" rx="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<circle cx="711" cy="268" r="3" fill="#d9651b"/>
+<circle cx="725" cy="268" r="3" fill="#d9651b"/>
+<text x="718" y="244" text-anchor="middle">kavramları</text>
+<text x="718" y="226" text-anchor="middle">Hareketin temel</text>
+<text class="kod" x="718" y="208" text-anchor="middle">FİZ.9.2.6</text>
+</a>
+<a href="/9-2-7/" aria-label="FİZ.9.2.7 Hareket türleri">
+<circle cx="812" cy="268" r="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<text class="kod" x="812" y="304" text-anchor="middle">FİZ.9.2.7</text>
+<text x="812" y="323" text-anchor="middle">Hareket türleri</text>
+</a>
+</g>
+<g><line x1="196" y1="440" x2="868" y2="440" stroke="#1d7f8c" stroke-width="10" stroke-linecap="round"/>
+<text class="hatadi" x="20" y="446" fill="#1d7f8c">Akışkanlar</text>
+<a href="/9-3-1/" aria-label="FİZ.9.3.1 Basınç">
+<circle cx="250" cy="440" r="12" fill="#fffdf8" stroke="#1d7f8c" stroke-width="3.5"/>
+<text class="kod" x="250" y="476" text-anchor="middle">FİZ.9.3.1</text>
+<text x="250" y="495" text-anchor="middle">Basınç</text>
+</a>
+<a href="/9-3-2/" aria-label="FİZ.9.3.2 Durgun sıvılarda basınç, 2 ders">
+<rect x="325.0" y="428" width="38" height="24" rx="12" fill="#fffdf8" stroke="#1d7f8c" stroke-width="3.5"/>
+<circle cx="337" cy="440" r="3" fill="#1d7f8c"/>
+<circle cx="351" cy="440" r="3" fill="#1d7f8c"/>
+<text x="344" y="416" text-anchor="middle">basınç</text>
+<text x="344" y="398" text-anchor="middle">Durgun sıvılarda</text>
+<text class="kod" x="344" y="380" text-anchor="middle">FİZ.9.3.2</text>
+</a>
+<a href="/9-3-3/" aria-label="FİZ.9.3.3 Sıvı basıncı günlük hayatta">
+<circle cx="437" cy="440" r="12" fill="#fffdf8" stroke="#1d7f8c" stroke-width="3.5"/>
+<text class="kod" x="437" y="476" text-anchor="middle">FİZ.9.3.3</text>
+<text x="437" y="495" text-anchor="middle">Sıvı basıncı günlük</text>
+<text x="437" y="513" text-anchor="middle">hayatta</text>
+</a>
+<a href="/9-3-4/" aria-label="FİZ.9.3.4 Açık hava basıncı">
+<circle cx="531" cy="440" r="12" fill="#fffdf8" stroke="#1d7f8c" stroke-width="3.5"/>
+<text x="531" y="416" text-anchor="middle">Açık hava basıncı</text>
+<text class="kod" x="531" y="398" text-anchor="middle">FİZ.9.3.4</text>
+</a>
+<a href="/9-3-5/" aria-label="FİZ.9.3.5 Kaldırma kuvveti">
+<circle cx="625" cy="440" r="12" fill="#fffdf8" stroke="#1d7f8c" stroke-width="3.5"/>
+<text class="kod" x="625" y="476" text-anchor="middle">FİZ.9.3.5</text>
+<text x="625" y="495" text-anchor="middle">Kaldırma kuvveti</text>
+</a>
+<a href="/9-3-6/" aria-label="FİZ.9.3.6 Kaldırma kuvveti ve basınç, 2 ders">
+<rect x="699.0" y="428" width="38" height="24" rx="12" fill="#fffdf8" stroke="#1d7f8c" stroke-width="3.5"/>
+<circle cx="711" cy="440" r="3" fill="#1d7f8c"/>
+<circle cx="725" cy="440" r="3" fill="#1d7f8c"/>
+<text x="718" y="416" text-anchor="middle">basınç</text>
+<text x="718" y="398" text-anchor="middle">Kaldırma kuvveti ve</text>
+<text class="kod" x="718" y="380" text-anchor="middle">FİZ.9.3.6</text>
+</a>
+<a href="/9-3-7/" aria-label="FİZ.9.3.7 Bernoulli ilkesi">
+<circle cx="812" cy="440" r="12" fill="#fffdf8" stroke="#1d7f8c" stroke-width="3.5"/>
+<text class="kod" x="812" y="476" text-anchor="middle">FİZ.9.3.7</text>
+<text x="812" y="495" text-anchor="middle">Bernoulli ilkesi</text>
+</a>
+</g>
+<g><line x1="196" y1="612" x2="868" y2="612" stroke="#1f5fa8" stroke-width="10" stroke-linecap="round"/>
+<text class="hatadi" x="20" y="618" fill="#1f5fa8">Enerji</text>
+<a href="/9-4-1/" aria-label="FİZ.9.4.1 İç enerji, ısı ve sıcaklık">
+<circle cx="250" cy="612" r="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<text class="kod" x="250" y="648" text-anchor="middle">FİZ.9.4.1</text>
+<text x="250" y="667" text-anchor="middle">İç enerji, ısı ve</text>
+<text x="250" y="685" text-anchor="middle">sıcaklık</text>
+</a>
+<a href="/9-4-2/" aria-label="FİZ.9.4.2 Öz ısı ve ısı sığası">
+<circle cx="362" cy="612" r="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<text x="362" y="588" text-anchor="middle">Öz ısı ve ısı sığası</text>
+<text class="kod" x="362" y="570" text-anchor="middle">FİZ.9.4.2</text>
+</a>
+<a href="/9-4-3/" aria-label="FİZ.9.4.3 Hâl değişimi, 2 ders">
+<rect x="456.0" y="600" width="38" height="24" rx="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<circle cx="468" cy="612" r="3" fill="#1f5fa8"/>
+<circle cx="482" cy="612" r="3" fill="#1f5fa8"/>
+<text class="kod" x="475" y="648" text-anchor="middle">FİZ.9.4.3</text>
+<text x="475" y="667" text-anchor="middle">Hâl değişimi</text>
+</a>
+<a href="/9-4-4/" aria-label="FİZ.9.4.4 Isıl denge">
+<circle cx="587" cy="612" r="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<text x="587" y="588" text-anchor="middle">Isıl denge</text>
+<text class="kod" x="587" y="570" text-anchor="middle">FİZ.9.4.4</text>
+</a>
+<a href="/9-4-5/" aria-label="FİZ.9.4.5 Isı aktarım yolları">
+<circle cx="700" cy="612" r="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<text class="kod" x="700" y="648" text-anchor="middle">FİZ.9.4.5</text>
+<text x="700" y="667" text-anchor="middle">Isı aktarım yolları</text>
+</a>
+<a href="/9-4-6/" aria-label="FİZ.9.4.6 Isı iletim hızı">
+<circle cx="812" cy="612" r="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<text x="812" y="588" text-anchor="middle">Isı iletim hızı</text>
+<text class="kod" x="812" y="570" text-anchor="middle">FİZ.9.4.6</text>
+</a>
+</g>
+</svg></div></div><p class="kucuk kaydir-not">Haritayı parmağınla yana kaydırabilirsin. Bütün istasyonlar aşağıdaki içindekiler listesinde de var.</p>
+<h3 style="font-size:24px;margin:0 0 16px">İçindekiler</h3>
+<div class="unite" style="--hat:#a8741a"><h3>Fizik Bilimi ve Kariyer Keşfi</h3><ol class="icindekiler">
+<li><a class="istasyon" href="/9-1-1/"><span class="kod">FİZ.9.1.1</span>Fizik nedir?</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-1-2/"><span class="kod">FİZ.9.1.2</span>Fiziğin alt dalları</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-1-3/"><span class="kod">FİZ.9.1.3</span>Fiziğe yön verenler</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-1-4/"><span class="kod">FİZ.9.1.4</span>Fizikle kariyer</a> <span class="durum">hazırlıyorum</span></li>
+</ol></div>
+<div class="unite" style="--hat:#d9651b"><h3>Kuvvet ve Hareket</h3><ol class="icindekiler">
+<li><a class="istasyon" href="/9-2-1/"><span class="kod">FİZ.9.2.1</span>Temel ve türetilmiş nicelikler</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-2-2/"><span class="kod">FİZ.9.2.2</span>Skaler ve vektörel nicelikler</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-2-3/"><span class="kod">FİZ.9.2.3</span>Eşit, zıt ve gerçek sayıyla çarpılmış vektörler</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-2-4/"><span class="kod">FİZ.9.2.4</span>Vektörleri toplama ve ayırma</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/9-2-4/1/">Vektörleri toplamak: uç uca ekleme</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/9-2-4/2/">Paralelkenar yöntemi</a></li>
+<li><span class="halka" aria-hidden="true">3</span><a href="/9-2-4/3/">Vektörü bileşenlerine ayırmak</a></li>
+</ol></li>
+<li><a class="istasyon" href="/9-2-5/"><span class="kod">FİZ.9.2.5</span>Doğadaki dört temel kuvvet</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-2-6/"><span class="kod">FİZ.9.2.6</span>Hareketin temel kavramları</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/9-2-6/1/">Referans noktası, konum, yer değiştirme ve alınan yol</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/9-2-6/2/">Sürat, hız ve ivme</a></li>
+</ol></li>
+<li><a class="istasyon" href="/9-2-7/"><span class="kod">FİZ.9.2.7</span>Öteleme, dönme ve titreşim</a> <span class="durum">hazırlıyorum</span></li>
+</ol></div>
+<div class="unite" style="--hat:#1d7f8c"><h3>Akışkanlar</h3><ol class="icindekiler">
+<li><a class="istasyon" href="/9-3-1/"><span class="kod">FİZ.9.3.1</span>Basınç neye bağlı?</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-3-2/"><span class="kod">FİZ.9.3.2</span>Durgun sıvılarda basınç</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/9-3-2/1/">Durgun sıvılarda basınç</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/9-3-2/2/">Kabın şekli önemli mi?</a></li>
+</ol></li>
+<li><a class="istasyon" href="/9-3-3/"><span class="kod">FİZ.9.3.3</span>Sıvı basıncıyla çalışan sistemler</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-3-4/"><span class="kod">FİZ.9.3.4</span>Açık hava basıncı</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-3-5/"><span class="kod">FİZ.9.3.5</span>Kaldırma kuvveti neye bağlı?</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-3-6/"><span class="kod">FİZ.9.3.6</span>Kaldırma kuvveti ve basınç</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/9-3-6/1/">Arşimet ilkesi: kaldırma kuvveti nereden gelir?</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/9-3-6/2/">Yüzme, askıda kalma, batma</a></li>
+</ol></li>
+<li><a class="istasyon" href="/9-3-7/"><span class="kod">FİZ.9.3.7</span>Bernoulli ilkesi</a> <span class="durum">hazırlıyorum</span></li>
+</ol></div>
+<div class="unite" style="--hat:#1f5fa8"><h3>Enerji</h3><ol class="icindekiler">
+<li><a class="istasyon" href="/9-4-1/"><span class="kod">FİZ.9.4.1</span>İç enerji, ısı ve sıcaklık</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-4-2/"><span class="kod">FİZ.9.4.2</span>Öz ısı ve ısı sığası</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-4-3/"><span class="kod">FİZ.9.4.3</span>Hâl değişimi</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/9-4-3/1/">Hâl değişimi ve hâl değişim ısısı</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/9-4-3/2/">Isıtma eğrisi: sıcaklık-ısı grafiği</a></li>
+</ol></li>
+<li><a class="istasyon" href="/9-4-4/"><span class="kod">FİZ.9.4.4</span>Isıl denge</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-4-5/"><span class="kod">FİZ.9.4.5</span>Isı aktarım yolları</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/9-4-6/"><span class="kod">FİZ.9.4.6</span>Katılarda ısı iletim hızı ve yalıtım</a> <span class="durum">hazırlıyorum</span></li>
+</ol></div>
+</section>
+<section class="defter" id="s10" aria-labelledby="b10">
+<p class="ust-bilgi">Defterin içindeki katlanmış harita</p>
+<h2 id="b10">10. sınıf fizik haritası</h2>
+<p>Her ünite bir hat, her öğrenme çıktısı bir istasyon. Bir istasyona dokunursan o konunun derslerine geçersin. Uzun istasyonlarda birden çok ders var.</p>
+<div class="katli"><div class="harita-kaydir"><svg class="harita" viewBox="0 0 900 708" role="group" aria-label="10. sınıf fizik haritası: her ünite bir hat, her öğrenme çıktısı bir istasyon">
+<g><line x1="196" y1="96" x2="868" y2="96" stroke="#d9651b" stroke-width="10" stroke-linecap="round"/>
+<text class="hatadi" x="20" y="92" fill="#d9651b">Kuvvet ve</text>
+<text class="hatadi" x="20" y="112" fill="#d9651b">Hareket</text>
+<a href="/10-1-1/" aria-label="FİZ.10.1.1 Sabit hızlı hareket, 2 ders">
+<rect x="231.0" y="84" width="38" height="24" rx="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<circle cx="243" cy="96" r="3" fill="#d9651b"/>
+<circle cx="257" cy="96" r="3" fill="#d9651b"/>
+<text class="kod" x="250" y="132" text-anchor="middle">FİZ.10.1.1</text>
+<text x="250" y="151" text-anchor="middle">Sabit hızlı hareket</text>
+</a>
+<a href="/10-1-2/" aria-label="FİZ.10.1.2 İvme ve hız değişimi">
+<circle cx="531" cy="96" r="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<text x="531" y="72" text-anchor="middle">İvme ve hız değişimi</text>
+<text class="kod" x="531" y="54" text-anchor="middle">FİZ.10.1.2</text>
+</a>
+<a href="/10-1-3/" aria-label="FİZ.10.1.3 Sabit ivmeli hareket, 3 ders">
+<rect x="786.0" y="84" width="52" height="24" rx="12" fill="#fffdf8" stroke="#d9651b" stroke-width="3.5"/>
+<circle cx="798" cy="96" r="3" fill="#d9651b"/>
+<circle cx="812" cy="96" r="3" fill="#d9651b"/>
+<circle cx="826" cy="96" r="3" fill="#d9651b"/>
+<text class="kod" x="812" y="132" text-anchor="middle">FİZ.10.1.3</text>
+<text x="812" y="151" text-anchor="middle">Sabit ivmeli hareket</text>
+</a>
+</g>
+<g><line x1="196" y1="268" x2="868" y2="268" stroke="#1f5fa8" stroke-width="10" stroke-linecap="round"/>
+<text class="hatadi" x="20" y="274" fill="#1f5fa8">Enerji</text>
+<a href="/10-2-1/" aria-label="FİZ.10.2.1 İş">
+<circle cx="250" cy="268" r="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<text class="kod" x="250" y="304" text-anchor="middle">FİZ.10.2.1</text>
+<text x="250" y="323" text-anchor="middle">İş</text>
+</a>
+<a href="/10-2-2/" aria-label="FİZ.10.2.2 İş, enerji ve güç, 2 ders">
+<rect x="371.0" y="256" width="38" height="24" rx="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<circle cx="383" cy="268" r="3" fill="#1f5fa8"/>
+<circle cx="397" cy="268" r="3" fill="#1f5fa8"/>
+<text x="390" y="244" text-anchor="middle">İş, enerji ve güç</text>
+<text class="kod" x="390" y="226" text-anchor="middle">FİZ.10.2.2</text>
+</a>
+<a href="/10-2-3/" aria-label="FİZ.10.2.3 Enerji biçimleri">
+<circle cx="531" cy="268" r="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<text class="kod" x="531" y="304" text-anchor="middle">FİZ.10.2.3</text>
+<text x="531" y="323" text-anchor="middle">Enerji biçimleri</text>
+</a>
+<a href="/10-2-4/" aria-label="FİZ.10.2.4 Mekanik enerji, 2 ders">
+<rect x="653.0" y="256" width="38" height="24" rx="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<circle cx="665" cy="268" r="3" fill="#1f5fa8"/>
+<circle cx="679" cy="268" r="3" fill="#1f5fa8"/>
+<text x="672" y="244" text-anchor="middle">Mekanik enerji</text>
+<text class="kod" x="672" y="226" text-anchor="middle">FİZ.10.2.4</text>
+</a>
+<a href="/10-2-5/" aria-label="FİZ.10.2.5 Enerji kaynakları">
+<circle cx="812" cy="268" r="12" fill="#fffdf8" stroke="#1f5fa8" stroke-width="3.5"/>
+<text class="kod" x="812" y="304" text-anchor="middle">FİZ.10.2.5</text>
+<text x="812" y="323" text-anchor="middle">Enerji kaynakları</text>
+</a>
+</g>
+<g><line x1="196" y1="440" x2="868" y2="440" stroke="#2f7d5b" stroke-width="10" stroke-linecap="round"/>
+<text class="hatadi" x="20" y="446" fill="#2f7d5b">Elektrik</text>
+<a href="/10-3-1/" aria-label="FİZ.10.3.1 Potansiyel fark, akım, direnç">
+<circle cx="250" cy="440" r="12" fill="#fffdf8" stroke="#2f7d5b" stroke-width="3.5"/>
+<text class="kod" x="250" y="476" text-anchor="middle">FİZ.10.3.1</text>
+<text x="250" y="495" text-anchor="middle">Potansiyel fark,</text>
+<text x="250" y="513" text-anchor="middle">akım, direnç</text>
+</a>
+<a href="/10-3-2/" aria-label="FİZ.10.3.2 Elektrik akımı">
+<circle cx="344" cy="440" r="12" fill="#fffdf8" stroke="#2f7d5b" stroke-width="3.5"/>
+<text x="344" y="416" text-anchor="middle">Elektrik akımı</text>
+<text class="kod" x="344" y="398" text-anchor="middle">FİZ.10.3.2</text>
+</a>
+<a href="/10-3-3/" aria-label="FİZ.10.3.3 Ohm Yasası">
+<circle cx="437" cy="440" r="12" fill="#fffdf8" stroke="#2f7d5b" stroke-width="3.5"/>
+<text class="kod" x="437" y="476" text-anchor="middle">FİZ.10.3.3</text>
+<text x="437" y="495" text-anchor="middle">Ohm Yasası</text>
+</a>
+<a href="/10-3-4/" aria-label="FİZ.10.3.4 Dirençlerin bağlanması, 4 ders">
+<rect x="498.0" y="428" width="66" height="24" rx="12" fill="#fffdf8" stroke="#2f7d5b" stroke-width="3.5"/>
+<circle cx="510" cy="440" r="3" fill="#2f7d5b"/>
+<circle cx="524" cy="440" r="3" fill="#2f7d5b"/>
+<circle cx="538" cy="440" r="3" fill="#2f7d5b"/>
+<circle cx="552" cy="440" r="3" fill="#2f7d5b"/>
+<text x="531" y="416" text-anchor="middle">bağlanması</text>
+<text x="531" y="398" text-anchor="middle">Dirençlerin</text>
+<text class="kod" x="531" y="380" text-anchor="middle">FİZ.10.3.4</text>
+</a>
+<a href="/10-3-5/" aria-label="FİZ.10.3.5 Üreteçlerin bağlanması">
+<circle cx="625" cy="440" r="12" fill="#fffdf8" stroke="#2f7d5b" stroke-width="3.5"/>
+<text class="kod" x="625" y="476" text-anchor="middle">FİZ.10.3.5</text>
+<text x="625" y="495" text-anchor="middle">Üreteçlerin</text>
+<text x="625" y="513" text-anchor="middle">bağlanması</text>
+</a>
+<a href="/10-3-6/" aria-label="FİZ.10.3.6 Elektriğin tehlikeleri">
+<circle cx="718" cy="440" r="12" fill="#fffdf8" stroke="#2f7d5b" stroke-width="3.5"/>
+<text x="718" y="416" text-anchor="middle">tehlikeleri</text>
+<text x="718" y="398" text-anchor="middle">Elektriğin</text>
+<text class="kod" x="718" y="380" text-anchor="middle">FİZ.10.3.6</text>
+</a>
+<a href="/10-3-7/" aria-label="FİZ.10.3.7 Topraklama">
+<circle cx="812" cy="440" r="12" fill="#fffdf8" stroke="#2f7d5b" stroke-width="3.5"/>
+<text class="kod" x="812" y="476" text-anchor="middle">FİZ.10.3.7</text>
+<text x="812" y="495" text-anchor="middle">Topraklama</text>
+</a>
+</g>
+<g><line x1="196" y1="612" x2="868" y2="612" stroke="#7a4f8f" stroke-width="10" stroke-linecap="round"/>
+<text class="hatadi" x="20" y="618" fill="#7a4f8f">Dalgalar</text>
+<a href="/10-4-1/" aria-label="FİZ.10.4.1 Periyodik hareketler">
+<circle cx="250" cy="612" r="12" fill="#fffdf8" stroke="#7a4f8f" stroke-width="3.5"/>
+<text class="kod" x="250" y="648" text-anchor="middle">FİZ.10.4.1</text>
+<text x="250" y="667" text-anchor="middle">Periyodik hareketler</text>
+</a>
+<a href="/10-4-2/" aria-label="FİZ.10.4.2 Dalgaların temel kavramları, 2 ders">
+<rect x="325.0" y="600" width="38" height="24" rx="12" fill="#fffdf8" stroke="#7a4f8f" stroke-width="3.5"/>
+<circle cx="337" cy="612" r="3" fill="#7a4f8f"/>
+<circle cx="351" cy="612" r="3" fill="#7a4f8f"/>
+<text x="344" y="588" text-anchor="middle">kavramları</text>
+<text x="344" y="570" text-anchor="middle">Dalgaların temel</text>
+<text class="kod" x="344" y="552" text-anchor="middle">FİZ.10.4.2</text>
+</a>
+<a href="/10-4-3/" aria-label="FİZ.10.4.3 Dalgaları sınıflandırmak">
+<circle cx="437" cy="612" r="12" fill="#fffdf8" stroke="#7a4f8f" stroke-width="3.5"/>
+<text class="kod" x="437" y="648" text-anchor="middle">FİZ.10.4.3</text>
+<text x="437" y="667" text-anchor="middle">Dalgaları</text>
+<text x="437" y="685" text-anchor="middle">sınıflandırmak</text>
+</a>
+<a href="/10-4-4/" aria-label="FİZ.10.4.4 Dalga sürati">
+<circle cx="531" cy="612" r="12" fill="#fffdf8" stroke="#7a4f8f" stroke-width="3.5"/>
+<text x="531" y="588" text-anchor="middle">Dalga sürati</text>
+<text class="kod" x="531" y="570" text-anchor="middle">FİZ.10.4.4</text>
+</a>
+<a href="/10-4-5/" aria-label="FİZ.10.4.5 Yansıma ve kırılma, 2 ders">
+<rect x="606.0" y="600" width="38" height="24" rx="12" fill="#fffdf8" stroke="#7a4f8f" stroke-width="3.5"/>
+<circle cx="618" cy="612" r="3" fill="#7a4f8f"/>
+<circle cx="632" cy="612" r="3" fill="#7a4f8f"/>
+<text class="kod" x="625" y="648" text-anchor="middle">FİZ.10.4.5</text>
+<text x="625" y="667" text-anchor="middle">Yansıma ve kırılma</text>
+</a>
+<a href="/10-4-6/" aria-label="FİZ.10.4.6 Rezonans ve deprem">
+<circle cx="718" cy="612" r="12" fill="#fffdf8" stroke="#7a4f8f" stroke-width="3.5"/>
+<text x="718" y="588" text-anchor="middle">Rezonans ve deprem</text>
+<text class="kod" x="718" y="570" text-anchor="middle">FİZ.10.4.6</text>
+</a>
+<a href="/10-4-7/" aria-label="FİZ.10.4.7 Deprem modeli">
+<circle cx="812" cy="612" r="12" fill="#fffdf8" stroke="#7a4f8f" stroke-width="3.5"/>
+<text class="kod" x="812" y="648" text-anchor="middle">FİZ.10.4.7</text>
+<text x="812" y="667" text-anchor="middle">Deprem modeli</text>
+</a>
+</g>
+</svg></div></div><p class="kucuk kaydir-not">Haritayı parmağınla yana kaydırabilirsin. Bütün istasyonlar aşağıdaki içindekiler listesinde de var.</p>
+<h3 style="font-size:24px;margin:0 0 16px">İçindekiler</h3>
+<div class="unite" style="--hat:#d9651b"><h3>Kuvvet ve Hareket</h3><ol class="icindekiler">
+<li><a class="istasyon" href="/10-1-1/"><span class="kod">FİZ.10.1.1</span>Sabit hızlı hareket</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/10-1-1/1/">Konum-zaman grafiği ve eğim</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/10-1-1/2/">Hız-zaman grafiği ve alan</a></li>
+</ol></li>
+<li><a class="istasyon" href="/10-1-2/"><span class="kod">FİZ.10.1.2</span>İvme ve hız değişimi</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-1-3/"><span class="kod">FİZ.10.1.3</span>Sabit ivmeli hareket</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/10-1-3/1/">Hız-zaman ve ivme-zaman grafikleri</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/10-1-3/2/">Konum-zaman grafiği</a></li>
+<li><span class="halka" aria-hidden="true">3</span><a href="/10-1-3/3/">Grafikten grafiğe</a></li>
+</ol></li>
+</ol></div>
+<div class="unite" style="--hat:#1f5fa8"><h3>Enerji</h3><ol class="icindekiler">
+<li><a class="istasyon" href="/10-2-1/"><span class="kod">FİZ.10.2.1</span>İş: kuvvet-yer değiştirme grafiği</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-2-2/"><span class="kod">FİZ.10.2.2</span>İş, enerji ve güç</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/10-2-2/1/">İş ve enerji: pozitif ve negatif iş</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/10-2-2/2/">Güç ve cihazların enerji tüketimi</a></li>
+</ol></li>
+<li><a class="istasyon" href="/10-2-3/"><span class="kod">FİZ.10.2.3</span>Enerji biçimleri</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-2-4/"><span class="kod">FİZ.10.2.4</span>Mekanik enerji</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/10-2-4/1/">Kinetik ve potansiyel enerji</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/10-2-4/2/">Mekanik enerjinin korunumu</a></li>
+</ol></li>
+<li><a class="istasyon" href="/10-2-5/"><span class="kod">FİZ.10.2.5</span>Yenilenebilen ve yenilenemeyen enerji kaynakları</a> <span class="durum">hazırlıyorum</span></li>
+</ol></div>
+<div class="unite" style="--hat:#2f7d5b"><h3>Elektrik</h3><ol class="icindekiler">
+<li><a class="istasyon" href="/10-3-1/"><span class="kod">FİZ.10.3.1</span>Su tesisatı benzetmesiyle potansiyel fark, akım ve direnç</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-3-2/"><span class="kod">FİZ.10.3.2</span>Elektrik akımı: yük ve zaman</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-3-3/"><span class="kod">FİZ.10.3.3</span>Ohm Yasası</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-3-4/"><span class="kod">FİZ.10.3.4</span>Dirençlerin bağlanması</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/10-3-4/1/">Seri bağlı dirençler</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/10-3-4/2/">Paralel bağlı dirençler</a></li>
+<li><span class="halka" aria-hidden="true">3</span><a href="/10-3-4/3/">Birleşik bağlı dirençler: devreyi sadeleştirmek</a></li>
+<li><span class="halka" aria-hidden="true">4</span><a href="/10-3-4/4/">Ampermetre, voltmetre ve kısa devre</a></li>
+</ol></li>
+<li><a class="istasyon" href="/10-3-5/"><span class="kod">FİZ.10.3.5</span>Seri ve paralel bağlı üreteçler</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-3-6/"><span class="kod">FİZ.10.3.6</span>Elektrik akımının tehlikeleri ve önlemler</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-3-7/"><span class="kod">FİZ.10.3.7</span>Topraklama</a> <span class="durum">hazırlıyorum</span></li>
+</ol></div>
+<div class="unite" style="--hat:#7a4f8f"><h3>Dalgalar</h3><ol class="icindekiler">
+<li><a class="istasyon" href="/10-4-1/"><span class="kod">FİZ.10.4.1</span>Periyodik hareketler: yay sarkacı ve basit sarkaç</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-4-2/"><span class="kod">FİZ.10.4.2</span>Dalgaların temel kavramları</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/10-4-2/1/">Dalganın dili: tepe, çukur, dalga boyu, genlik</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/10-4-2/2/">Periyot, frekans ve dalga sürati</a></li>
+</ol></li>
+<li><a class="istasyon" href="/10-4-3/"><span class="kod">FİZ.10.4.3</span>Dalgaları sınıflandırmak</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-4-4/"><span class="kod">FİZ.10.4.4</span>Dalga sürati ortama bağlıdır</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-4-5/"><span class="kod">FİZ.10.4.5</span>Yansıma ve kırılma</a> <span class="durum">hazırlıyorum</span><ol>
+<li><span class="halka" aria-hidden="true">1</span><a href="/10-4-5/1/">Su dalgalarında yansıma</a></li>
+<li><span class="halka" aria-hidden="true">2</span><a href="/10-4-5/2/">Su dalgalarında kırılma</a></li>
+</ol></li>
+<li><a class="istasyon" href="/10-4-6/"><span class="kod">FİZ.10.4.6</span>Rezonans ve deprem kavramları</a> <span class="durum">hazırlıyorum</span></li>
+<li><a class="istasyon" href="/10-4-7/"><span class="kod">FİZ.10.4.7</span>Depremle ilgili model</a> <span class="durum">hazırlıyorum</span></li>
+</ol></div>
+</section>
   </main>
-
   <footer>
-    <p class="gizlilik">Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum.</p>
-    artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.
+    <p>Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum.</p>
+    <p>artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır.</p>
   </footer>
 </body>
 </html>

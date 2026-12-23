@@ -1,0 +1,130 @@
+/* Artı Fizik "defter" kimliği (20.12.2026, site sahibinin kararı).
+   Çizgisiz defter kâğıdı; kare zemin yalnız harita ve çizim alanlarında.
+   Yazı tipleri sitenin kendi klasöründen yüklenir (SIL Open Font License, fonts/ klasöründeki lisanslar). */
+@font-face{font-family:"Literata";font-weight:700;font-display:swap;src:url("../fonts/literata-700.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url("../fonts/source-sans-3-400.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url("../fonts/source-sans-3-600.woff2") format("woff2")}
+@font-face{font-family:"Kalam";font-weight:400;font-display:swap;src:url("../fonts/kalam-400.woff2") format("woff2")}
+
+:root{--kagit:#f5f1e8;--sayfa:#fffdf8;--kapak:#e8dfcb;--kare:#e9e2d2;--ink:#1b2433;--soluk:#5d6371;
+ --tur:#d9651b;--koyu:#b04a0c;--mavi:#1f5fa8;--yesil:#2f7d5b;
+ --bas:"Literata",Georgia,serif;--gov:"Source Sans 3",system-ui,sans-serif;--el:"Kalam","Source Sans 3",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--kagit);color:var(--ink);font:17px/28px var(--gov);display:flex;flex-direction:column;min-height:100vh}
+a{color:var(--mavi)}
+:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.atla{position:absolute;left:-9999px}
+.atla:focus{left:16px;top:8px;background:var(--sayfa);padding:8px 12px;z-index:2}
+
+/* üst bilgi */
+.ust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(16px,4vw);border-bottom:1px solid var(--kare)}
+.marka{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--bas);color:var(--ink);text-decoration:none;margin-right:auto}
+.ust nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.ust nav a{color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.ust nav a:hover{border-color:var(--kare)}
+.ust nav a[aria-current]{border-color:var(--tur)}
+
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:28px max(16px,3vw) 40px}
+h1,h2,h3{font-family:var(--bas);font-weight:700;margin:0 0 14px;line-height:1.15}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{font-size:clamp(26px,3.6vw,34px)}
+h3{font-size:22px}
+p{max-width:66ch;margin:0 0 14px}
+.kucuk{font-size:15px;line-height:24px;color:var(--soluk)}
+.el{font-family:var(--el);font-size:21px;line-height:28px}
+
+/* defter sayfası: çizgisiz kâğıt, solda kırmızı kenar çizgisi */
+.defter{position:relative;background:var(--sayfa);border:1px solid var(--kare);box-shadow:0 1px 0 var(--kare),0 10px 24px -18px #0006;
+ padding:28px clamp(18px,4vw,48px) 32px clamp(28px,5vw,64px);margin:0 0 28px}
+.defter::before{content:"";position:absolute;top:0;bottom:0;left:clamp(12px,2.6vw,34px);border-left:1.5px solid #d9651b73}
+.ust-bilgi{font-size:15px;color:var(--soluk);margin:0 0 6px}
+.ust-bilgi a{color:inherit}
+.hat-rozeti{display:inline-block;font-weight:600;font-size:15px;line-height:24px;padding:0 10px;border-radius:12px;color:#fff;margin:0 8px 10px 0;vertical-align:middle}
+.cikti{color:var(--soluk);max-width:62ch}
+.cikti b{color:var(--ink);font-weight:600}
+
+/* kapak */
+.kapak{background:var(--kapak);border:1px solid var(--kare);padding:clamp(20px,4vw,48px);margin:0 0 28px;box-shadow:0 14px 30px -22px #0007}
+.kapak-ic{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.etiket{background:var(--sayfa);border:1.5px solid var(--ink);padding:18px 24px 14px;max-width:520px}
+.etiket h1{margin:0 0 6px;font-size:clamp(34px,6vw,50px)}
+.etiket .el{margin:0}
+.etiket .cizgi{border-bottom:1px solid var(--soluk);height:12px}
+.kapak .giris{font-size:20px;line-height:30px;margin:22px 0 18px;max-width:34ch}
+.eskiz{display:block;width:100%;height:auto}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px}
+.dugme{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:var(--sayfa);color:var(--ink);text-decoration:none;border-radius:2px;font:inherit;cursor:pointer}
+.dugme:hover{background:var(--kagit)}
+.dugme.dolu{background:var(--ink);color:var(--sayfa)}
+.dugme.dolu:hover{background:#2c3850}
+.dugme--yakinda{border-style:dashed;border-color:var(--soluk);color:var(--soluk);cursor:default;background:transparent}
+.dugme--yakinda:hover{background:transparent}
+
+/* katlanmış harita */
+.katli{background-color:var(--sayfa);border:1px solid var(--kare);padding:8px;margin:0 0 24px;
+ background-image:linear-gradient(var(--kare) 1px,transparent 1px),linear-gradient(90deg,var(--kare) 1px,transparent 1px);background-size:14px 14px}
+.harita-kaydir{overflow-x:auto}
+.harita{display:block;width:100%;height:auto;min-width:780px}
+.harita text{font-family:var(--gov);font-size:14px;fill:#1b2433}
+.harita .kod{font-weight:600;font-size:13px;fill:#5d6371}
+.harita .hatadi{font:700 16px var(--bas)}
+.harita a:hover circle,.harita a:focus-visible circle{stroke-width:5}
+.harita a:hover text:not(.kod){text-decoration:underline}
+.harita a:focus{outline:none}
+.harita a:focus-visible circle{stroke:#1f5fa8}
+
+/* içindekiler */
+.unite{margin:0 0 24px}
+.unite h3{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.unite h3::before{content:"";width:28px;height:8px;border-radius:4px;background:var(--hat)}
+.icindekiler{list-style:none;padding:0;margin:0}
+.icindekiler>li{padding:10px 0;border-bottom:1px dotted #5d637180}
+.icindekiler a.istasyon{text-decoration:none}
+.icindekiler a.istasyon:hover{text-decoration:underline}
+.icindekiler .kod{font-weight:600;color:var(--soluk);font-size:15px;margin-right:8px}
+.icindekiler .istasyon{font-weight:600}
+.icindekiler ol{list-style:none;padding:0;margin:4px 0 0 0}
+.icindekiler ol li{display:flex;gap:10px;align-items:baseline;padding:2px 0}
+.sayfalar{list-style:none;padding:0;margin:0 0 24px}
+.sayfalar li{display:flex;gap:12px;align-items:center;padding:6px 0}
+.halka{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2.5px solid var(--hat);font-size:13px;font-weight:600;line-height:1;background:var(--sayfa)}
+.halka--secili{background:var(--koyu);border-color:var(--koyu);color:#fff}
+.durum{font-size:14px;color:var(--soluk);white-space:nowrap}
+
+/* ders sayfası */
+.hat-seridi{display:block;width:100%;max-width:640px;height:auto;margin:0 0 18px}
+.hat-seridi text{font-family:var(--gov);font-size:15px;fill:#5d6371}
+.hat-seridi .bu{font-weight:600;fill:#1b2433}
+.bolum{margin:0 0 28px}
+.bolum h2{font-size:24px;margin:0 0 10px}
+.video{position:relative;width:100%;max-width:800px;aspect-ratio:16/9;background:var(--ink);border:1px solid var(--kare)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .oynat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;border:0;background:#1b2433;color:#fffdf8;font:600 18px var(--gov);cursor:pointer;text-decoration:none;
+ background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:28px 28px}
+.video .oynat:hover svg circle{fill:#b04a0c}
+.hazirlik{font-size:20px;line-height:30px;margin:0 0 28px}
+.sayfa-gezinti{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;border-top:1px solid var(--kare);padding-top:16px;margin-top:8px}
+.sayfa-gezinti a{text-decoration:none;max-width:44ch;flex:1 1 220px}
+.sayfa-gezinti a:hover{text-decoration:underline}
+.sayfa-gezinti .yon{display:block;font-size:14px;color:var(--soluk)}
+
+/* iletişim */
+.iletisim{max-width:640px;margin:0 auto;text-align:center}
+.iletisim .ad{font:700 clamp(36px,8vw,56px)/1.1 var(--bas);margin:0 0 14px;overflow-wrap:anywhere}
+.iletisim .not{font-size:20px;margin:0 auto 24px}
+.hesaplar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+.hesaplar a{display:inline-block;padding:8px 16px;border-radius:999px;background:#fbe6d6;color:#8a3a08;font-weight:600;text-decoration:none}
+.hesaplar a:hover{background:var(--tur);color:#fffdf8}
+
+footer{padding:16px max(16px,4vw) 24px;font-size:14px;line-height:22px;color:var(--soluk);text-align:center}
+footer p{max-width:none;margin:0 0 4px}
+
+.kaydir-not{display:none}
+@media (max-width:760px){
+ .kaydir-not{display:block;margin:-16px 0 24px}
+ .hat-seridi text{display:none}
+ .hat-seridi text.bu{display:block;font-size:26px}
+ .kapak-ic{grid-template-columns:1fr}
+ .defter{padding-left:clamp(26px,7vw,40px)}
+}

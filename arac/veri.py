@@ -1,0 +1,89 @@
+# Sitenin içerik verisi. arac/site.py bu dosyadan bütün sayfaları üretir.
+# Öğrenme çıktısı ifadeleri TYMM fizik öğretim programından birebir alınmıştır; değiştirme.
+# Kısa adlar (haritadaki istasyon adları) programdaki ifadelerden kısaltılmıştır.
+# Ders adları ve adresleri KISA-ADRESLER.md ile aynıdır; adres asla değişmez.
+
+# Hat renkleri: ünite = hat.
+RENK = {
+    "Fizik Bilimi ve Kariyer Keşfi": "#a8741a",
+    "Kuvvet ve Hareket": "#d9651b",
+    "Akışkanlar": "#1d7f8c",
+    "Enerji": "#1f5fa8",
+    "Elektrik": "#2f7d5b",
+    "Dalgalar": "#7a4f8f",
+}
+
+# (sınıf, ünite, [(kod, kısa ad, öğrenme çıktısı, sözel mi, [ders adları])])
+UNITELER = [
+ (9, "Fizik Bilimi ve Kariyer Keşfi", [
+  ("9-1-1", "Fizik nedir?", "Fizik biliminin tanımına yönelik tümevarımsal akıl yürütebilme", 1, ["Fizik nedir?"]),
+  ("9-1-2", "Fiziğin alt dalları", "Fizik biliminin alt dallarını sınıflandırabilme", 1, ["Fiziğin alt dalları"]),
+  ("9-1-3", "Fiziğe yön verenler", "Fizik bilimine katkıda bulunmuş bilim insanlarının deneyimlerini yansıtabilme", 1, ["Fiziğe yön verenler"]),
+  ("9-1-4", "Fizikle kariyer", "Bilim ve teknoloji alanında faaliyet gösteren kurum veya kuruluşlarda fizik bilimi ile ilişkili kariyer olanaklarını sorgulayabilme", 1, ["Fizikle kariyer"]),
+ ]),
+ (9, "Kuvvet ve Hareket", [
+  ("9-2-1", "Temel ve türetilmiş nicelikler", "Birimleri SI birim sisteminde verilen temel ve türetilmiş nicelikleri sınıflandırabilme", 0, ["Temel ve türetilmiş nicelikler"]),
+  ("9-2-2", "Skaler ve vektörel nicelikler", "Skaler ve vektörel nicelikleri karşılaştırabilme", 0, ["Skaler ve vektörel nicelikler"]),
+  ("9-2-3", "Aynı doğrultudaki vektörler", "Aynı doğrultu üzerinde yer alan farklı vektörlerin yön ve büyüklüklerine yönelik bilimsel çıkarım yapabilme", 0, ["Eşit, zıt ve gerçek sayıyla çarpılmış vektörler"]),
+  ("9-2-4", "Vektörleri toplama ve ayırma", "Vektörlerin toplanmasında kullanılan uç uca ekleme ve paralelkenar yöntemi ile bileşenlerine ayırma işlemine ilişkin tümevarımsal akıl yürütebilme", 0, ["Vektörleri toplamak: uç uca ekleme", "Paralelkenar yöntemi", "Vektörü bileşenlerine ayırmak"]),
+  ("9-2-5", "Dört temel kuvvet", "Doğadaki temel kuvvetleri karşılaştırabilme", 1, ["Doğadaki dört temel kuvvet"]),
+  ("9-2-6", "Hareketin temel kavramları", "Hareketin temel kavramlarının tanımlarına yönelik tümevarımsal akıl yürütebilme", 0, ["Referans noktası, konum, yer değiştirme ve alınan yol", "Sürat, hız ve ivme"]),
+  ("9-2-7", "Hareket türleri", "Hareket türlerini sınıflandırabilme", 1, ["Öteleme, dönme ve titreşim"]),
+ ]),
+ (9, "Akışkanlar", [
+  ("9-3-1", "Basınç", "Basınca yönelik bilimsel çıkarımlarda bulunabilme", 0, ["Basınç neye bağlı?"]),
+  ("9-3-2", "Durgun sıvılarda basınç", "Durgun sıvılarda basınca yönelik bilimsel çıkarımlarda bulunabilme", 0, ["Durgun sıvılarda basınç", "Kabın şekli önemli mi?"]),
+  ("9-3-3", "Sıvı basıncı günlük hayatta", "Sıvılarda basıncın kullanıldığı günlük hayat örneklerine ilişkin sorgulama yapabilme", 1, ["Sıvı basıncıyla çalışan sistemler"]),
+  ("9-3-4", "Açık hava basıncı", "Açık hava basıncına ilişkin çıkarım yapabilme", 0, ["Açık hava basıncı"]),
+  ("9-3-5", "Kaldırma kuvveti", "Kaldırma kuvvetini etkileyen değişkenleri belirlemeye yönelik deney yapabilme", 0, ["Kaldırma kuvveti neye bağlı?"]),
+  ("9-3-6", "Kaldırma kuvveti ve basınç", "Kaldırma kuvveti ile sıvılardaki basınca neden olan kuvvet arasındaki ilişkiye yönelik çıkarım yapabilme", 0, ["Arşimet ilkesi: kaldırma kuvveti nereden gelir?", "Yüzme, askıda kalma, batma"]),
+  ("9-3-7", "Bernoulli ilkesi", "Akışkanın geçtiği borunun kesit alanı ile akışkanın sürati ve boru çeperlerine yaptığı basınç arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme", 0, ["Bernoulli ilkesi"]),
+ ]),
+ (9, "Enerji", [
+  ("9-4-1", "İç enerji, ısı ve sıcaklık", "İç enerjinin ısı ve sıcaklık ile arasındaki ilişki hakkında tümevarımsal akıl yürütebilme", 0, ["İç enerji, ısı ve sıcaklık"]),
+  ("9-4-2", "Öz ısı ve ısı sığası", "Isı, öz ısı, ısı sığası ve sıcaklık farkı arasındaki matematiksel modele ilişkin tümevarımsal akıl yürütebilme", 0, ["Öz ısı ve ısı sığası"]),
+  ("9-4-3", "Hâl değişimi", "Hâl değiştirme sıcaklığında bulunan saf bir maddenin hâl değiştirmesi için alınan veya verilen ısı miktarının bağlı olduğu değişkenler hakkında bilimsel çıkarım yapabilme", 0, ["Hâl değişimi ve hâl değişim ısısı", "Isıtma eğrisi: sıcaklık-ısı grafiği"]),
+  ("9-4-4", "Isıl denge", "Isıl denge durumu hakkında bilimsel gözlem yapabilme", 0, ["Isıl denge"]),
+  ("9-4-5", "Isı aktarım yolları", "Isı aktarım yollarını sınıflayabilme", 0, ["Isı aktarım yolları"]),
+  ("9-4-6", "Isı iletim hızı", "Günlük hayattaki deneyimlerinden yola çıkarak katı maddelerdeki ısı iletim hızını etkileyen etmenlere yönelik yansıtma yapabilme", 0, ["Katılarda ısı iletim hızı ve yalıtım"]),
+ ]),
+ (10, "Kuvvet ve Hareket", [
+  ("10-1-1", "Sabit hızlı hareket", "Yatay doğrultuda sabit hızlı hareket ile ilgili tümevarımsal akıl yürütebilme", 0, ["Konum-zaman grafiği ve eğim", "Hız-zaman grafiği ve alan"]),
+  ("10-1-2", "İvme ve hız değişimi", "İvme ve hız değişimi arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme", 0, ["İvme ve hız değişimi"]),
+  ("10-1-3", "Sabit ivmeli hareket", "Yatay doğrultuda sabit ivmeyle hareket eden cisimlerin hareket grafiklerinden elde edilen matematiksel modelleri yorumlayabilme", 0, ["Hız-zaman ve ivme-zaman grafikleri", "Konum-zaman grafiği", "Grafikten grafiğe"]),
+ ]),
+ (10, "Enerji", [
+  ("10-2-1", "İş", "Kuvvet-yer değiştirme grafiği kullanılarak iş ile ilgili tümevarımsal akıl yürütebilme", 0, ["İş: kuvvet-yer değiştirme grafiği"]),
+  ("10-2-2", "İş, enerji ve güç", "İş, enerji ve güç kavramlarına ilişkin çıkarım yapabilme", 0, ["İş ve enerji: pozitif ve negatif iş", "Güç ve cihazların enerji tüketimi"]),
+  ("10-2-3", "Enerji biçimleri", "Enerji biçimlerini karşılaştırabilme", 1, ["Enerji biçimleri"]),
+  ("10-2-4", "Mekanik enerji", "Mekanik enerjiyi çözümleyebilme", 0, ["Kinetik ve potansiyel enerji", "Mekanik enerjinin korunumu"]),
+  ("10-2-5", "Enerji kaynakları", "Yenilenebilen ve yenilenemeyen enerji kaynaklarını karşılaştırabilme", 1, ["Yenilenebilen ve yenilenemeyen enerji kaynakları"]),
+ ]),
+ (10, "Elektrik", [
+  ("10-3-1", "Potansiyel fark, akım, direnç", "Basit elektrik devresinde potansiyel fark, elektrik akımı ve direnç kavramlarının tanımına ilişkin analojik akıl yürütebilme", 0, ["Su tesisatı benzetmesiyle potansiyel fark, akım ve direnç"]),
+  ("10-3-2", "Elektrik akımı", "Elektrik yükünün hareketi üzerinden elektrik akımı kavramını çözümleyebilme", 0, ["Elektrik akımı: yük ve zaman"]),
+  ("10-3-3", "Ohm Yasası", "Ohm Yasası ile ilgili tümevarımsal akıl yürütebilme", 0, ["Ohm Yasası"]),
+  ("10-3-4", "Dirençlerin bağlanması", "Dirençlerin bağlanma türüne göre eşdeğer dirence ilişkin bilimsel çıkarım yapabilme", 0, ["Seri bağlı dirençler", "Paralel bağlı dirençler", "Birleşik bağlı dirençler: devreyi sadeleştirmek", "Ampermetre, voltmetre ve kısa devre"]),
+  ("10-3-5", "Üreteçlerin bağlanması", "Üreteçlerin bağlanma türüne göre devreye sağladıkları potansiyel farka ilişkin bilimsel çıkarım yapabilme", 0, ["Seri ve paralel bağlı üreteçler"]),
+  ("10-3-6", "Elektriğin tehlikeleri", "Elektrik akımının oluşturabileceği tehlikelere karşı alınması gereken önlemlerle ilgili bilgi toplayabilme", 1, ["Elektrik akımının tehlikeleri ve önlemler"]),
+  ("10-3-7", "Topraklama", "Topraklama olayının önemini sorgulayabilme", 0, ["Topraklama"]),
+ ]),
+ (10, "Dalgalar", [
+  ("10-4-1", "Periyodik hareketler", "Periyodik hareketlere ilişkin deneyimlerini yansıtabilme", 0, ["Periyodik hareketler: yay sarkacı ve basit sarkaç"]),
+  ("10-4-2", "Dalgaların temel kavramları", "Dalgaların temel kavramlarına ilişkin operasyonel tanımlama yapabilme", 0, ["Dalganın dili: tepe, çukur, dalga boyu, genlik", "Periyot, frekans ve dalga sürati"]),
+  ("10-4-3", "Dalgaları sınıflandırmak", "Dalgaları özelliklerine göre sınıflandırabilme", 1, ["Dalgaları sınıflandırmak"]),
+  ("10-4-4", "Dalga sürati", "Dalgaların yayılma süratini etkileyen etmenlere ilişkin bilimsel gözleme dayalı tahmin yapabilme", 0, ["Dalga sürati ortama bağlıdır"]),
+  ("10-4-5", "Yansıma ve kırılma", "Su dalgalarında yansıma ve kırılma ile ilgili tümevarımsal akıl yürütebilme", 0, ["Su dalgalarında yansıma", "Su dalgalarında kırılma"]),
+  ("10-4-6", "Rezonans ve deprem", "Rezonans ve depreme ilişkin kavramlar üzerinden depremi sorgulayabilme", 1, ["Rezonans ve deprem kavramları"]),
+  ("10-4-7", "Deprem modeli", "Depremle ilgili bilimsel model oluşturabilme", 1, ["Depremle ilgili model"]),
+ ]),
+]
+
+# YAYIN: bir dersin parçası Sercan onayladıkça buraya yazılır. Anahtar ders adresidir.
+#   "video": ders videosunun YouTube kimliği (watch?v= sonrası 11 karakter)
+#   "soru":  soru çözümü videosunun YouTube kimliği
+#   "not":   ders notu PDF'inin notlar/ klasöründeki dosya adı
+# Boş bırakılan parça sitede "hazırlıyorum" olarak görünür.
+# Örnek: "9-1-1": {"video": "AbCdEfGhIjK", "not": "arti-fizik-fizik-nedir-ders-notu.pdf"},
+YAYIN = {
+}

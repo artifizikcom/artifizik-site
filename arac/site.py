@@ -1,0 +1,285 @@
+"""Artı Fizik sitesini arac/veri.py'den üretir.
+
+Çalıştırma (depo kökünde):  python3 arac/site.py
+Yazdığı dosyalar: index.html, hakkimda.html, 404.html, her öğrenme çıktısı ve ders için
+<kod>/index.html, <kod>/<n>/index.html ve .../soru/index.html (KISA-ADRESLER.md'deki adresler).
+Dokunmadığı dosyalar: haritalar/, hg/ ve diğer her şey.
+Sayfalar düz HTML'dir; sitenin çalışması için bu betiğe gerek yoktur.
+"""
+import html, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from veri import UNITELER, YAYIN, RENK
+
+import os
+KOK = pathlib.Path(os.environ.get("ARTI_KOK") or pathlib.Path(__file__).resolve().parent.parent)
+SURUM = "2026122301"          # css/defter.css ve js/video.js değişince artır (önbellek)
+TELIF = "artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır."
+GIZLILIK = "Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum."
+LOGO = '<svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>'
+e = lambda s: html.escape(str(s), quote=True)
+
+# ---------- veri düzeni ----------
+CIKTILAR = []   # her öğrenme çıktısı (istasyon)
+DERSLER = []    # her ders, sınıf içindeki sırasıyla
+for sinif, unite, liste in UNITELER:
+    for kod, kisa, ifade, sozel, adlar in liste:
+        c = dict(sinif=sinif, unite=unite, kod=kod, kisa=kisa, ifade=ifade, sozel=bool(sozel), renk=RENK[unite], dersler=[])
+        for i, ad in enumerate(adlar, 1):
+            adres = kod if len(adlar) == 1 else f"{kod}/{i}"
+            y = YAYIN.get(adres, {})
+            d = dict(cikti=c, no=i, ad=ad, adres=adres, video=y.get("video", ""), soru=y.get("soru", ""), notdos=y.get("not", ""))
+            d["acik"] = bool(d["video"] or d["notdos"])
+            c["dersler"].append(d); DERSLER.append(d)
+        CIKTILAR.append(c)
+for c in CIKTILAR:
+    for d in c["dersler"]:
+        if d["notdos"] and not (KOK / "notlar" / d["notdos"]).exists():
+            sys.exit(f"Eksik dosya: notlar/{d['notdos']} ({d['adres']})")
+
+kodnokta = lambda kod: "FİZ." + kod.replace("-", ".")
+def unite_ciktilari(c): return [x for x in CIKTILAR if x["sinif"] == c["sinif"] and x["unite"] == c["unite"]]
+
+# ---------- sayfa iskeleti ----------
+def sayfa(yol, baslik, aciklama, govde, aktif="", betik=False, robots=""):
+    menu = [("/#harita", "Harita", "harita"), ("https://www.youtube.com/@artifizikcom", "YouTube", ""), ("/hakkimda.html#iletisim", "İletişim", "iletisim")]
+    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k and k == aktif else ""}>{a}</a>' for h, a, k in menu)
+    tam = baslik if baslik == "Artı Fizik" else f"{baslik} | Artı Fizik"
+    url = "https://artifizik.com/" + yol.replace("index.html", "")
+    js = f'\n  <script src="/js/video.js?v={SURUM}" defer></script>' if betik else ""
+    rb = f'\n  <meta name="robots" content="{robots}">' if robots else ""
+    s = f'''<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(tam)}</title>
+  <meta name="description" content="{e(aciklama)}">{rb}
+  <meta property="og:title" content="{e(tam)}">
+  <meta property="og:description" content="{e(aciklama)}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="{e(url)}">
+  <!-- Bu sayfayı arac/site.py üretir; elle değiştirme, veriyi arac/veri.py'de düzenle. -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/defter.css?v={SURUM}">{js}
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust">
+    <a class="marka" href="/">{LOGO}<span>Artı Fizik</span></a>
+    <nav aria-label="Ana menü">{nav}</nav>
+  </header>
+  <main id="icerik">
+{govde}
+  </main>
+  <footer>
+    <p>{GIZLILIK}</p>
+    <p>{TELIF}</p>
+  </footer>
+</body>
+</html>
+'''
+    p = KOK / yol
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(s)
+
+# ---------- metro haritası ----------
+def sar(metin, n=18):
+    satir, sat = [], ""
+    for k in metin.split():
+        if sat and len(sat) + 1 + len(k) > n: satir.append(sat); sat = k
+        else: sat = (sat + " " + k).strip()
+    satir.append(sat); return satir
+
+def harita(sinif):
+    uniteler = [(u, [c for c in CIKTILAR if c["sinif"] == sinif and c["unite"] == u]) for s, u, _ in UNITELER if s == sinif]
+    Y0, DY, W = 96, 172, 900
+    H = Y0 + DY * (len(uniteler) - 1) + 96
+    o = [f'<svg class="harita" viewBox="0 0 {W} {H}" role="group" aria-label="{sinif}. sınıf fizik haritası: her ünite bir hat, her öğrenme çıktısı bir istasyon">']
+    for r, (u, cs) in enumerate(uniteler):
+        y, renk = Y0 + r * DY, RENK[u]
+        x0, x1 = 196, 868
+        o.append(f'<g><line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{renk}" stroke-width="10" stroke-linecap="round"/>')
+        sat = sar(u, 16)
+        for j, t in enumerate(sat):
+            o.append(f'<text class="hatadi" x="20" y="{y + 6 - 10 * (len(sat) - 1) + 20 * j}" fill="{renk}">{e(t)}</text>')
+        n = len(cs); xa, xb = 250, 812
+        for i, c in enumerate(cs):
+            x = round(xa + i * (xb - xa) / (n - 1)) if n > 1 else (xa + xb) // 2
+            k = len(c["dersler"])
+            et = f'{kodnokta(c["kod"])} {c["kisa"]}' + (f', {k} ders' if k > 1 else "")
+            o.append(f'<a href="/{c["kod"]}/" aria-label="{e(et)}">')
+            if k == 1:
+                o.append(f'<circle cx="{x}" cy="{y}" r="12" fill="#fffdf8" stroke="{renk}" stroke-width="3.5"/>')
+            else:
+                w = 24 + (k - 1) * 14
+                o.append(f'<rect x="{x - w / 2}" y="{y - 12}" width="{w}" height="24" rx="12" fill="#fffdf8" stroke="{renk}" stroke-width="3.5"/>')
+                for j in range(k):
+                    o.append(f'<circle cx="{x - (k - 1) * 7 + j * 14}" cy="{y}" r="3" fill="{renk}"/>')
+            ad = sar(c["kisa"], 20)
+            if i % 2 == 0:   # altta
+                o.append(f'<text class="kod" x="{x}" y="{y + 36}" text-anchor="middle">{kodnokta(c["kod"])}</text>')
+                for j, t in enumerate(ad):
+                    o.append(f'<text x="{x}" y="{y + 55 + 18 * j}" text-anchor="middle">{e(t)}</text>')
+            else:            # üstte
+                for j, t in enumerate(reversed(ad)):
+                    o.append(f'<text x="{x}" y="{y - 24 - 18 * j}" text-anchor="middle">{e(t)}</text>')
+                o.append(f'<text class="kod" x="{x}" y="{y - 24 - 18 * len(ad)}" text-anchor="middle">{kodnokta(c["kod"])}</text>')
+            o.append('</a>')
+        o.append('</g>')
+    o.append('</svg>')
+    return "\n".join(o)
+
+def hat_seridi(c_bu):
+    cs = unite_ciktilari(c_bu); n = len(cs); renk = c_bu["renk"]
+    o = [f'<svg class="hat-seridi" viewBox="0 0 640 64" role="group" aria-label="{e(c_bu["unite"])} hattı">',
+         f'<line x1="16" y1="22" x2="624" y2="22" stroke="{renk}" stroke-width="8" stroke-linecap="round"/>']
+    for i, c in enumerate(cs):
+        x = round(40 + i * 560 / (n - 1)) if n > 1 else 320
+        bu = c is c_bu
+        o.append(f'<a href="/{c["kod"]}/" aria-label="{e(kodnokta(c["kod"]) + " " + c["kisa"])}"{" aria-current=\"location\"" if bu else ""}>')
+        o.append(f'<circle cx="{x}" cy="22" r="{11 if bu else 8}" fill="{"#b04a0c" if bu else "#fffdf8"}" stroke="{"#b04a0c" if bu else renk}" stroke-width="3"/>')
+        o.append(f'<text x="{x}" y="54" text-anchor="middle"{" class=\"bu\"" if bu else ""}>{c["kod"].replace("-", ".")}</text></a>')
+    o.append('</svg>')
+    return "\n".join(o)
+
+def ust_kisim(c):
+    return (f'<p class="ust-bilgi"><a href="/#s{c["sinif"]}">{c["sinif"]}. sınıf</a>, {e(c["unite"])} hattı</p>\n'
+            + hat_seridi(c) + "\n"
+            + f'<span class="hat-rozeti" style="background:{c["renk"]}">{kodnokta(c["kod"])}</span>')
+
+def halkalar(d_bu):
+    c = d_bu["cikti"]
+    if len(c["dersler"]) == 1: return ""
+    o = [f'<p class="kucuk">Bu istasyonda {len(c["dersler"])} ders var. Bu, {d_bu["no"]}. ders.</p><ol class="sayfalar" style="--hat:{c["renk"]}">']
+    for d in c["dersler"]:
+        if d is d_bu:
+            o.append(f'<li><span class="halka halka--secili" aria-hidden="true">{d["no"]}</span><span aria-current="page">{e(d["ad"])}</span></li>')
+        else:
+            o.append(f'<li><span class="halka" aria-hidden="true">{d["no"]}</span><a href="/{d["adres"]}/">{e(d["ad"])}</a></li>')
+    o.append('</ol>')
+    return "\n".join(o)
+
+def video(kimlik, baslik):
+    return (f'<div class="video"><a class="oynat" href="https://www.youtube.com/watch?v={e(kimlik)}" data-id="{e(kimlik)}" data-baslik="{e(baslik)}">'
+            '<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#d9651b"/><path d="M29 22v28l22-14z" fill="#fffdf8"/></svg>'
+            f'<span>Videoyu oynat</span><span class="kucuk" style="color:#e9e2d2">Oynat\'a basınca video YouTube\'dan yüklenir.</span></a></div>')
+
+def gezinti(onceki, sonraki):
+    o = ['<nav class="sayfa-gezinti" aria-label="Dersler arasında">']
+    o.append(f'<a href="/{onceki["adres"]}/"><span class="yon">← Önceki ders</span>{e(onceki["ad"])}</a>' if onceki else '<span></span>')
+    o.append(f'<a href="/{sonraki["adres"]}/" style="text-align:right"><span class="yon">Sonraki ders →</span>{e(sonraki["ad"])}</a>' if sonraki else '<span></span>')
+    o.append('</nav>')
+    return "\n".join(o)
+
+# ---------- ders ve soru sayfaları ----------
+for idx, d in enumerate(DERSLER):
+    c = d["cikti"]
+    ayni = [x for x in DERSLER if x["cikti"]["sinif"] == c["sinif"]]
+    j = ayni.index(d)
+    onceki = ayni[j - 1] if j > 0 else None
+    sonraki = ayni[j + 1] if j + 1 < len(ayni) else None
+    g = [f'<article class="defter">', ust_kisim(c), f'<h1>{e(d["ad"])}</h1>',
+         f'<p class="cikti"><b>Öğrenme çıktısı:</b> {e(c["ifade"])}</p>', halkalar(d)]
+    if not d["acik"]:
+        g.append('<p class="hazirlik">Bu dersi hazırlıyorum.</p>')
+    else:
+        g.append('<section class="bolum"><h2>Ders videosu</h2>' + (video(d["video"], d["ad"]) if d["video"] else '<a class="dugme dugme--yakinda">Ders videosu yakında</a>') + '</section>')
+        g.append('<section class="bolum"><h2>Ders notu</h2>' + (f'<p><a class="dugme dolu" href="/notlar/{e(d["notdos"])}" download>Ders notunu indir (PDF)</a></p>' if d["notdos"] else '<a class="dugme dugme--yakinda">Ders notu yakında</a>') + '</section>')
+        if not c["sozel"]:
+            g.append('<section class="bolum"><h2>Soru çözümü</h2>' + (f'<p><a class="dugme" href="/{d["adres"]}/soru/">Soru çözümü videosu</a></p>' if d["soru"] else '<a class="dugme dugme--yakinda">Soru çözümü videosu yakında</a>') + '</section>')
+    g.append(gezinti(onceki, sonraki)); g.append('</article>')
+    acik = f'{c["sinif"]}. sınıf fizik, {kodnokta(c["kod"])}: {d["ad"]}.'
+    sayfa(f'{d["adres"]}/index.html', d["ad"], acik + (" Ders videosu ve ders notu." if d["acik"] else " Bu dersi hazırlıyorum."), "\n".join(g), betik=bool(d["video"]))
+    if not c["sozel"]:
+        s = [f'<article class="defter">', ust_kisim(c), f'<h1>{e(d["ad"])}: soru çözümü</h1>']
+        if d["soru"]:
+            s.append('<section class="bolum">' + video(d["soru"], d["ad"] + ": soru çözümü") + '</section>')
+        else:
+            s.append('<p class="hazirlik">Bu dersin soru çözümü videosunu hazırlıyorum.</p>')
+        s.append(f'<p><a href="/{d["adres"]}/">Dersin sayfasına dön</a></p></article>')
+        sayfa(f'{d["adres"]}/soru/index.html', d["ad"] + ": soru çözümü", acik + " Soru çözümü videosu.", "\n".join(s), betik=bool(d["soru"]))
+
+# ---------- istasyon sayfaları (birden çok dersli öğrenme çıktıları) ----------
+for c in CIKTILAR:
+    if len(c["dersler"]) == 1: continue
+    cs = [x for x in CIKTILAR if x["sinif"] == c["sinif"]]
+    j = cs.index(c)
+    g = [f'<article class="defter">', ust_kisim(c), f'<h1>{e(c["kisa"])}</h1>',
+         f'<p class="cikti"><b>Öğrenme çıktısı:</b> {e(c["ifade"])}</p>',
+         f'<p>Bu istasyonda {len(c["dersler"])} ders var.</p>',
+         f'<ol class="sayfalar" style="--hat:{c["renk"]}">']
+    for d in c["dersler"]:
+        g.append(f'<li><span class="halka" aria-hidden="true">{d["no"]}</span><a href="/{d["adres"]}/">{e(d["ad"])}</a>' + ('' if d["acik"] else ' <span class="durum">hazırlıyorum</span>') + '</li>')
+    g.append('</ol>')
+    o = cs[j - 1] if j > 0 else None; s = cs[j + 1] if j + 1 < len(cs) else None
+    g.append('<nav class="sayfa-gezinti" aria-label="İstasyonlar arasında">'
+             + (f'<a href="/{o["kod"]}/"><span class="yon">← Önceki istasyon</span>{e(o["kisa"])}</a>' if o else '<span></span>')
+             + (f'<a href="/{s["kod"]}/" style="text-align:right"><span class="yon">Sonraki istasyon →</span>{e(s["kisa"])}</a>' if s else '<span></span>')
+             + '</nav></article>')
+    sayfa(f'{c["kod"]}/index.html', c["kisa"], f'{c["sinif"]}. sınıf fizik, {kodnokta(c["kod"])}: {c["ifade"]}.', "\n".join(g))
+
+# ---------- ana sayfa ----------
+ESKIZ = '''<svg class="eskiz" viewBox="0 0 520 150" role="img" aria-label="Bir grafik çizgisinin üç duraklı bir metro hattına dönüştüğü eskiz">
+        <line x1="20" y1="130" x2="500" y2="130" stroke="#1b2433" stroke-width="1.5"/>
+        <line x1="20" y1="10" x2="20" y2="130" stroke="#1b2433" stroke-width="1.5"/>
+        <polyline points="20,120 140,60 260,60 340,90" fill="none" stroke="#d9651b" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 6"/>
+        <polyline points="340,90 420,45 500,45" fill="none" stroke="#d9651b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="380" cy="67" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
+        <circle cx="440" cy="45" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
+        <circle cx="496" cy="45" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
+      </svg>'''
+g = [f'''<div class="kapak" id="harita">
+  <div class="kapak-ic">
+    <div>
+      <div class="etiket">
+        <h1>Fizik defterim</h1>
+        <p class="el">Merak ettiklerim, öğrendiklerim ve keşfettiklerim.</p>
+        <div class="cizgi"></div>
+      </div>
+      <p class="giris">Konuları kendi çalışma hızında, durak durak ilerleyerek öğrenebilirsin.</p>
+      <div class="dugmeler"><a class="dugme dolu" href="#s9">9. sınıf haritası</a><a class="dugme" href="#s10">10. sınıf haritası</a></div>
+    </div>
+    {ESKIZ}
+  </div>
+</div>''']
+for sinif in (9, 10):
+    g.append(f'<section class="defter" id="s{sinif}" aria-labelledby="b{sinif}">')
+    g.append('<p class="ust-bilgi">Defterin içindeki katlanmış harita</p>')
+    g.append(f'<h2 id="b{sinif}">{sinif}. sınıf fizik haritası</h2>')
+    g.append('<p>Her ünite bir hat, her öğrenme çıktısı bir istasyon. Bir istasyona dokunursan o konunun derslerine geçersin. Uzun istasyonlarda birden çok ders var.</p>')
+    g.append(f'<div class="katli"><div class="harita-kaydir">{harita(sinif)}</div></div><p class="kucuk kaydir-not">Haritayı parmağınla yana kaydırabilirsin. Bütün istasyonlar aşağıdaki içindekiler listesinde de var.</p>')
+    g.append('<h3 style="font-size:24px;margin:0 0 16px">İçindekiler</h3>')
+    for s, u, _ in UNITELER:
+        if s != sinif: continue
+        g.append(f'<div class="unite" style="--hat:{RENK[u]}"><h3>{e(u)}</h3><ol class="icindekiler">')
+        for c in CIKTILAR:
+            if c["sinif"] != sinif or c["unite"] != u: continue
+            hic = not any(d["acik"] for d in c["dersler"])
+            dur = ' <span class="durum">hazırlıyorum</span>'
+            if len(c["dersler"]) == 1:
+                d = c["dersler"][0]
+                g.append(f'<li><a class="istasyon" href="/{d["adres"]}/"><span class="kod">{kodnokta(c["kod"])}</span>{e(d["ad"])}</a>{dur if hic else ""}</li>')
+                continue
+            g.append(f'<li><a class="istasyon" href="/{c["kod"]}/"><span class="kod">{kodnokta(c["kod"])}</span>{e(c["kisa"])}</a>{dur if hic else ""}<ol>')
+            for d in c["dersler"]:
+                g.append(f'<li><span class="halka" aria-hidden="true">{d["no"]}</span><a href="/{d["adres"]}/">{e(d["ad"])}</a>' + ('' if d["acik"] or hic else dur) + '</li>')
+            g.append('</ol></li>')
+        g.append('</ol></div>')
+    g.append('</section>')
+sayfa("index.html", "Artı Fizik", "Lise fiziği için reklamsız ve ücretsiz bir fizik defteri: 9. ve 10. sınıf konuları, ders videoları ve ders notları.", "\n".join(g), aktif="harita")
+
+# ---------- iletişim ----------
+HESAP = [("https://www.youtube.com/@artifizikcom", "YouTube"), ("https://wa.me/artifizikcom", "WhatsApp"), ("https://t.me/artifizikcom", "Telegram"),
+         ("https://www.instagram.com/artifizikcom/", "Instagram"), ("https://www.tiktok.com/@artifizikcom", "TikTok"),
+         ("https://open.spotify.com/user/314wyvruc2jzyvw5l7new32wxpb4", "Spotify"), ("https://x.com/artifizikcom", "X (Twitter)"),
+         ("https://www.snapchat.com/add/artifizikcom", "Snapchat"), ("https://www.facebook.com/artifizikcom", "Facebook")]
+sayfa("hakkimda.html", "İletişim", "Artı Fizik'e artifizikcom kullanıcı adıyla ulaşabilirsin.",
+      '<div class="defter iletisim" id="iletisim">\n<h1 class="ad" lang="en">artifizikcom</h1>\n<p class="not">Bana bu adla buralardan ulaşabilirsin:</p>\n<ul class="hesaplar" lang="en">'
+      + "".join(f'<li><a href="{h}">{a}</a></li>' for h, a in HESAP) + '</ul>\n</div>', aktif="iletisim")
+
+# ---------- 404 ----------
+sayfa("404.html", "Sayfa bulunamadı", "Bu sayfa defterde yok.",
+      '<article class="defter"><h1>Bu sayfa defterde yok.</h1><p>Adres yanlış yazılmış olabilir ya da bu sayfayı kaldırmış olabilirim.</p><p><a class="dugme dolu" href="/">Haritaya dön</a></p></article>', robots="noindex")
+
+print(f"{len(DERSLER)} ders, {sum(1 for d in DERSLER if d['acik'])} açık; sayfalar yazıldı.")
