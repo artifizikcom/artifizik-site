@@ -86,4 +86,9 @@ UNITELER = [
 # Boş bırakılan parça sitede "hazırlıyorum" olarak görünür.
 # Örnek: "9-1-1": {"video": "AbCdEfGhIjK", "not": "arti-fizik-fizik-nedir-ders-notu.pdf"},
 YAYIN = {
+ # 9. sınıf, Fizik Bilimi ve Kariyer Keşfi (sözel; soru çözümü videosu yok).
+ "9-1-1": {"video": "VQZYQm5K-ug", "not": "arti-fizik-fizik-nedir-ders-notu.pdf"},
+ "9-1-2": {"video": "Rf1yqNaiALg", "not": "arti-fizik-fizigin-alt-dallari-ders-notu.pdf"},
+ "9-1-3": {"video": "FbxwifwYCMQ", "not": "arti-fizik-fizige-yon-verenler-ders-notu.pdf"},
+ "9-1-4": {"video": "0pohf2zCMzw", "not": "arti-fizik-fizikle-kariyer-ders-notu.pdf"},
 }
