@@ -16,7 +16,8 @@ Karar: 22.12.2026, site sahibi. Adres, dersin öğrenme çıktısı kodundan gel
 | artifizik.com/10-1-3/2 | Çıktı birden çok dersse kod ve halka numarası |
 | sonuna /soru | Dersin soru çözümü videosu (sözel derslerde yok) |
 
-- QR'a `https://artifizik.com/<adres>` yazılır. QR doğrudan YouTube'a değil, sitedeki ders sayfasına götürür.
+- Ders notundaki video QR'ları doğrudan videoyu açar (25.12.2026, site sahibinin isteği): ders videosu `https://artifizik.com/<ders adresi>/video`, soru çözümü `https://artifizik.com/<ders adresi>/soru/video`. Bu sayfalar YouTube'a yönlendirir; QR'a YouTube adresi yazılmaz, böylece video yeniden yüklenince basılı not değişmez. Video herkese açılmadıysa dersin "hazırlıyorum" sayfası gelir. Bu sayfaları `arac/site.py`, `veri.py`'deki YAYIN'dan üretir; gizli video adresi depoya yazılmaz.
+- "Sonraki ders" QR'ı dersin sayfasına gider: `https://artifizik.com/<ders adresi>`. Tablodaki adreslerin hepsi çalışmaya devam eder (25.12.2026'dan önceki notların QR'ları).
 - Ders yayınlanana kadar adreste dersin adını ve "Bu dersi hazırlıyorum." cümlesini gösteren sayfa durur (stili `css/yakinda.css`). Ders sayfası yayınlanınca bu dosya, `hg/2/index.html` örneğindeki gibi yönlendirmeye çevrilir.
 - Dersin adı ya da sırası değişirse adres değişmez; ad değişirse bekleme sayfasındaki başlık güncellenir.
 - Çıktıya yeni ders eklenirse boştaki sıradaki numarayı alır (tek dersli 9-1-1'e eklenen ders: 9-1-1/2). Kullanılmış numara başka derse verilmez.

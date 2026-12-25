@@ -175,6 +175,29 @@ def gezinti(onceki, sonraki):
     o.append('</nav>')
     return "\n".join(o)
 
+# ---------- video kısa adresleri (ders notlarındaki QR'lar) ----------
+def video_adresi(yol, kimlik, baslik, bekleme):
+    """Video herkese açıksa YouTube'a, değilse dersin "hazırlıyorum" sayfasına yönlendirir."""
+    hedef = f"https://www.youtube.com/watch?v={kimlik}" if kimlik else bekleme
+    p = KOK / yol / "index.html"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f'''<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(baslik)} | Artı Fizik</title>
+  <meta name="robots" content="noindex">
+  <!-- Kısa adres: artifizik.com/{yol} (ders notundaki QR). Adres asla değişmez; hedefi arac/site.py yazar. KISA-ADRESLER.md -->
+  <meta http-equiv="refresh" content="0; url={e(hedef)}">
+  <script>location.replace('{hedef}');</script>
+</head>
+<body>
+  <p><a href="{e(hedef)}">{e(baslik)}</a></p>
+</body>
+</html>
+''')
+
 # ---------- ders ve soru sayfaları ----------
 for idx, d in enumerate(DERSLER):
     c = d["cikti"]
@@ -194,6 +217,7 @@ for idx, d in enumerate(DERSLER):
     g.append(gezinti(onceki, sonraki)); g.append('</article>')
     acik = f'{c["sinif"]}. sınıf fizik, {kodnokta(c["kod"])}: {d["ad"]}.'
     sayfa(f'{d["adres"]}/index.html', d["ad"], acik + (" Ders videosu ve ders notu." if d["acik"] else " Bu dersi hazırlıyorum."), "\n".join(g), betik=bool(d["video"]))
+    video_adresi(f'{d["adres"]}/video', d["video"], d["ad"] + ": ders videosu", f'/{d["adres"]}/')
     if not c["sozel"]:
         s = [f'<article class="defter">', ust_kisim(c), f'<h1>{e(d["ad"])}: soru çözümü</h1>']
         if d["soru"]:
@@ -202,6 +226,7 @@ for idx, d in enumerate(DERSLER):
             s.append('<p class="hazirlik">Bu dersin soru çözümü videosunu hazırlıyorum.</p>')
         s.append(f'<p><a href="/{d["adres"]}/">Dersin sayfasına dön</a></p></article>')
         sayfa(f'{d["adres"]}/soru/index.html', d["ad"] + ": soru çözümü", acik + " Soru çözümü videosu.", "\n".join(s), betik=bool(d["soru"]))
+        video_adresi(f'{d["adres"]}/soru/video', d["soru"], d["ad"] + ": soru çözümü videosu", f'/{d["adres"]}/soru/')
 
 # ---------- istasyon sayfaları (birden çok dersli öğrenme çıktıları) ----------
 for c in CIKTILAR:
