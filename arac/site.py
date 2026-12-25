@@ -14,7 +14,7 @@ from ornekler import ORNEKLER
 import os
 KOK = pathlib.Path(os.environ.get("ARTI_KOK") or pathlib.Path(__file__).resolve().parent.parent)
 KOK_ARAC = pathlib.Path(__file__).resolve().parent
-SURUM = "2026122502"          # css/defter.css, js/video.js ve js/defter.js değişince artır (önbellek)
+SURUM = "2026122503"          # css/defter.css, js/video.js ve js/defter.js değişince artır (önbellek)
 TELIF = "artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır."
 GIZLILIK = "Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum."
 LOGO = '<svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>'
@@ -235,17 +235,21 @@ ESKIZ = '''<svg class="eskiz" viewBox="0 0 520 150" role="img" aria-label="Bir g
 DEFTER = {9: "#1f5fa8", 10: "#b04a0c", 11: "#2f7d5b", 12: "#7a4f8f"}   # defterlerin kapak ve sırt renkleri
 DOLU = {c["sinif"] for c in CIKTILAR}                                      # içinde ders olan defterler
 
+def birim(m):
+    """Sayı ile birimi aynı satırda tutar."""
+    return re.sub(r"(\d) (?=(?:m|s)\b)", "\\1\u00a0", m)
+
 def ornek_sayfa(o, yer):
     _, adres, baslik, cizimler, metin, dipnot = o
     d = next(x for x in DERSLER if x["adres"] == adres)
     cz = "".join((KOK_ARAC / "ornek" / f"{a}.svg").read_text().strip().replace("<svg ", '<svg aria-hidden="true" ', 1) for a in cizimler)
     return (f'<article class="yuz {yer}"><h3>{e(baslik)}</h3><div class="cizim{" cizim--iki" if len(cizimler) > 1 else ""}">{cz}</div>'
-            + (f'<p class="dip">{e(dipnot)}</p>' if dipnot else "") + f'<p>{e(metin)}</p>'
-            f'<a class="derse" href="/{adres}/"><span class="hat-rozeti" style="background:{d["cikti"]["renk"]}">{kodnokta(d["cikti"]["kod"])}</span>{e(d["ad"])}</a></article>')
+            + (f'<p class="dip">{e(dipnot)}</p>' if dipnot else "") + f'<p>{birim(e(metin))}</p>'
+            f'<a class="derse" href="/{adres}/"><span class="hat-rozeti" style="background:{d["cikti"]["renk"]}">{kodnokta(d["cikti"]["kod"])}</span>{e(d["ad"])}{"" if d["acik"] else ' <span class="durum">hazırlıyorum</span>'}</a></article>')
 
 def acilan_defter(sinif):
     """Kaydırdıkça sayfaları dönen defter. Betik çalışmazsa sayfalar yan yana, düz durur."""
-    P = [o for o in ORNEKLER if o[0] == sinif and any(d["adres"] == o[1] and d["acik"] for d in DERSLER)]
+    P = [o for o in ORNEKLER if o[0] == sinif]
     if len(P) < 2: return ""
     if len(P) % 2: P = P[:-1]
     n = len(P) // 2

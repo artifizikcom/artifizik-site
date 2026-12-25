@@ -1,6 +1,6 @@
 # Ana sayfada kaydırdıkça açılan defterin örnek sayfaları.
 # Metinler ve çizimler dersin ders notundandır; ders notu değişirse burayı da güncelle.
-# Yalnız yayındaki dersler yazılır (site.py kapalı dersin sayfasını atlar). Sayfa sayısı çift olmalı.
+# Henüz yayınlanmamış dersin adının yanında site.py "hazırlıyorum" yazar. Sayfa sayısı çift olmalı.
 # Sıra: sol sayfa, sağ sayfa, sol, sağ... Telefonda yalnız sağ sayfalar görünür.
 # (sınıf, ders adresi, başlık, [çizim dosyaları: arac/ornek/], metin, çizim altı notu)
 ORNEKLER = [
@@ -21,4 +21,20 @@ ORNEKLER = [
   "Yoğunluğu çevresinden büyük bir cevher, üstündeki noktada yer çekimi ivmesini çok az artırır. Demir cevheri Dünya'nın manyetik alanını da yerel olarak değiştirir.", ""),
  (9, "9-1-4", "ASELSAN: karanlıkta görmek", ["aselsan-1", "aselsan-2"],
   "Vücudumuzun yaydığı ışınım kızılötesidir; gözümüz bunu görmez. Termal kamera bu ışınımı mercekle toplar, dedektörle ölçer ve görüntüye çevirir.", ""),
+ (10, "10-1-1/1", "Eşit sürede eşit yer değiştirme", ["tren"],
+  "Yol kenarındaki direkler 50 m arayla dizilmiş. Trende otururken 2 saniyede hep 50 m yer değiştiriyorsun. Bir cisim eşit zaman aralıklarında eşit yer değiştirmeler yapıyorsa hareketi sabit hızlı harekettir.", ""),
+ (10, "10-1-1/1", "Eğim hızı verir", ["egim"],
+  "200 m’yi 8 s’ye böldün, 25 m/s çıktı. Bu, saniyede kaç metre yer değiştirdiğindir. Yani konum-zaman grafiğinin eğimi hızı verir.", ""),
+ (10, "10-1-1/2", "Alan yer değiştirmeyi verir", ["alan"],
+  "Tren saniyede 25 m ilerliyor, 8 saniyede 25 m/s · 8 s = 200 m. Hız-zaman grafiğinde çizgi ile zaman ekseni arasındaki alan yer değiştirmeyi verir.", ""),
+ (10, "10-1-2", "Hızlanma ve yavaşlama", ["ivme"],
+  "Hız ile ivme aynı yöndeyse cisim hızlanır, zıt yöndeyse yavaşlar.", "Mavi ok hızın, turuncu ok ivmenin yönünü gösteriyor."),
+ (10, "10-1-3/1", "İvme-zaman grafiği ve alanı", ["vapur"],
+  "Vapurun ivmesi her an 0,5 m/s². İvme-zaman grafiği ile zaman ekseni arasındaki alan hız değişimini verir: vapurun hızı 8 saniyede 4 m/s artar.", ""),
+ (10, "10-1-3/2", "Yön değiştiren hareket", ["tepe"],
+  "Raylı bir kamera arabasının ilk hızı +8 m/s, ivmesi −2 m/s². Araba yavaşlayarak ilerler, 4. saniyede 16 m’de bir an durur ve geri döner. 8. saniyede başladığı yere gelir.", ""),
+ (10, "10-1-3/3", "Bir hareket, üç grafik", ["uc-grafik"],
+  "Aynı hareketi üç ayrı grafikle anlattık. Bu grafikler birbirinden bağımsız değil. Sağa giderken eğime, sola giderken alana bakarız.", ""),
+ (10, "10-1-3/3", "Hızdan konuma", ["hizdan-konuma"],
+  "Araba hızlanırken eğri dikleşir, hız sabitken konum bir doğru boyunca artar, yavaşlarken eğri yatıklaşır.", ""),
 ]
