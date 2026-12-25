@@ -29,14 +29,15 @@ for sinif, unite, liste in UNITELER:
         for i, ad in enumerate(adlar, 1):
             adres = kod if len(adlar) == 1 else f"{kod}/{i}"
             y = YAYIN.get(adres, {})
-            d = dict(cikti=c, no=i, ad=ad, adres=adres, video=y.get("video", ""), soru=y.get("soru", ""), notdos=y.get("not", ""))
+            d = dict(cikti=c, no=i, ad=ad, adres=adres, video=y.get("video", ""), soru=y.get("soru", ""), notdos=y.get("not", ""), sorunot=y.get("soru_not", ""))
             d["acik"] = bool(d["video"] or d["notdos"])
             c["dersler"].append(d); DERSLER.append(d)
         CIKTILAR.append(c)
 for c in CIKTILAR:
     for d in c["dersler"]:
-        if d["notdos"] and not (KOK / "notlar" / d["notdos"]).exists():
-            sys.exit(f"Eksik dosya: notlar/{d['notdos']} ({d['adres']})")
+        for dos in (d["notdos"], d["sorunot"]):
+            if dos and not (KOK / "notlar" / dos).exists():
+                sys.exit(f"Eksik dosya: notlar/{dos} ({d['adres']})")
 
 kodnokta = lambda kod: "FİZ." + kod.replace("-", ".")
 def unite_ciktilari(c): return [x for x in CIKTILAR if x["sinif"] == c["sinif"] and x["unite"] == c["unite"]]
@@ -199,6 +200,11 @@ def video_adresi(yol, kimlik, baslik, bekleme):
 ''')
 
 # ---------- ders ve soru sayfaları ----------
+def soru_indir(d):
+    """Soru çözümü PDF'inin düğmesi; dosya yoksa hiçbir şey görünmez."""
+    return f'<p><a class="dugme dolu" href="/notlar/{e(d["sorunot"])}" download>Soru çözümünü indir (PDF)</a></p>' if d["sorunot"] else ""
+
+
 for idx, d in enumerate(DERSLER):
     c = d["cikti"]
     ayni = [x for x in DERSLER if x["cikti"]["sinif"] == c["sinif"]]
@@ -213,7 +219,7 @@ for idx, d in enumerate(DERSLER):
         g.append('<section class="bolum"><h2>Ders videosu</h2>' + (video(d["video"], d["ad"]) if d["video"] else '<a class="dugme dugme--yakinda">Ders videosu yakında</a>') + '</section>')
         g.append('<section class="bolum"><h2>Ders notu</h2>' + (f'<p><a class="dugme dolu" href="/notlar/{e(d["notdos"])}" download>Ders notunu indir (PDF)</a></p>' if d["notdos"] else '<a class="dugme dugme--yakinda">Ders notu yakında</a>') + '</section>')
         if not c["sozel"]:
-            g.append('<section class="bolum"><h2>Soru çözümü</h2>' + (f'<p><a class="dugme" href="/{d["adres"]}/soru/">Soru çözümü videosu</a></p>' if d["soru"] else '<a class="dugme dugme--yakinda">Soru çözümü videosu yakında</a>') + '</section>')
+            g.append('<section class="bolum"><h2>Soru çözümü</h2>' + (f'<p><a class="dugme" href="/{d["adres"]}/soru/">Soru çözümü videosu</a></p>' if d["soru"] else '<a class="dugme dugme--yakinda">Soru çözümü videosu yakında</a>') + soru_indir(d) + '</section>')
     g.append(gezinti(onceki, sonraki)); g.append('</article>')
     acik = f'{c["sinif"]}. sınıf fizik, {kodnokta(c["kod"])}: {d["ad"]}.'
     sayfa(f'{d["adres"]}/index.html', d["ad"], acik + (" Ders videosu ve ders notu." if d["acik"] else " Bu dersi hazırlıyorum."), "\n".join(g), betik=bool(d["video"]))
@@ -222,6 +228,7 @@ for idx, d in enumerate(DERSLER):
         s = [f'<article class="defter">', ust_kisim(c), f'<h1>{e(d["ad"])}: soru çözümü</h1>']
         if d["soru"]:
             s.append('<section class="bolum">' + video(d["soru"], d["ad"] + ": soru çözümü") + '</section>')
+            if d["sorunot"]: s.append('<section class="bolum">' + soru_indir(d) + '</section>')
         else:
             s.append('<p class="hazirlik">Bu dersin soru çözümü videosunu hazırlıyorum.</p>')
         s.append(f'<p><a href="/{d["adres"]}/">Dersin sayfasına dön</a></p></article>')

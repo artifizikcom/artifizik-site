@@ -83,6 +83,7 @@ UNITELER = [
 #   "video": ders videosunun YouTube kimliği (watch?v= sonrası 11 karakter)
 #   "soru":  soru çözümü videosunun YouTube kimliği
 #   "not":   ders notu PDF'inin notlar/ klasöründeki dosya adı
+#   "soru_not": soru çözümü PDF'inin notlar/ klasöründeki dosya adı (indirme düğmesi ders ve soru çözümü sayfasında çıkar)
 # Boş bırakılan parça sitede "hazırlıyorum" olarak görünür.
 # Örnek: "9-1-1": {"video": "AbCdEfGhIjK", "not": "arti-fizik-fizik-nedir-ders-notu.pdf"},
 YAYIN = {
