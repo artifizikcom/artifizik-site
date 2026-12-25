@@ -95,5 +95,5 @@ YAYIN = {
  # 10. sınıf, Kuvvet ve Hareket
  "10-1-1/1": {"video": "5rLzURy0EzY", "soru": "AazlZ5qWrT8", "not": "arti-fizik-konum-zaman-grafigi-ve-egim-ders-notu.pdf", "soru_not": "arti-fizik-konum-zaman-grafigi-ve-egim-soru-cozumu.pdf"},
  "10-1-1/2": {"video": "eoVYmIKgTMw", "soru": "-Kdek6m1bnE", "not": "arti-fizik-hiz-zaman-grafigi-ve-alan-ders-notu.pdf", "soru_not": "arti-fizik-hiz-zaman-grafigi-ve-alan-soru-cozumu.pdf"},
- "10-1-2": {"video": "YENI_DERS_VIDEOSU", "soru": "Wd_plJZUvnk", "not": "arti-fizik-ivme-ve-hiz-degisimi-ders-notu.pdf", "soru_not": "arti-fizik-ivme-ve-hiz-degisimi-soru-cozumu.pdf"},
+ "10-1-2": {"video": "j_9jFt-WD3g", "soru": "Wd_plJZUvnk", "not": "arti-fizik-ivme-ve-hiz-degisimi-ders-notu.pdf", "soru_not": "arti-fizik-ivme-ve-hiz-degisimi-soru-cozumu.pdf"},
 }
