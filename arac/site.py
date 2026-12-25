@@ -14,7 +14,7 @@ from ornekler import ORNEKLER
 import os
 KOK = pathlib.Path(os.environ.get("ARTI_KOK") or pathlib.Path(__file__).resolve().parent.parent)
 KOK_ARAC = pathlib.Path(__file__).resolve().parent
-SURUM = "2026122501"          # css/defter.css, js/video.js ve js/defter.js değişince artır (önbellek)
+SURUM = "2026122502"          # css/defter.css, js/video.js ve js/defter.js değişince artır (önbellek)
 TELIF = "artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır."
 GIZLILIK = "Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum."
 LOGO = '<svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>'
