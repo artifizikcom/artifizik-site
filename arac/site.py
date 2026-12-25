@@ -1,7 +1,7 @@
 """Artı Fizik sitesini arac/veri.py'den üretir.
 
 Çalıştırma (depo kökünde):  python3 arac/site.py
-Yazdığı dosyalar: index.html, hakkimda.html, 404.html, her öğrenme çıktısı ve ders için
+Yazdığı dosyalar: index.html, 9/ 10/ 11/ 12/ (sınıf defterleri), hakkimda.html, 404.html, her öğrenme çıktısı ve ders için
 <kod>/index.html, <kod>/<n>/index.html ve .../soru/index.html (KISA-ADRESLER.md'deki adresler).
 Dokunmadığı dosyalar: haritalar/, hg/ ve diğer her şey.
 Sayfalar düz HTML'dir; sitenin çalışması için bu betiğe gerek yoktur.
@@ -9,10 +9,12 @@ Sayfalar düz HTML'dir; sitenin çalışması için bu betiğe gerek yoktur.
 import html, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from veri import UNITELER, YAYIN, RENK
+from ornekler import ORNEKLER
 
 import os
 KOK = pathlib.Path(os.environ.get("ARTI_KOK") or pathlib.Path(__file__).resolve().parent.parent)
-SURUM = "2026122301"          # css/defter.css ve js/video.js değişince artır (önbellek)
+KOK_ARAC = pathlib.Path(__file__).resolve().parent
+SURUM = "2026122501"          # css/defter.css, js/video.js ve js/defter.js değişince artır (önbellek)
 TELIF = "artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır."
 GIZLILIK = "Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum."
 LOGO = '<svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>'
@@ -40,12 +42,13 @@ kodnokta = lambda kod: "FİZ." + kod.replace("-", ".")
 def unite_ciktilari(c): return [x for x in CIKTILAR if x["sinif"] == c["sinif"] and x["unite"] == c["unite"]]
 
 # ---------- sayfa iskeleti ----------
-def sayfa(yol, baslik, aciklama, govde, aktif="", betik=False, robots=""):
-    menu = [("/#harita", "Harita", "harita"), ("https://www.youtube.com/@artifizikcom", "YouTube", ""), ("/hakkimda.html#iletisim", "İletişim", "iletisim")]
+def sayfa(yol, baslik, aciklama, govde, aktif="", betik=False, robots="", defter=False):
+    menu = [("/#raf", "Defterler", "raf"), ("https://www.youtube.com/@artifizikcom", "YouTube", ""), ("/hakkimda.html#iletisim", "İletişim", "iletisim")]
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k and k == aktif else ""}>{a}</a>' for h, a, k in menu)
     tam = baslik if baslik == "Artı Fizik" else f"{baslik} | Artı Fizik"
     url = "https://artifizik.com/" + yol.replace("index.html", "")
     js = f'\n  <script src="/js/video.js?v={SURUM}" defer></script>' if betik else ""
+    if defter: js += f'\n  <script src="/js/defter.js?v={SURUM}" defer></script>'
     rb = f'\n  <meta name="robots" content="{robots}">' if robots else ""
     s = f'''<!DOCTYPE html>
 <html lang="tr">
@@ -144,7 +147,7 @@ def hat_seridi(c_bu):
     return "\n".join(o)
 
 def ust_kisim(c):
-    return (f'<p class="ust-bilgi"><a href="/#s{c["sinif"]}">{c["sinif"]}. sınıf</a>, {e(c["unite"])} hattı</p>\n'
+    return (f'<p class="ust-bilgi"><a href="/{c["sinif"]}/">{c["sinif"]}. sınıf</a>, {e(c["unite"])} hattı</p>\n'
             + hat_seridi(c) + "\n"
             + f'<span class="hat-rozeti" style="background:{c["renk"]}">{kodnokta(c["kod"])}</span>')
 
@@ -229,6 +232,31 @@ ESKIZ = '''<svg class="eskiz" viewBox="0 0 520 150" role="img" aria-label="Bir g
         <circle cx="440" cy="45" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
         <circle cx="496" cy="45" r="9" fill="#fffdf8" stroke="#1b2433" stroke-width="3"/>
       </svg>'''
+DEFTER = {9: "#1f5fa8", 10: "#b04a0c", 11: "#2f7d5b", 12: "#7a4f8f"}   # defterlerin kapak ve sırt renkleri
+DOLU = {c["sinif"] for c in CIKTILAR}                                      # içinde ders olan defterler
+
+def ornek_sayfa(o, yer):
+    _, adres, baslik, cizimler, metin, dipnot = o
+    d = next(x for x in DERSLER if x["adres"] == adres)
+    cz = "".join((KOK_ARAC / "ornek" / f"{a}.svg").read_text().strip().replace("<svg ", '<svg aria-hidden="true" ', 1) for a in cizimler)
+    return (f'<article class="yuz {yer}"><h3>{e(baslik)}</h3><div class="cizim{" cizim--iki" if len(cizimler) > 1 else ""}">{cz}</div>'
+            + (f'<p class="dip">{e(dipnot)}</p>' if dipnot else "") + f'<p>{e(metin)}</p>'
+            f'<a class="derse" href="/{adres}/"><span class="hat-rozeti" style="background:{d["cikti"]["renk"]}">{kodnokta(d["cikti"]["kod"])}</span>{e(d["ad"])}</a></article>')
+
+def acilan_defter(sinif):
+    """Kaydırdıkça sayfaları dönen defter. Betik çalışmazsa sayfalar yan yana, düz durur."""
+    P = [o for o in ORNEKLER if o[0] == sinif and any(d["adres"] == o[1] and d["acik"] for d in DERSLER)]
+    if len(P) < 2: return ""
+    if len(P) % 2: P = P[:-1]
+    n = len(P) // 2
+    o = [f'<section class="cevir" style="--defter:{DEFTER[sinif]};--n:{n}" aria-label="{sinif}. sınıf defterinden örnek sayfalar"><div class="yol"><div class="sahne"><div class="kitap">']
+    for i in range(n):
+        on = f'<div class="yuz on on-kapak"><div class="etiket"><b>{sinif}. Sınıf</b><span>Fizik</span></div></div>' if i == 0 else ornek_sayfa(P[2 * i - 1], "on")
+        o.append(f'<div class="yaprak{" yaprak--kapak" if i == 0 else ""}">{on}{ornek_sayfa(P[2 * i], "arka")}</div>')
+    o.append(f'<div class="yaprak yaprak--son">{ornek_sayfa(P[-1], "on")}</div></div></div></div>')
+    o.append(f'<p class="defteri-ac"><a class="dugme dolu" href="/{sinif}/">{sinif}. sınıf defterini aç</a></p></section>')
+    return "\n".join(o)
+
 g = [f'''<div class="kapak" id="harita">
   <div class="kapak-ic">
     <div>
@@ -238,18 +266,29 @@ g = [f'''<div class="kapak" id="harita">
         <div class="cizgi"></div>
       </div>
       <p class="giris">Konuları kendi çalışma hızında, durak durak ilerleyerek öğrenebilirsin.</p>
-      <div class="dugmeler"><a class="dugme dolu" href="#s9">9. sınıf haritası</a><a class="dugme" href="#s10">10. sınıf haritası</a></div>
     </div>
     {ESKIZ}
   </div>
-</div>''']
-for sinif in (9, 10):
-    g.append(f'<section class="defter" id="s{sinif}" aria-labelledby="b{sinif}">')
+</div>
+<nav class="raf" id="raf" aria-label="Sınıf defterleri"><ul>''']
+for sinif in (9, 10, 11, 12):
+    g.append(f'<li><a class="sirt{"" if sinif in DOLU else " sirt--bos"}" id="s{sinif}" href="/{sinif}/" style="--defter:{DEFTER[sinif]}"><span>{sinif}. Sınıf Fizik</span></a></li>')
+g.append('</ul></nav>')
+g += [acilan_defter(s) for s in (9, 10)]
+sayfa("index.html", "Artı Fizik", "Lise fiziği için reklamsız ve ücretsiz bir fizik defteri: 9. ve 10. sınıf konuları, ders videoları ve ders notları.", "\n".join(g), aktif="raf", defter=True)
+
+# ---------- sınıf defterleri ----------
+for sinif in (9, 10, 11, 12):
+    g = [f'<section class="defter" style="--defter:{DEFTER[sinif]}">']
+    if sinif not in DOLU:
+        g.append(f'<h1>{sinif}. sınıf fizik</h1><p class="hazirlik">Bu defterin sayfaları henüz boş. Hazırladıkça dolduracağım.</p><p><a class="dugme" href="/#raf">Defterlere dön</a></p></section>')
+        sayfa(f"{sinif}/index.html", f"{sinif}. sınıf fizik", f"{sinif}. sınıf fizik defterinin sayfaları henüz boş.", "\n".join(g), robots="noindex")
+        continue
     g.append('<p class="ust-bilgi">Defterin içindeki katlanmış harita</p>')
-    g.append(f'<h2 id="b{sinif}">{sinif}. sınıf fizik haritası</h2>')
+    g.append(f'<h1>{sinif}. sınıf fizik haritası</h1>')
     g.append('<p>Her ünite bir hat, her öğrenme çıktısı bir istasyon. Bir istasyona dokunursan o konunun derslerine geçersin. Uzun istasyonlarda birden çok ders var.</p>')
     g.append(f'<div class="katli"><div class="harita-kaydir">{harita(sinif)}</div></div><p class="kucuk kaydir-not">Haritayı parmağınla yana kaydırabilirsin. Bütün istasyonlar aşağıdaki içindekiler listesinde de var.</p>')
-    g.append('<h3 style="font-size:24px;margin:0 0 16px">İçindekiler</h3>')
+    g.append('<h2 style="font-size:24px;margin:0 0 16px">İçindekiler</h2>')
     for s, u, _ in UNITELER:
         if s != sinif: continue
         g.append(f'<div class="unite" style="--hat:{RENK[u]}"><h3>{e(u)}</h3><ol class="icindekiler">')
@@ -267,7 +306,7 @@ for sinif in (9, 10):
             g.append('</ol></li>')
         g.append('</ol></div>')
     g.append('</section>')
-sayfa("index.html", "Artı Fizik", "Lise fiziği için reklamsız ve ücretsiz bir fizik defteri: 9. ve 10. sınıf konuları, ders videoları ve ders notları.", "\n".join(g), aktif="harita")
+    sayfa(f"{sinif}/index.html", f"{sinif}. sınıf fizik", f"{sinif}. sınıf fizik haritası ve içindekiler: her ünite bir hat, her öğrenme çıktısı bir istasyon.", "\n".join(g))
 
 # ---------- iletişim ----------
 HESAP = [("https://www.youtube.com/@artifizikcom", "YouTube"), ("https://wa.me/artifizikcom", "WhatsApp"), ("https://t.me/artifizikcom", "Telegram"),
@@ -280,6 +319,6 @@ sayfa("hakkimda.html", "İletişim", "Artı Fizik'e artifizikcom kullanıcı ad�
 
 # ---------- 404 ----------
 sayfa("404.html", "Sayfa bulunamadı", "Bu sayfa defterde yok.",
-      '<article class="defter"><h1>Bu sayfa defterde yok.</h1><p>Adres yanlış yazılmış olabilir ya da bu sayfayı kaldırmış olabilirim.</p><p><a class="dugme dolu" href="/">Haritaya dön</a></p></article>', robots="noindex")
+      '<article class="defter"><h1>Bu sayfa defterde yok.</h1><p>Adres yanlış yazılmış olabilir ya da bu sayfayı kaldırmış olabilirim.</p><p><a class="dugme dolu" href="/#raf">Defterlere dön</a></p></article>', robots="noindex")
 
 print(f"{len(DERSLER)} ders, {sum(1 for d in DERSLER if d['acik'])} açık; sayfalar yazıldı.")
