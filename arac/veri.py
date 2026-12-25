@@ -91,4 +91,6 @@ YAYIN = {
  "9-1-2": {"video": "Rf1yqNaiALg", "not": "arti-fizik-fizigin-alt-dallari-ders-notu.pdf"},
  "9-1-3": {"video": "FbxwifwYCMQ", "not": "arti-fizik-fizige-yon-verenler-ders-notu.pdf"},
  "9-1-4": {"video": "0pohf2zCMzw", "not": "arti-fizik-fizikle-kariyer-ders-notu.pdf"},
+ # 10. sınıf, Kuvvet ve Hareket
+ "10-1-1/1": {"video": "5rLzURy0EzY", "soru": "AazlZ5qWrT8", "not": "arti-fizik-konum-zaman-grafigi-ve-egim-ders-notu.pdf"},
 }
