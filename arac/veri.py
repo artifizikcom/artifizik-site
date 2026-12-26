@@ -98,5 +98,5 @@ YAYIN = {
  "10-1-2": {"video": "j_9jFt-WD3g", "soru": "Wd_plJZUvnk", "not": "arti-fizik-ivme-ve-hiz-degisimi-ders-notu.pdf", "soru_not": "arti-fizik-ivme-ve-hiz-degisimi-soru-cozumu.pdf"},
  "10-1-3/1": {"video": "q3RG8Ph0K0E", "soru": "JDLoACOboKQ", "not": "arti-fizik-hiz-zaman-ve-ivme-zaman-grafikleri-ders-notu.pdf", "soru_not": "arti-fizik-hiz-zaman-ve-ivme-zaman-grafikleri-soru-cozumu.pdf"},
  "10-1-3/2": {"video": "JHnYVXOQivU", "soru": "-nkdGqQSqQU", "not": "arti-fizik-konum-zaman-grafigi-ders-notu.pdf", "soru_not": "arti-fizik-konum-zaman-grafigi-soru-cozumu.pdf"},
- "10-1-3/3": {"video": "DERS_3", "soru": "awYsD3nYUr4", "not": "arti-fizik-grafikten-grafige-ders-notu.pdf", "soru_not": "arti-fizik-grafikten-grafige-soru-cozumu.pdf"},
+ "10-1-3/3": {"video": "q24gy6Mejos", "soru": "awYsD3nYUr4", "not": "arti-fizik-grafikten-grafige-ders-notu.pdf", "soru_not": "arti-fizik-grafikten-grafige-soru-cozumu.pdf"},
 }
