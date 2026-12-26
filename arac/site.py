@@ -345,14 +345,14 @@ for sinif in (9, 10, 11, 12):
     sayfa(f"{sinif}/index.html", f"{sinif}. sınıf fizik", f"{sinif}. sınıf fizik haritası ve içindekiler: her ünite bir hat, her öğrenme çıktısı bir istasyon.", "\n".join(g))
 
 # ---------- iletişim ----------
-from logolar import LOGO
+from logolar import PLATFORM_LOGO
 HESAP = [("https://www.youtube.com/@artifizikcom", "YouTube"), ("https://wa.me/artifizikcom", "WhatsApp"), ("https://t.me/artifizikcom", "Telegram"),
          ("https://www.instagram.com/artifizikcom/", "Instagram"), ("https://www.threads.com/@artifizikcom", "Threads"), ("https://www.tiktok.com/@artifizikcom", "TikTok"),
          ("https://open.spotify.com/user/314wyvruc2jzyvw5l7new32wxpb4", "Spotify"), ("https://x.com/artifizikcom", "X (Twitter)"),
          ("https://www.snapchat.com/add/artifizikcom", "Snapchat"), ("https://www.facebook.com/artifizikcom", "Facebook")]
 sayfa("hakkimda.html", "İletişim", "Artı Fizik'e artifizikcom kullanıcı adıyla ulaşabilirsin.",
       '<div class="defter iletisim" id="iletisim">\n<h1 class="ad" lang="en">artifizikcom</h1>\n<p class="not">Bana bu adla buralardan ulaşabilirsin:</p>\n<ul class="hesaplar" lang="en">'
-      + "".join(f'<li><a href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{LOGO[a]}"/></svg>{a}</a></li>' for h, a in HESAP) + '</ul>\n</div>', aktif="iletisim")
+      + "".join(f'<li><a href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{PLATFORM_LOGO[a]}"/></svg>{a}</a></li>' for h, a in HESAP) + '</ul>\n</div>', aktif="iletisim")
 
 # ---------- 404 ----------
 sayfa("404.html", "Sayfa bulunamadı", "Bu sayfa defterde yok.",
