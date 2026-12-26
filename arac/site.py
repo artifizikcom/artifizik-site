@@ -14,7 +14,7 @@ from ornekler import ORNEKLER
 import os
 KOK = pathlib.Path(os.environ.get("ARTI_KOK") or pathlib.Path(__file__).resolve().parent.parent)
 KOK_ARAC = pathlib.Path(__file__).resolve().parent
-SURUM = "2026122503"          # css/defter.css, js/video.js ve js/defter.js değişince artır (önbellek)
+SURUM = "2026122601"          # css/defter.css, js/video.js ve js/defter.js değişince artır (önbellek)
 TELIF = "artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır."
 GIZLILIK = "Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum."
 LOGO = '<svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>'
@@ -345,13 +345,14 @@ for sinif in (9, 10, 11, 12):
     sayfa(f"{sinif}/index.html", f"{sinif}. sınıf fizik", f"{sinif}. sınıf fizik haritası ve içindekiler: her ünite bir hat, her öğrenme çıktısı bir istasyon.", "\n".join(g))
 
 # ---------- iletişim ----------
+from logolar import LOGO
 HESAP = [("https://www.youtube.com/@artifizikcom", "YouTube"), ("https://wa.me/artifizikcom", "WhatsApp"), ("https://t.me/artifizikcom", "Telegram"),
-         ("https://www.instagram.com/artifizikcom/", "Instagram"), ("https://www.tiktok.com/@artifizikcom", "TikTok"),
+         ("https://www.instagram.com/artifizikcom/", "Instagram"), ("https://www.threads.com/@artifizikcom", "Threads"), ("https://www.tiktok.com/@artifizikcom", "TikTok"),
          ("https://open.spotify.com/user/314wyvruc2jzyvw5l7new32wxpb4", "Spotify"), ("https://x.com/artifizikcom", "X (Twitter)"),
          ("https://www.snapchat.com/add/artifizikcom", "Snapchat"), ("https://www.facebook.com/artifizikcom", "Facebook")]
 sayfa("hakkimda.html", "İletişim", "Artı Fizik'e artifizikcom kullanıcı adıyla ulaşabilirsin.",
       '<div class="defter iletisim" id="iletisim">\n<h1 class="ad" lang="en">artifizikcom</h1>\n<p class="not">Bana bu adla buralardan ulaşabilirsin:</p>\n<ul class="hesaplar" lang="en">'
-      + "".join(f'<li><a href="{h}">{a}</a></li>' for h, a in HESAP) + '</ul>\n</div>', aktif="iletisim")
+      + "".join(f'<li><a href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{LOGO[a]}"/></svg>{a}</a></li>' for h, a in HESAP) + '</ul>\n</div>', aktif="iletisim")
 
 # ---------- 404 ----------
 sayfa("404.html", "Sayfa bulunamadı", "Bu sayfa defterde yok.",
