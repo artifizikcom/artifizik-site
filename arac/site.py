@@ -46,6 +46,8 @@ def unite_ciktilari(c): return [x for x in CIKTILAR if x["sinif"] == c["sinif"] 
 
 # ---------- arama motorları ----------
 SITE = "https://artifizik.com/"
+# Search Console sahiplik kodu. Herkese açıktır; silinirse Google raporları kapanır.
+GOOGLE_KODU = "iHwFOyYABbUjMS3g8rT27XVSpoSmICRwvbfS5YubzUE"
 BUGUN = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Istanbul")).date().isoformat()
 HARITA = KOK / "sitemap.xml"
 ESKI_TARIH = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", HARITA.read_text())) if HARITA.exists() else {}
@@ -80,6 +82,7 @@ def sayfa(yol, baslik, aciklama, govde, aktif="", betik=False, robots="", defter
     if defter: js += f'\n  <script src="/js/defter.js?v={SURUM}" defer></script>'
     rb = f'\n  <meta name="robots" content="{robots}">' if robots else f'\n  <link rel="canonical" href="{e(url)}">'
     if iz and not robots: rb += json_ld(iz)
+    if yol == "index.html": rb += f'\n  <meta name="google-site-verification" content="{GOOGLE_KODU}">'
     s = f'''<!DOCTYPE html>
 <html lang="tr">
 <head>
