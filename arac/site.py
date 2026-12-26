@@ -3,10 +3,12 @@
 Çalıştırma (depo kökünde):  python3 arac/site.py
 Yazdığı dosyalar: index.html, 9/ 10/ 11/ 12/ (sınıf defterleri), hakkimda.html, 404.html, her öğrenme çıktısı ve ders için
 <kod>/index.html, <kod>/<n>/index.html ve .../soru/index.html (KISA-ADRESLER.md'deki adresler).
+Ayrıca Google için sitemap.xml (yalnız aramaya açık sayfalar) ve robots.txt.
+Yayından önce ve sonra:  python3 arac/denetim.py  (CLAUDE.md, "Değişiklikten sonra")
 Dokunmadığı dosyalar: haritalar/, hg/ ve diğer her şey.
 Sayfalar düz HTML'dir; sitenin çalışması için bu betiğe gerek yoktur.
 """
-import html, pathlib, re, sys
+import datetime, html, json, pathlib, re, sys, zoneinfo
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from veri import UNITELER, YAYIN, RENK
 from ornekler import ORNEKLER
@@ -42,15 +44,40 @@ for c in CIKTILAR:
 kodnokta = lambda kod: "FİZ." + kod.replace("-", ".")
 def unite_ciktilari(c): return [x for x in CIKTILAR if x["sinif"] == c["sinif"] and x["unite"] == c["unite"]]
 
+# ---------- arama motorları ----------
+SITE = "https://artifizik.com/"
+BUGUN = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Istanbul")).date().isoformat()
+HARITA = KOK / "sitemap.xml"
+ESKI_TARIH = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", HARITA.read_text())) if HARITA.exists() else {}
+ARAMADA = {}    # aramaya açık sayfalar: adres -> son değişiklik günü (sitemap.xml)
+
+def json_ld(veri):
+    """Google'ın okuduğu, sayfada görünmeyen bilgi (yapılandırılmış veri)."""
+    return '\n  <script type="application/ld+json">' + json.dumps(veri, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+
+def yol_izi(*adimlar):
+    """Sayfanın sitedeki yeri: (ad, adres) çiftleri. Google sonuçta bağlantı yerine bunu gösterebilir."""
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": ad, "item": SITE + adres} for i, (ad, adres) in enumerate((("Artı Fizik", ""),) + adimlar, 1)]}
+
+kucuk = lambda m: m.replace("İ", "i").replace("I", "ı").lower()   # Türkçe küçük harf
+
+def konu_adi(d):
+    """Arama başlığı: ders adı tek başına konuyu söylemiyorsa istasyon adı eklenir."""
+    c = d["cikti"]
+    return d["ad"] if len(c["dersler"]) == 1 or kucuk(c["kisa"]) in kucuk(d["ad"]) else f'{d["ad"]} ({kucuk(c["kisa"])})'
+
 # ---------- sayfa iskeleti ----------
-def sayfa(yol, baslik, aciklama, govde, aktif="", betik=False, robots="", defter=False):
+def sayfa(yol, baslik, aciklama, govde, aktif="", betik=False, robots="", defter=False, iz=None):
+    """robots boşsa sayfa aramaya açıktır ve site haritasına girer. iz: yapılandırılmış veri."""
     menu = [("/#raf", "Defterler", "raf"), ("https://www.youtube.com/@artifizikcom", "YouTube", ""), ("/hakkimda.html#iletisim", "İletişim", "iletisim")]
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k and k == aktif else ""}>{a}</a>' for h, a, k in menu)
-    tam = baslik if baslik == "Artı Fizik" else f"{baslik} | Artı Fizik"
-    url = "https://artifizik.com/" + yol.replace("index.html", "")
+    tam = baslik if baslik.startswith("Artı Fizik") else f"{baslik} | Artı Fizik"
+    url = SITE + yol.replace("index.html", "")
     js = f'\n  <script src="/js/video.js?v={SURUM}" defer></script>' if betik else ""
     if defter: js += f'\n  <script src="/js/defter.js?v={SURUM}" defer></script>'
-    rb = f'\n  <meta name="robots" content="{robots}">' if robots else ""
+    rb = f'\n  <meta name="robots" content="{robots}">' if robots else f'\n  <link rel="canonical" href="{e(url)}">'
+    if iz and not robots: rb += json_ld(iz)
     s = f'''<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -85,6 +112,10 @@ def sayfa(yol, baslik, aciklama, govde, aktif="", betik=False, robots="", defter
 '''
     p = KOK / yol
     p.parent.mkdir(parents=True, exist_ok=True)
+    if not robots:   # içerik değişmediyse eski tarih kalır; Google yanlış tarihli haritaya güvenmez
+        oz = lambda m: re.sub(r"\?v=\d+", "", m)
+        ayni = p.exists() and oz(p.read_text()) == oz(s)
+        ARAMADA[url] = ESKI_TARIH.get(url, BUGUN) if ayni else BUGUN
     p.write_text(s)
 
 # ---------- metro haritası ----------
@@ -221,8 +252,14 @@ for idx, d in enumerate(DERSLER):
         if not c["sozel"]:
             g.append('<section class="bolum"><h2>Soru çözümü</h2>' + (f'<p><a class="dugme" href="/{d["adres"]}/soru/">Soru çözümü videosu</a></p>' if d["soru"] else '<a class="dugme dugme--yakinda">Soru çözümü videosu yakında</a>') + soru_indir(d) + '</section>')
     g.append(gezinti(onceki, sonraki)); g.append('</article>')
-    acik = f'{c["sinif"]}. sınıf fizik, {kodnokta(c["kod"])}: {d["ad"]}.'
-    sayfa(f'{d["adres"]}/index.html', d["ad"], acik + (" Ders videosu ve ders notu." if d["acik"] else " Bu dersi hazırlıyorum."), "\n".join(g), betik=bool(d["video"]))
+    acik = f'{c["sinif"]}. sınıf fizik, {c["unite"]} ünitesi, {kodnokta(c["kod"])}: {d["ad"]}{"" if d["ad"].endswith("?") else "."}'
+    parca = [a for a, var in (("ders videosu", d["video"]), ("ders notu (PDF)", d["notdos"]), ("soru çözümü", d["soru"])) if var]
+    icinde = " " + (", ".join(parca[:-1]) + " ve " + parca[-1] if len(parca) > 1 else "".join(parca)).capitalize().replace("(pdf)", "(PDF)") + "."
+    sinif_iz = (f'{c["sinif"]}. sınıf fizik', f'{c["sinif"]}/')
+    iz = [sinif_iz] + ([(c["kisa"], f'{c["kod"]}/')] if len(c["dersler"]) > 1 else []) + [(d["ad"], f'{d["adres"]}/')]
+    # Yayınlanmamış ders aramaya kapalıdır; YAYIN'a yazılınca kendiliğinden açılır.
+    sayfa(f'{d["adres"]}/index.html', f'{konu_adi(d)} | {c["sinif"]}. sınıf fizik', acik + (icinde if d["acik"] else " Bu dersi hazırlıyorum."), "\n".join(g),
+          betik=bool(d["video"]), robots="" if d["acik"] else "noindex", iz=yol_izi(*iz))
     video_adresi(f'{d["adres"]}/video', d["video"], d["ad"] + ": ders videosu", f'/{d["adres"]}/')
     if not c["sozel"]:
         s = [f'<article class="defter">', ust_kisim(c), f'<h1>{e(d["ad"])}: soru çözümü</h1>']
@@ -232,7 +269,8 @@ for idx, d in enumerate(DERSLER):
         else:
             s.append('<p class="hazirlik">Bu dersin soru çözümü videosunu hazırlıyorum.</p>')
         s.append(f'<p><a href="/{d["adres"]}/">Dersin sayfasına dön</a></p></article>')
-        sayfa(f'{d["adres"]}/soru/index.html', d["ad"] + ": soru çözümü", acik + " Soru çözümü videosu.", "\n".join(s), betik=bool(d["soru"]))
+        sayfa(f'{d["adres"]}/soru/index.html', f'{konu_adi(d)}: soru çözümü | {c["sinif"]}. sınıf fizik', acik + (" Soru çözümü videosu" + (" ve PDF'i." if d["sorunot"] else ".") if d["soru"] else " Soru çözümünü hazırlıyorum."), "\n".join(s),
+              betik=bool(d["soru"]), robots="" if d["soru"] else "noindex", iz=yol_izi(*iz, ("Soru çözümü", f'{d["adres"]}/soru/')))
         video_adresi(f'{d["adres"]}/soru/video', d["soru"], d["ad"] + ": soru çözümü videosu", f'/{d["adres"]}/soru/')
 
 # ---------- istasyon sayfaları (birden çok dersli öğrenme çıktıları) ----------
@@ -252,7 +290,10 @@ for c in CIKTILAR:
              + (f'<a href="/{o["kod"]}/"><span class="yon">← Önceki istasyon</span>{e(o["kisa"])}</a>' if o else '<span></span>')
              + (f'<a href="/{s["kod"]}/" style="text-align:right"><span class="yon">Sonraki istasyon →</span>{e(s["kisa"])}</a>' if s else '<span></span>')
              + '</nav></article>')
-    sayfa(f'{c["kod"]}/index.html', c["kisa"], f'{c["sinif"]}. sınıf fizik, {kodnokta(c["kod"])}: {c["ifade"]}.', "\n".join(g))
+    sayfa(f'{c["kod"]}/index.html', f'{c["kisa"]} dersleri | {c["sinif"]}. sınıf fizik',
+          f'{c["sinif"]}. sınıf fizik, {c["unite"]} ünitesi, {kodnokta(c["kod"])}. Dersler: {"; ".join(d["ad"] for d in c["dersler"])}.', "\n".join(g),
+          robots="" if any(d["acik"] for d in c["dersler"]) else "noindex",
+          iz=yol_izi((f'{c["sinif"]}. sınıf fizik', f'{c["sinif"]}/'), (c["kisa"], f'{c["kod"]}/')))
 
 # ---------- ana sayfa ----------
 ESKIZ = '''<svg class="eskiz" viewBox="0 0 520 150" role="img" aria-label="Bir grafik çizgisinin üç duraklı bir metro hattına dönüştüğü eskiz">
@@ -311,7 +352,8 @@ for sinif in (9, 10, 11, 12):
     g.append(f'<li><a class="sirt{"" if sinif in DOLU else " sirt--bos"}" id="s{sinif}" href="/{sinif}/" style="--defter:{DEFTER[sinif]}"><span>{sinif}. Sınıf Fizik</span></a></li>')
 g.append('</ul></nav>')
 g += [acilan_defter(s) for s in (9, 10)]
-sayfa("index.html", "Artı Fizik", "Lise fiziği için reklamsız ve ücretsiz bir fizik defteri: 9. ve 10. sınıf konuları, ders videoları ve ders notları.", "\n".join(g), aktif="raf", defter=True)
+sayfa("index.html", "Artı Fizik: 9. ve 10. sınıf fizik dersleri", "Lise fiziği için reklamsız ve ücretsiz bir fizik defteri: 9. ve 10. sınıf konuları, ders videoları ve ders notları.", "\n".join(g), aktif="raf", defter=True,
+      iz={"@context": "https://schema.org", "@type": "WebSite", "name": "Artı Fizik", "alternateName": "artifizik.com", "url": SITE})
 
 # ---------- sınıf defterleri ----------
 for sinif in (9, 10, 11, 12):
@@ -342,7 +384,9 @@ for sinif in (9, 10, 11, 12):
             g.append('</ol></li>')
         g.append('</ol></div>')
     g.append('</section>')
-    sayfa(f"{sinif}/index.html", f"{sinif}. sınıf fizik", f"{sinif}. sınıf fizik haritası ve içindekiler: her ünite bir hat, her öğrenme çıktısı bir istasyon.", "\n".join(g))
+    unite_adlari = [u for s, u, _ in UNITELER if s == sinif]
+    sayfa(f"{sinif}/index.html", f"{sinif}. sınıf fizik dersleri", f"{sinif}. sınıf fizik haritası ve içindekiler: {', '.join(unite_adlari[:-1])} ve {unite_adlari[-1]} üniteleri. Ders videoları, ders notları ve soru çözümleri.", "\n".join(g),
+          iz=yol_izi((f"{sinif}. sınıf fizik", f"{sinif}/")))
 
 # ---------- iletişim ----------
 from logolar import PLATFORM_LOGO
@@ -358,4 +402,9 @@ sayfa("hakkimda.html", "İletişim", "Artı Fizik'e artifizikcom kullanıcı ad�
 sayfa("404.html", "Sayfa bulunamadı", "Bu sayfa defterde yok.",
       '<article class="defter"><h1>Bu sayfa defterde yok.</h1><p>Adres yanlış yazılmış olabilir ya da bu sayfayı kaldırmış olabilirim.</p><p><a class="dugme dolu" href="/#raf">Defterlere dön</a></p></article>', robots="noindex")
 
-print(f"{len(DERSLER)} ders, {sum(1 for d in DERSLER if d['acik'])} açık; sayfalar yazıldı.")
+# ---------- site haritası ----------
+HARITA.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                  + "".join(f"  <url><loc>{u}</loc><lastmod>{t}</lastmod></url>\n" for u, t in ARAMADA.items()) + "</urlset>\n")
+(KOK / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+
+print(f"{len(DERSLER)} ders, {sum(1 for d in DERSLER if d['acik'])} açık; {len(ARAMADA)} sayfa aramaya açık; sayfalar yazıldı.")
