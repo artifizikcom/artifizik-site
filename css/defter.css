@@ -109,6 +109,17 @@ p{max-width:66ch;margin:0 0 14px}
 .sayfa-gezinti a:hover{text-decoration:underline}
 .sayfa-gezinti .yon{display:block;font-size:14px;color:var(--soluk)}
 
+/* hakkımda */
+.hakkimda{max-width:720px;margin-inline:auto}
+.hakkimda h1{font:400 clamp(36px,6.4vw,50px)/1.2 var(--el);margin:0 0 10px}
+.hakkimda .giris{font-size:20px;line-height:30px}
+.hakkimda section{margin:32px 0 0}
+.hakkimda h2{font-size:24px;margin:0 0 10px}
+.hakkimda .soz{font:400 clamp(27px,4.4vw,34px)/1.3 var(--el);color:var(--koyu)}
+.hakkimda ul{max-width:66ch;margin:0 0 14px;padding-left:22px}
+.hakkimda li{margin:0 0 6px}
+.hakkimda .son{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--kare)}
+
 /* iletişim */
 .iletisim{max-width:640px;margin:0 auto;text-align:center}
 .iletisim .ad{font:700 clamp(36px,8vw,56px)/1.1 var(--bas);margin:0 0 14px;overflow-wrap:anywhere}

@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const KOK = path.resolve(__dirname, '..'), CIKTI = process.argv[2] || '/tmp/goruntu';
 const SAYFALAR = { ana: '/', sinif: '/10/', bos_sinif: '/11/', istasyon: '/10-1-3/', ders: '/10-1-3/3/', soru: '/10-1-3/3/soru/',
-  sozel_ders: '/9-1-1/', hazirlanan: '/10-2-1/', iletisim: '/hakkimda.html', bulunamadi: '/404.html', eski_harita: '/haritalar/hareket-grafikleri.html' };
+  sozel_ders: '/9-1-1/', hazirlanan: '/10-2-1/', hakkimda: '/hakkimda.html', iletisim: '/iletisim/', bulunamadi: '/404.html', eski_harita: '/haritalar/hareket-grafikleri.html' };
 const TUR = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
 
 const sunucu = http.createServer((istek, yanit) => {

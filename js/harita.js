@@ -231,7 +231,7 @@
       tahmin += '</div>';
     }
 
-    var soruAdresi = '../hakkimda.html#iletisim'; // 07.12.2026: soru bölümü kaldırıldı; öğrenci İletişim'deki hesaplardan yazar
+    var soruAdresi = '../iletisim/'; // 07.12.2026: soru bölümü kaldırıldı; öğrenci İletişim'deki hesaplardan yazar
 
     panel.innerHTML =
       '<div class="panel__ust">' +

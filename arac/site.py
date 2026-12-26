@@ -1,7 +1,7 @@
 """Artı Fizik sitesini arac/veri.py'den üretir.
 
 Çalıştırma (depo kökünde):  python3 arac/site.py
-Yazdığı dosyalar: index.html, 9/ 10/ 11/ 12/ (sınıf defterleri), hakkimda.html, 404.html, her öğrenme çıktısı ve ders için
+Yazdığı dosyalar: index.html, 9/ 10/ 11/ 12/ (sınıf defterleri), hakkimda.html, iletisim/, 404.html, her öğrenme çıktısı ve ders için
 <kod>/index.html, <kod>/<n>/index.html ve .../soru/index.html (KISA-ADRESLER.md'deki adresler).
 Ayrıca Google için sitemap.xml (yalnız aramaya açık sayfalar) ve robots.txt.
 Yayından önce ve sonra:  python3 arac/denetim.py  (CLAUDE.md, "Değişiklikten sonra")
@@ -16,7 +16,7 @@ from ornekler import ORNEKLER
 import os
 KOK = pathlib.Path(os.environ.get("ARTI_KOK") or pathlib.Path(__file__).resolve().parent.parent)
 KOK_ARAC = pathlib.Path(__file__).resolve().parent
-SURUM = "2026122601"          # css/defter.css, js/video.js ve js/defter.js değişince artır (önbellek)
+SURUM = "2026122602"          # css/defter.css, js/video.js ve js/defter.js değişince artır (önbellek)
 TELIF = "artifizik.com · © 2026 Sercan Şahin — Artı Fizik · Tüm hakları saklıdır."
 GIZLILIK = "Bu sitede çerez kullanmıyorum, senden hiçbir kişisel bilgi toplamıyorum."
 LOGO = '<svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#1b2433" stroke-width="2.5"/><path d="M19 10.5v17M10.5 19h17" stroke="#d9651b" stroke-width="3.5" stroke-linecap="round"/></svg>'
@@ -74,7 +74,7 @@ def konu_adi(d):
 # ---------- sayfa iskeleti ----------
 def sayfa(yol, baslik, aciklama, govde, aktif="", betik=False, robots="", defter=False, iz=None):
     """robots boşsa sayfa aramaya açıktır ve site haritasına girer. iz: yapılandırılmış veri."""
-    menu = [("/#raf", "Defterler", "raf"), ("https://www.youtube.com/@artifizikcom", "YouTube", ""), ("/hakkimda.html#iletisim", "İletişim", "iletisim")]
+    menu = [("/#raf", "Defterler", "raf"), ("https://www.youtube.com/@artifizikcom", "YouTube", ""), ("/hakkimda.html", "Hakkımda", "hakkimda"), ("/iletisim/", "İletişim", "iletisim")]
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k and k == aktif else ""}>{a}</a>' for h, a, k in menu)
     tam = baslik if baslik.startswith("Artı Fizik") else f"{baslik} | Artı Fizik"
     url = SITE + yol.replace("index.html", "")
@@ -393,13 +393,58 @@ for sinif in (9, 10, 11, 12):
     sayfa(f"{sinif}/index.html", f"{sinif}. Sınıf Fizik Dersleri", f"{sinif}. sınıf fizik haritası ve içindekiler: {', '.join(unite_adlari[:-1])} ve {unite_adlari[-1]} üniteleri. Ders videoları, ders notları ve soru çözümleri.", "\n".join(g),
           iz=yol_izi((f"{sinif}. sınıf fizik", f"{sinif}/")))
 
+# ---------- hakkımda ----------
+# Eskiden hakkimda.html iletişim sayfasıydı. Eski hakkimda.html#iletisim bağlantıları /iletisim/ sayfasına gider;
+# betik çalışmazsa sayfanın sonundaki "bana yazabilirsin" satırında durur. Bu kimliği ve yönlendirmeyi silme.
+sayfa("hakkimda.html", "Hakkımda", "Artı Fizik'i kim, neden ve nasıl hazırlıyor? Fizik öğretmeni Sercan Şahin anlatıyor.", """<script>if (location.hash === "#iletisim") location.replace("/iletisim/");</script>
+<article class="defter hakkimda">
+<h1>Merhaba, ben Sercan Şahin.</h1>
+<p class="giris">Fizik öğretmeniyim. Artı Fizik'i ben hazırlıyorum. Buradaki her şey ücretsiz ve reklamsız.</p>
+
+<section>
+<h2 class="soz">“Ben fizik yapamıyorum.”</h2>
+<p>Bu cümlenin arkasında çoğu zaman aynı şeyi gördüm. Öğrencilerim bir formülü nasıl kullanacaklarını öğreniyor ama o formülün doğayı nasıl açıkladığını kavramakta zorlanıyor. Derste birlikte çözdüğümüz sorunun benzerini çözüyor, bağlam değişince aynı fiziksel ilkeyi fark edemiyor. Bu da zamanla fiziğe karşı bir ön yargı oluşturuyor, öğrenebileceklerine dair inançlarını zayıflatıyor.</p>
+</section>
+
+<section>
+<h2>Artı Fizik'i neden hazırlıyorum?</h2>
+<p>Formül ezberlemekten uzaklaşıp gözlem yapabilmeni, sorgulayabilmeni, model oluşturabilmeni ve çevrendeki fiziksel olayları açıklayabilmeni istiyorum. Artı Fizik'i, merakını koruyabileceğin ve kendi hızında öğrenebileceğin ücretsiz bir ortam olsun diye hazırlıyorum. Sitenin bir öğrencinin fizik defteri gibi görünmesi ve metro haritaları da bu yüzden.</p>
+</section>
+
+<section>
+<h2>Nereye varmak istiyorum?</h2>
+<p>Her lise öğrencisi nitelikli fizik eğitimine ücretsiz ulaşabilsin istiyorum. Bunun için 9'dan 12'ye bütün konuları tek bir fizik defterinde toplamayı hedefliyorum.</p>
+</section>
+
+<section>
+<h2>Dersleri nasıl hazırlıyorum?</h2>
+<ul>
+<li>Her ders, Türkiye Yüzyılı Maarif Modeli fizik programındaki bir öğrenme çıktısına dayanıyor.</li>
+<li>Konulara elimden geldiğince gerçek hayattan bir örnekle başlıyorum.</li>
+<li>Önce anlamı, sonra formülü anlatıyorum.</li>
+<li>Sık karıştırılan noktaları açıkça ele alıyorum.</li>
+<li>Soruyu önce tek başına gösteriyorum, çözüm arkasından geliyor.</li>
+</ul>
+<p>Dersleri yapay zekâ desteğiyle hazırlıyorum. Videolardaki ses, kendi sesimin dijital kopyası. İnceleyip onaylamadığım hiçbir dersi yayınlamıyorum.</p>
+</section>
+
+<section>
+<h2 class="soz">“Şimdi anladım!”</h2>
+<p>Evrenin nasıl çalıştığını öğrenmekle yetinmiyor, neden öyle çalıştığını da sorguluyorum. Bir öğrencinin zihninde gerçekleşen o “Şimdi anladım!” anından da büyük mutluluk duyuyorum. Fizik öğretmenliğini bu yüzden seçtim.</p>
+<p>Ondokuz Mayıs Üniversitesi Fizik Öğretmenliği mezunuyum ve yaklaşık 13 yıldır öğretmenim. Özel Anadolu ve fen liselerinde çalıştım, üniversiteye hazırlanan öğrencilere yıllarca rehberlik ettim. STEM, Erasmus ve TÜBİTAK projeleri yürüttüm ya da bu projelerde görev aldım. Şimdi bir devlet okulunda çalışıyorum.</p>
+<p>Hâlâ eğitimlere katılıyor, yeni teknolojiler öğreniyor ve kendi öğretim yöntemlerimi sorguluyorum.</p>
+</section>
+
+<p class="son" id="iletisim">Bir hata görürsen ya da sormak istediğin bir şey olursa <a href="/iletisim/">bana yazabilirsin</a>.</p>
+</article>""", aktif="hakkimda")
+
 # ---------- iletişim ----------
 from logolar import PLATFORM_LOGO
 HESAP = [("https://www.youtube.com/@artifizikcom", "YouTube"), ("https://wa.me/artifizikcom", "WhatsApp"), ("https://t.me/artifizikcom", "Telegram"),
          ("https://www.instagram.com/artifizikcom/", "Instagram"), ("https://www.threads.com/@artifizikcom", "Threads"), ("https://www.tiktok.com/@artifizikcom", "TikTok"),
          ("https://open.spotify.com/user/314wyvruc2jzyvw5l7new32wxpb4", "Spotify"), ("https://x.com/artifizikcom", "X (Twitter)"),
          ("https://www.snapchat.com/add/artifizikcom", "Snapchat"), ("https://www.facebook.com/artifizikcom", "Facebook")]
-sayfa("hakkimda.html", "İletişim", "Artı Fizik'e artifizikcom kullanıcı adıyla ulaşabilirsin.",
+sayfa("iletisim/index.html", "İletişim", "Artı Fizik'e artifizikcom kullanıcı adıyla ulaşabilirsin.",
       '<div class="defter iletisim" id="iletisim">\n<h1 class="ad" lang="en">artifizikcom</h1>\n<p class="not">Bana bu adla buralardan ulaşabilirsin:</p>\n<ul class="hesaplar" lang="en">'
       + "".join(f'<li><a href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{PLATFORM_LOGO[a]}"/></svg>{a}</a></li>' for h, a in HESAP) + '</ul>\n</div>', aktif="iletisim")
 

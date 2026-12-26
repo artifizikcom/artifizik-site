@@ -10,7 +10,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://artifizik.com/"
-UST = "ArtıFizikDefterlerYouTubeİletişim"   # üst başlıkta görünen yazı, boşluksuz
+UST = "ArtıFizikDefterlerYouTubeHakkımdaİletişim"   # üst başlıkta görünen yazı, boşluksuz
 hatalar = []
 hata = lambda yer, ne: hatalar.append(f"{yer}: {ne}")
 
