@@ -96,6 +96,6 @@ YAYIN = {
  "10-1-1/1": {"video": "5rLzURy0EzY", "soru": "AazlZ5qWrT8", "not": "arti-fizik-konum-zaman-grafigi-ve-egim-ders-notu.pdf", "soru_not": "arti-fizik-konum-zaman-grafigi-ve-egim-soru-cozumu.pdf"},
  "10-1-1/2": {"video": "eoVYmIKgTMw", "soru": "-Kdek6m1bnE", "not": "arti-fizik-hiz-zaman-grafigi-ve-alan-ders-notu.pdf", "soru_not": "arti-fizik-hiz-zaman-grafigi-ve-alan-soru-cozumu.pdf"},
  "10-1-2": {"video": "j_9jFt-WD3g", "soru": "Wd_plJZUvnk", "not": "arti-fizik-ivme-ve-hiz-degisimi-ders-notu.pdf", "soru_not": "arti-fizik-ivme-ve-hiz-degisimi-soru-cozumu.pdf"},
- "10-1-3/1": {"video": "DERS_1", "soru": "JDLoACOboKQ", "not": "arti-fizik-hiz-zaman-ve-ivme-zaman-grafikleri-ders-notu.pdf", "soru_not": "arti-fizik-hiz-zaman-ve-ivme-zaman-grafikleri-soru-cozumu.pdf"},
- "10-1-3/2": {"video": "DERS_2", "soru": "-nkdGqQSqQU", "not": "arti-fizik-konum-zaman-grafigi-ders-notu.pdf", "soru_not": "arti-fizik-konum-zaman-grafigi-soru-cozumu.pdf"},
+ "10-1-3/1": {"video": "q3RG8Ph0K0E", "soru": "JDLoACOboKQ", "not": "arti-fizik-hiz-zaman-ve-ivme-zaman-grafikleri-ders-notu.pdf", "soru_not": "arti-fizik-hiz-zaman-ve-ivme-zaman-grafikleri-soru-cozumu.pdf"},
+ "10-1-3/2": {"video": "JHnYVXOQivU", "soru": "-nkdGqQSqQU", "not": "arti-fizik-konum-zaman-grafigi-ders-notu.pdf", "soru_not": "arti-fizik-konum-zaman-grafigi-soru-cozumu.pdf"},
 }
