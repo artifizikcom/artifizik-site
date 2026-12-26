@@ -79,6 +79,19 @@ UNITELER = [
  ]),
 ]
 
+# ARAMA: Google'da ve tarayıcı sekmesinde görünen ders başlığı. Dersin adı tek başına konuyu söylemiyorsa
+# buraya öğrencinin arayacağı, kendi başına anlaşılan bir başlık yazılır; parantez kullanılmaz (site sahibi, 26.12.2026).
+# Burada olmayan ders kendi adını kullanır. Sayfadaki görünen ad değişmez.
+ARAMA = {
+ "9-2-4/2": "Paralelkenar Yöntemiyle Vektör Toplama",
+ "9-3-2/2": "Sıvı Basıncı Kabın Şekline Bağlı mı?",
+ "10-1-1/1": "Sabit Hızlı Harekette Konum-Zaman Grafiği ve Eğim",
+ "10-1-1/2": "Sabit Hızlı Harekette Hız-Zaman Grafiği ve Alan",
+ "10-1-3/1": "Sabit İvmeli Harekette Hız-Zaman ve İvme-Zaman Grafikleri",
+ "10-1-3/2": "Sabit İvmeli Harekette Konum-Zaman Grafiği",
+ "10-1-3/3": "Hareket Grafiklerini Birbirine Dönüştürme",
+}
+
 # YAYIN: bir dersin parçası Sercan onayladıkça buraya yazılır. Anahtar ders adresidir.
 #   "video": ders videosunun YouTube kimliği (watch?v= sonrası 11 karakter)
 #   "soru":  soru çözümü videosunun YouTube kimliği

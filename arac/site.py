@@ -10,7 +10,7 @@ Sayfalar düz HTML'dir; sitenin çalışması için bu betiğe gerek yoktur.
 """
 import datetime, html, json, pathlib, re, sys, zoneinfo
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from veri import UNITELER, YAYIN, RENK
+from veri import ARAMA, UNITELER, YAYIN, RENK
 from ornekler import ORNEKLER
 
 import os
@@ -60,12 +60,14 @@ def yol_izi(*adimlar):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i, "name": ad, "item": SITE + adres} for i, (ad, adres) in enumerate((("Artı Fizik", ""),) + adimlar, 1)]}
 
-kucuk = lambda m: m.replace("İ", "i").replace("I", "ı").lower()   # Türkçe küçük harf
+def baslik_yaz(m):
+    """Türkçe başlık yazımı: her sözcük büyük harfle başlar; ve, ile, mi gibi sözcükler küçük kalır."""
+    buyut = lambda k: k if k in ("ve", "ile", "mi", "mı", "mu", "mü") else {"i": "İ", "ı": "I"}.get(k[:1], k[:1].upper()) + k[1:]
+    return re.sub(r"[^\W\d_]+", lambda k: buyut(k[0]), m)
 
 def konu_adi(d):
-    """Arama başlığı: ders adı tek başına konuyu söylemiyorsa istasyon adı eklenir."""
-    c = d["cikti"]
-    return d["ad"] if len(c["dersler"]) == 1 or kucuk(c["kisa"]) in kucuk(d["ad"]) else f'{d["ad"]} ({kucuk(c["kisa"])})'
+    """Google'da görünen ders başlığı: ARAMA'da varsa o, yoksa dersin adı."""
+    return ARAMA.get(d["adres"]) or baslik_yaz(d["ad"])
 
 # ---------- sayfa iskeleti ----------
 def sayfa(yol, baslik, aciklama, govde, aktif="", betik=False, robots="", defter=False, iz=None):
@@ -258,7 +260,7 @@ for idx, d in enumerate(DERSLER):
     sinif_iz = (f'{c["sinif"]}. sınıf fizik', f'{c["sinif"]}/')
     iz = [sinif_iz] + ([(c["kisa"], f'{c["kod"]}/')] if len(c["dersler"]) > 1 else []) + [(d["ad"], f'{d["adres"]}/')]
     # Yayınlanmamış ders aramaya kapalıdır; YAYIN'a yazılınca kendiliğinden açılır.
-    sayfa(f'{d["adres"]}/index.html', f'{konu_adi(d)} | {c["sinif"]}. sınıf fizik', acik + (icinde if d["acik"] else " Bu dersi hazırlıyorum."), "\n".join(g),
+    sayfa(f'{d["adres"]}/index.html', f'{konu_adi(d)} | {c["sinif"]}. Sınıf Fizik', acik + (icinde if d["acik"] else " Bu dersi hazırlıyorum."), "\n".join(g),
           betik=bool(d["video"]), robots="" if d["acik"] else "noindex", iz=yol_izi(*iz))
     video_adresi(f'{d["adres"]}/video', d["video"], d["ad"] + ": ders videosu", f'/{d["adres"]}/')
     if not c["sozel"]:
@@ -269,7 +271,7 @@ for idx, d in enumerate(DERSLER):
         else:
             s.append('<p class="hazirlik">Bu dersin soru çözümü videosunu hazırlıyorum.</p>')
         s.append(f'<p><a href="/{d["adres"]}/">Dersin sayfasına dön</a></p></article>')
-        sayfa(f'{d["adres"]}/soru/index.html', f'{konu_adi(d)}: soru çözümü | {c["sinif"]}. sınıf fizik', acik + (" Soru çözümü videosu" + (" ve PDF'i." if d["sorunot"] else ".") if d["soru"] else " Soru çözümünü hazırlıyorum."), "\n".join(s),
+        sayfa(f'{d["adres"]}/soru/index.html', f'{konu_adi(d)}{"" if konu_adi(d).endswith("?") else ":"} Soru Çözümü | {c["sinif"]}. Sınıf Fizik', acik + (" Soru çözümü videosu" + (" ve PDF'i." if d["sorunot"] else ".") if d["soru"] else " Soru çözümünü hazırlıyorum."), "\n".join(s),
               betik=bool(d["soru"]), robots="" if d["soru"] else "noindex", iz=yol_izi(*iz, ("Soru çözümü", f'{d["adres"]}/soru/')))
         video_adresi(f'{d["adres"]}/soru/video', d["soru"], d["ad"] + ": soru çözümü videosu", f'/{d["adres"]}/soru/')
 
@@ -290,7 +292,7 @@ for c in CIKTILAR:
              + (f'<a href="/{o["kod"]}/"><span class="yon">← Önceki istasyon</span>{e(o["kisa"])}</a>' if o else '<span></span>')
              + (f'<a href="/{s["kod"]}/" style="text-align:right"><span class="yon">Sonraki istasyon →</span>{e(s["kisa"])}</a>' if s else '<span></span>')
              + '</nav></article>')
-    sayfa(f'{c["kod"]}/index.html', f'{c["kisa"]} dersleri | {c["sinif"]}. sınıf fizik',
+    sayfa(f'{c["kod"]}/index.html', f'{baslik_yaz(c["kisa"])} Dersleri | {c["sinif"]}. Sınıf Fizik',
           f'{c["sinif"]}. sınıf fizik, {c["unite"]} ünitesi, {kodnokta(c["kod"])}. Dersler: {"; ".join(d["ad"] for d in c["dersler"])}.', "\n".join(g),
           robots="" if any(d["acik"] for d in c["dersler"]) else "noindex",
           iz=yol_izi((f'{c["sinif"]}. sınıf fizik', f'{c["sinif"]}/'), (c["kisa"], f'{c["kod"]}/')))
@@ -352,7 +354,7 @@ for sinif in (9, 10, 11, 12):
     g.append(f'<li><a class="sirt{"" if sinif in DOLU else " sirt--bos"}" id="s{sinif}" href="/{sinif}/" style="--defter:{DEFTER[sinif]}"><span>{sinif}. Sınıf Fizik</span></a></li>')
 g.append('</ul></nav>')
 g += [acilan_defter(s) for s in (9, 10)]
-sayfa("index.html", "Artı Fizik: 9. ve 10. sınıf fizik dersleri", "Lise fiziği için reklamsız ve ücretsiz bir fizik defteri: 9. ve 10. sınıf konuları, ders videoları ve ders notları.", "\n".join(g), aktif="raf", defter=True,
+sayfa("index.html", "Artı Fizik: 9. ve 10. Sınıf Fizik Dersleri", "Lise fiziği için reklamsız ve ücretsiz bir fizik defteri: 9. ve 10. sınıf konuları, ders videoları ve ders notları.", "\n".join(g), aktif="raf", defter=True,
       iz={"@context": "https://schema.org", "@type": "WebSite", "name": "Artı Fizik", "alternateName": "artifizik.com", "url": SITE})
 
 # ---------- sınıf defterleri ----------
@@ -385,7 +387,7 @@ for sinif in (9, 10, 11, 12):
         g.append('</ol></div>')
     g.append('</section>')
     unite_adlari = [u for s, u, _ in UNITELER if s == sinif]
-    sayfa(f"{sinif}/index.html", f"{sinif}. sınıf fizik dersleri", f"{sinif}. sınıf fizik haritası ve içindekiler: {', '.join(unite_adlari[:-1])} ve {unite_adlari[-1]} üniteleri. Ders videoları, ders notları ve soru çözümleri.", "\n".join(g),
+    sayfa(f"{sinif}/index.html", f"{sinif}. Sınıf Fizik Dersleri", f"{sinif}. sınıf fizik haritası ve içindekiler: {', '.join(unite_adlari[:-1])} ve {unite_adlari[-1]} üniteleri. Ders videoları, ders notları ve soru çözümleri.", "\n".join(g),
           iz=yol_izi((f"{sinif}. sınıf fizik", f"{sinif}/")))
 
 # ---------- iletişim ----------
