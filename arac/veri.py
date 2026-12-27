@@ -108,6 +108,11 @@ YAYIN = {
  "9-2-1": {"video": "aNojUfc5gVE", "soru": "7GfxcvUYVbQ", "not": "arti-fizik-temel-ve-turetilmis-nicelikler-ders-notu.pdf", "soru_not": "arti-fizik-temel-ve-turetilmis-nicelikler-soru-cozumu.pdf"},
  "9-2-2": {"video": "mfZ0olGsVqg", "soru": "dmLW0vTqHZs", "not": "arti-fizik-skaler-ve-vektorel-nicelikler-ders-notu.pdf", "soru_not": "arti-fizik-skaler-ve-vektorel-nicelikler-soru-cozumu.pdf"},
  "9-2-3": {"video": "uW19kYzW_i8", "soru": "SH2E7xtYTwo", "not": "arti-fizik-esit-zit-ve-carpilmis-vektorler-ders-notu.pdf", "soru_not": "arti-fizik-esit-zit-ve-carpilmis-vektorler-soru-cozumu.pdf"},
+ "9-2-4/2": {"video": "V_9242", "soru": "S_9242", "not": "arti-fizik-vektorlerin-toplanmasi-paralelkenar-yontemi-ders-notu.pdf", "soru_not": "arti-fizik-vektorlerin-toplanmasi-paralelkenar-yontemi-soru-cozumu.pdf"},
+ "9-2-5": {"video": "V_925", "not": "arti-fizik-dogadaki-dort-temel-kuvvet-ders-notu.pdf"},
+ "9-2-6/1": {"video": "V_9261", "soru": "S_9261", "not": "arti-fizik-referans-noktasi-konum-yer-degistirme-alinan-yol-ders-notu.pdf", "soru_not": "arti-fizik-referans-noktasi-konum-yer-degistirme-alinan-yol-soru-cozumu.pdf"},
+ "9-2-6/2": {"video": "V_9262", "soru": "S_9262", "not": "arti-fizik-surat-hiz-ivme-ders-notu.pdf", "soru_not": "arti-fizik-surat-hiz-ivme-soru-cozumu.pdf"},
+ "9-2-7": {"video": "V_927", "not": "arti-fizik-oteleme-donme-ve-titresim-ders-notu.pdf"},
  # 10. sınıf, Kuvvet ve Hareket
  "10-1-1/1": {"video": "5rLzURy0EzY", "soru": "AazlZ5qWrT8", "not": "arti-fizik-konum-zaman-grafigi-ve-egim-ders-notu.pdf", "soru_not": "arti-fizik-konum-zaman-grafigi-ve-egim-soru-cozumu.pdf"},
  "10-1-1/2": {"video": "eoVYmIKgTMw", "soru": "-Kdek6m1bnE", "not": "arti-fizik-hiz-zaman-grafigi-ve-alan-ders-notu.pdf", "soru_not": "arti-fizik-hiz-zaman-grafigi-ve-alan-soru-cozumu.pdf"},
