@@ -122,5 +122,5 @@ YAYIN = {
  "10-1-3/1": {"video": "q3RG8Ph0K0E", "soru": "JDLoACOboKQ", "not": "arti-fizik-hiz-zaman-ve-ivme-zaman-grafikleri-ders-notu.pdf", "soru_not": "arti-fizik-hiz-zaman-ve-ivme-zaman-grafikleri-soru-cozumu.pdf"},
  "10-1-3/2": {"video": "JHnYVXOQivU", "soru": "-nkdGqQSqQU", "not": "arti-fizik-konum-zaman-grafigi-ders-notu.pdf", "soru_not": "arti-fizik-konum-zaman-grafigi-soru-cozumu.pdf"},
  "10-1-3/3": {"video": "q24gy6Mejos", "soru": "awYsD3nYUr4", "not": "arti-fizik-grafikten-grafige-ders-notu.pdf", "soru_not": "arti-fizik-grafikten-grafige-soru-cozumu.pdf"},
- "10-2-1": {"video": "V_1021", "soru": "S_1021", "not": "arti-fizik-is-kuvvet-yer-degistirme-grafigi-ders-notu.pdf", "soru_not": "arti-fizik-is-kuvvet-yer-degistirme-grafigi-soru-cozumu.pdf"},
+ "10-2-1": {"video": "bP9CVGtpEVU", "soru": "tGy14dC0se8", "not": "arti-fizik-is-kuvvet-yer-degistirme-grafigi-ders-notu.pdf", "soru_not": "arti-fizik-is-kuvvet-yer-degistirme-grafigi-soru-cozumu.pdf"},
 }
