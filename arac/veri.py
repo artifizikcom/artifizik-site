@@ -123,6 +123,6 @@ YAYIN = {
  "10-1-3/2": {"video": "JHnYVXOQivU", "soru": "-nkdGqQSqQU", "not": "arti-fizik-konum-zaman-grafigi-ders-notu.pdf", "soru_not": "arti-fizik-konum-zaman-grafigi-soru-cozumu.pdf"},
  "10-1-3/3": {"video": "q24gy6Mejos", "soru": "awYsD3nYUr4", "not": "arti-fizik-grafikten-grafige-ders-notu.pdf", "soru_not": "arti-fizik-grafikten-grafige-soru-cozumu.pdf"},
  "10-2-1": {"video": "bP9CVGtpEVU", "soru": "tGy14dC0se8", "not": "arti-fizik-is-kuvvet-yer-degistirme-grafigi-ders-notu.pdf", "soru_not": "arti-fizik-is-kuvvet-yer-degistirme-grafigi-soru-cozumu.pdf"},
- "10-2-2/1": {"video": "V_10221", "soru": "S_10221", "not": "arti-fizik-is-ve-enerji-pozitif-ve-negatif-is-ders-notu.pdf", "soru_not": "arti-fizik-is-ve-enerji-pozitif-ve-negatif-is-soru-cozumu.pdf"},
- "10-2-2/2": {"video": "V_10222", "soru": "S_10222", "not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-ders-notu.pdf", "soru_not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-soru-cozumu.pdf"},
+ "10-2-2/1": {"video": "MIRoduXsHbs", "soru": "u0wwLT1hyys", "not": "arti-fizik-is-ve-enerji-pozitif-ve-negatif-is-ders-notu.pdf", "soru_not": "arti-fizik-is-ve-enerji-pozitif-ve-negatif-is-soru-cozumu.pdf"},
+ "10-2-2/2": {"video": "XDwNZLsX9io", "soru": "4y-Bjk2fL20", "not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-ders-notu.pdf", "soru_not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-soru-cozumu.pdf"},
 }
