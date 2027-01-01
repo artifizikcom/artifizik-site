@@ -125,4 +125,5 @@ YAYIN = {
  "10-2-1": {"video": "bP9CVGtpEVU", "soru": "tGy14dC0se8", "not": "arti-fizik-is-kuvvet-yer-degistirme-grafigi-ders-notu.pdf", "soru_not": "arti-fizik-is-kuvvet-yer-degistirme-grafigi-soru-cozumu.pdf"},
  "10-2-2/1": {"video": "MIRoduXsHbs", "soru": "u0wwLT1hyys", "not": "arti-fizik-is-ve-enerji-pozitif-ve-negatif-is-ders-notu.pdf", "soru_not": "arti-fizik-is-ve-enerji-pozitif-ve-negatif-is-soru-cozumu.pdf"},
  "10-2-2/2": {"video": "XDwNZLsX9io", "soru": "4y-Bjk2fL20", "not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-ders-notu.pdf", "soru_not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-soru-cozumu.pdf"},
+ "10-2-3": {"video": "V_1023", "not": "arti-fizik-enerji-bicimleri-ders-notu.pdf"},
 }
