@@ -127,4 +127,5 @@ YAYIN = {
  "10-2-2/2": {"video": "XDwNZLsX9io", "soru": "4y-Bjk2fL20", "not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-ders-notu.pdf", "soru_not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-soru-cozumu.pdf"},
  "10-2-3": {"video": "k9gLBpz1_5o", "not": "arti-fizik-enerji-bicimleri-ders-notu.pdf"},
  "10-2-4/1": {"video": "kezhuKPhbxM", "soru": "iRQmBuB34Lc", "not": "arti-fizik-kinetik-ve-potansiyel-enerji-ders-notu.pdf", "soru_not": "arti-fizik-kinetik-ve-potansiyel-enerji-soru-cozumu.pdf"},
+ "10-2-4/2": {"video": "V_10242", "soru": "S_10242", "not": "arti-fizik-mekanik-enerjinin-korunumu-ders-notu.pdf", "soru_not": "arti-fizik-mekanik-enerjinin-korunumu-soru-cozumu.pdf"},
 }
