@@ -128,5 +128,5 @@ YAYIN = {
  "10-2-3": {"video": "k9gLBpz1_5o", "not": "arti-fizik-enerji-bicimleri-ders-notu.pdf"},
  "10-2-4/1": {"video": "kezhuKPhbxM", "soru": "iRQmBuB34Lc", "not": "arti-fizik-kinetik-ve-potansiyel-enerji-ders-notu.pdf", "soru_not": "arti-fizik-kinetik-ve-potansiyel-enerji-soru-cozumu.pdf"},
  "10-2-4/2": {"video": "yXYvsqUakAo", "soru": "V0OwuJk4BAI", "not": "arti-fizik-mekanik-enerjinin-korunumu-ders-notu.pdf", "soru_not": "arti-fizik-mekanik-enerjinin-korunumu-soru-cozumu.pdf"},
- "10-2-5": {"video": "V_1025", "not": "arti-fizik-enerji-kaynaklari-ders-notu.pdf"},
+ "10-2-5": {"video": "1MiG9J3MWyU", "not": "arti-fizik-enerji-kaynaklari-ders-notu.pdf"},
 }
