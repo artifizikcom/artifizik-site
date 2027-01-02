@@ -126,5 +126,5 @@ YAYIN = {
  "10-2-2/1": {"video": "MIRoduXsHbs", "soru": "u0wwLT1hyys", "not": "arti-fizik-is-ve-enerji-pozitif-ve-negatif-is-ders-notu.pdf", "soru_not": "arti-fizik-is-ve-enerji-pozitif-ve-negatif-is-soru-cozumu.pdf"},
  "10-2-2/2": {"video": "XDwNZLsX9io", "soru": "4y-Bjk2fL20", "not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-ders-notu.pdf", "soru_not": "arti-fizik-guc-ve-cihazlarin-enerji-tuketimi-soru-cozumu.pdf"},
  "10-2-3": {"video": "k9gLBpz1_5o", "not": "arti-fizik-enerji-bicimleri-ders-notu.pdf"},
- "10-2-4/1": {"video": "V_10241", "soru": "S_10241", "not": "arti-fizik-kinetik-ve-potansiyel-enerji-ders-notu.pdf", "soru_not": "arti-fizik-kinetik-ve-potansiyel-enerji-soru-cozumu.pdf"},
+ "10-2-4/1": {"video": "kezhuKPhbxM", "soru": "iRQmBuB34Lc", "not": "arti-fizik-kinetik-ve-potansiyel-enerji-ders-notu.pdf", "soru_not": "arti-fizik-kinetik-ve-potansiyel-enerji-soru-cozumu.pdf"},
 }
