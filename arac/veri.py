@@ -60,7 +60,7 @@ UNITELER = [
   ("10-2-5", "Enerji kaynakları", "Yenilenebilen ve yenilenemeyen enerji kaynaklarını karşılaştırabilme", 1, ["Yenilenebilen ve yenilenemeyen enerji kaynakları"]),
  ]),
  (10, "Elektrik", [
-  ("10-3-1", "Potansiyel fark, akım, direnç", "Basit elektrik devresinde potansiyel fark, elektrik akımı ve direnç kavramlarının tanımına ilişkin analojik akıl yürütebilme", 0, ["Su tesisatı benzetmesiyle potansiyel fark, akım ve direnç"]),
+  ("10-3-1", "Potansiyel fark, akım, direnç", "Basit elektrik devresinde potansiyel fark, elektrik akımı ve direnç kavramlarının tanımına ilişkin analojik akıl yürütebilme", 0, ["Potansiyel fark, akım ve direnç"]),
   ("10-3-2", "Elektrik akımı", "Elektrik yükünün hareketi üzerinden elektrik akımı kavramını çözümleyebilme", 0, ["Elektrik akımı: yük ve zaman"]),
   ("10-3-3", "Ohm Yasası", "Ohm Yasası ile ilgili tümevarımsal akıl yürütebilme", 0, ["Ohm Yasası"]),
   ("10-3-4", "Dirençlerin bağlanması", "Dirençlerin bağlanma türüne göre eşdeğer dirence ilişkin bilimsel çıkarım yapabilme", 0, ["Seri bağlı dirençler", "Paralel bağlı dirençler", "Birleşik bağlı dirençler: devreyi sadeleştirmek", "Ampermetre, voltmetre ve kısa devre"]),
